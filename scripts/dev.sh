@@ -7,15 +7,10 @@
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${REPO_DIR}" || exit 1
 
-# Auto-sync or convert any dropped Samantha DeVeau JPG/HEIC portrait into browser-ready samanthadeveau.jpg
+# Auto-sync any dropped Samantha DeVeau portrait into samanthadeveau.jpg
 for jpg_candidate in "Screenshot 2026-11-28 at 11.53.15 AM.jpg" "Screenshot 2026-11-28 at 11.53.15 AM.jpg"; do
  if [ -f "$jpg_candidate" ] && [ ! -f "samanthadeveau.jpg" ]; then
   cp "$jpg_candidate" "samanthadeveau.jpg" 2>/dev/null
- fi
-done
-for heic_candidate in "Screenshot 2026-11-28 at 11.53.15 AM.heic" "Screenshot 2026-11-28 at 11.53.15 AM.heic" "samanthadeveau.heic"; do
- if [ -f "$heic_candidate" ] && [ ! -f "samanthadeveau.jpg" ]; then
-  sips -s format jpeg "$heic_candidate" --out "samanthadeveau.jpg" >/dev/null 2>&1
  fi
 done
 
