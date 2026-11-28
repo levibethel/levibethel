@@ -5,6 +5,13 @@
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${REPO_DIR}" || exit 1
 
+# Auto-convert any dropped Samantha DeVeau HEIC portrait into browser-ready samanthadeveau.jpg
+for heic_candidate in "Screenshot 2026-11-28 at 11.53.15 AM.heic" "Screenshot 2026-11-28 at 11.53.15 AM.heic" "samanthadeveau.heic"; do
+ if [ -f "$heic_candidate" ] && [ ! -f "samanthadeveau.jpg" ]; then
+  sips -s format jpeg "$heic_candidate" --out "samanthadeveau.jpg" >/dev/null 2>&1
+ fi
+done
+
 echo "========================================================"
 echo " FERMION BEC PRODUCTIONS // BUILD VERIFICATION"
 echo "========================================================"
