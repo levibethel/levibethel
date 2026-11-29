@@ -17,333 +17,215 @@
  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 
 <style>
- :root {
-  --bg-dark: #0F131C;
-  --card-bg: #171D2B;
-  --accent-gold: #F5A623;
-  --accent-amber: #F7B955;
-  --text-muted: #B6C0D0;
-  --border-color: #2A3347;
-  --scroll-y: 0px;
-  --scroll-progress: 0%;
- }
+    :root {
+      --bg-primary: #07090E;
+      --bg-surface: #0D121B;
+      --bg-surface-elevated: #141B28;
+      --text-primary: #FAF7F0;
+      --text-secondary: #A9B4C7;
+      --accent-amber: #D4AF37;
+      --accent-gold: #E5C687;
+      --accent-emerald: #1D9A72;
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-primary);
+      background-image:
+        radial-gradient(circle at 14% 8%, rgba(212, 175, 55, 0.13) 0%, transparent 46%),
+        radial-gradient(circle at 86% 16%, rgba(30, 62, 118, 0.18) 0%, transparent 50%),
+        radial-gradient(circle at 76% 78%, rgba(22, 120, 90, 0.08) 0%, transparent 50%),
+        linear-gradient(180deg, #07090E 0%, #0A0E17 50%, #06080D 100%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      line-height: 1.72;
+    }
+    .font-hero { font-family: 'Syne', sans-serif; letter-spacing: -0.025em; }
+    .font-serif-title {
+      font-family: 'Cormorant Garamond', 'Didot', 'Bodoni MT', 'Playfair Display', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.012em;
+      line-height: 1.07;
+    }
+    .font-serif-sub {
+      font-family: 'Cormorant Garamond', 'Didot', Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+    }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
 
- body {
-  background-color: var(--bg-dark);
-  background-image:
-   radial-gradient(ellipse 85% 50% at 50% -8%, rgba(247, 185, 85, 0.15) 0%, rgba(245, 166, 35, 0.04) 48%, transparent 75%),
-   radial-gradient(ellipse 65% 45% at 88% 25%, rgba(52, 211, 153, 0.065) 0%, transparent 68%);
-  background-attachment: fixed;
-  color: #FAF8F5;
-  font-family: 'Inter', sans-serif;
-  overflow-x: hidden;
-  min-width: 0;
- }
+    .film-grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox=%270 0 200 200%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cfilter id=%27noiseFilter%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.8%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23noiseFilter)%27 opacity=%270.022%27/%3E%3C/svg%3E");
+    }
 
- main, header, section, nav, article, div { min-width: 0; }
+    .bg-grid-pattern {
+      background-size: 64px 64px;
+      background-image:
+        linear-gradient(to right, rgba(229, 198, 135, 0.024) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(229, 198, 135, 0.024) 1px, transparent 1px);
+    }
 
- /* Scrollable Atmospheric Depth Layer */
- #scroll-depth-bar {
-  position: fixed;
-  top: 0; left: 0;
-  height: 3px;
-  width: var(--scroll-progress);
-  background: linear-gradient(90deg, #F7B955, #F5A623, #34D399);
-  z-index: 95;
-  pointer-events: none;
-  border-radius: 0 9999px 9999px 0;
-  box-shadow: 0 0 14px rgba(247, 185, 85, 0.75);
- }
+    .glass-nav {
+      background: linear-gradient(180deg, rgba(14, 19, 30, 0.90) 0%, rgba(8, 12, 20, 0.95) 100%);
+      backdrop-filter: blur(24px) saturate(185%);
+      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      border: 1px solid rgba(229, 198, 135, 0.24);
+      box-shadow:
+        0 24px 56px -14px rgba(0, 0, 0, 0.85),
+        0 0 28px rgba(212, 175, 55, 0.07),
+        inset 0 1px 0 rgba(255, 244, 218, 0.20);
+    }
 
- #depth-backdrop {
-  position: fixed;
-  inset: -15vh -10vw;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
- }
+    .concept-card {
+      background: linear-gradient(165deg, rgba(20, 27, 40, 0.94) 0%, rgba(10, 14, 22, 0.98) 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(229, 198, 135, 0.16);
+      border-radius: 1.4rem;
+      transition: all 0.45s var(--ease-spring);
+      box-shadow:
+        0 24px 60px -18px rgba(2, 4, 9, 0.88),
+        inset 0 1px 0 rgba(245, 230, 196, 0.18),
+        inset 0 0 0 1px rgba(212, 175, 55, 0.04);
+    }
+    .concept-card:hover {
+      border-color: rgba(212, 175, 55, 0.46);
+      transform: translateY(-4px);
+      box-shadow:
+        0 32px 72px -18px rgba(0, 0, 0, 0.94),
+        0 0 38px -10px rgba(212, 175, 55, 0.18),
+        inset 0 1px 0 rgba(250, 238, 208, 0.32);
+    }
 
- .depth-orb-amber {
-  position: absolute;
-  top: -8%; right: -6%;
-  width: 56vw; height: 56vw;
-  max-width: 780px; max-height: 780px;
-  border-radius: 9999px;
-  background: radial-gradient(circle, rgba(247, 185, 85, 0.125) 0%, rgba(245, 166, 35, 0.035) 45%, transparent 72%);
-  transform: translate3d(0, calc(var(--scroll-y) * -0.14), 0);
-  will-change: transform;
- }
+    .btn-hire {
+      background: linear-gradient(135deg, #F5E3B3 0%, #D9B65C 48%, #B68D2E 100%);
+      color: #07090E !important;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 246, 220, 0.48);
+      transition: all 0.38s var(--ease-spring);
+      box-shadow:
+        0 14px 36px -8px rgba(212, 175, 55, 0.44),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+    .btn-hire:hover {
+      background: linear-gradient(135deg, #FFF1CA 0%, #E4C36E 50%, #C79C3B 100%);
+      box-shadow:
+        0 20px 44px -8px rgba(212, 175, 55, 0.58),
+        0 0 24px rgba(229, 198, 135, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.80);
+      transform: translateY(-2px);
+    }
 
- .depth-orb-slate {
-  position: absolute;
-  bottom: -10%; left: -8%;
-  width: 50vw; height: 50vw;
-  max-width: 700px; max-height: 700px;
-  border-radius: 9999px;
-  background: radial-gradient(circle, rgba(52, 211, 153, 0.075) 0%, transparent 70%);
-  transform: translate3d(0, calc(var(--scroll-y) * 0.1), 0);
-  will-change: transform;
- }
+    .filter-pill {
+      transition: all 0.28s var(--ease-spring);
+      border-radius: 9999px;
+    }
+    .filter-pill.active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22) 0%, rgba(212, 175, 55, 0.08) 100%);
+      border-color: rgba(229, 198, 135, 0.52);
+      color: #F6E3B4;
+      box-shadow: 0 6px 20px -6px rgba(212, 175, 55, 0.22), inset 0 1px 0 rgba(255, 244, 214, 0.24);
+    }
 
- .depth-reveal {
-  opacity: 0;
-  transform: translate3d(0, 20px, 0) scale(0.988);
-  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
- }
- .depth-reveal.is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
- }
+    .modal-backdrop {
+      background: rgba(5, 7, 12, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
 
- .depth-card {
-  border-radius: 1.5rem !important;
-  box-shadow: 0 18px 44px -16px rgba(6, 9, 15, 0.65), inset 0 1px 0 rgba(255, 244, 224, 0.08);
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
- }
- .depth-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 28px 56px -14px rgba(6, 9, 15, 0.78), 0 0 30px rgba(247, 185, 85, 0.16);
- }
+    /* === SOVEREIGN INSTITUTIONAL LUXURY & HAUTE-ATELIER OVERRIDES === */
+    /* Opulence, Elegance, Status, Trust, Stability & Growth */
+    .text-amber-500, .text-amber-400, .text-amber-300, .text-\[\#FF9800\], .text-\[\#D99B26\] {
+      color: #E6C883 !important;
+    }
+    .text-amber-200, .text-amber-100 {
+      color: #F4E3B8 !important;
+    }
+    .bg-amber-500 {
+      background: linear-gradient(135deg, #F5E3B3 0%, #D9B65C 48%, #B68D2E 100%) !important;
+      color: #07090E !important;
+    }
+    .bg-amber-500\/5 {
+      background-color: rgba(212, 175, 55, 0.06) !important;
+    }
+    .bg-amber-500\/10 {
+      background-color: rgba(212, 175, 55, 0.11) !important;
+    }
+    .bg-amber-500\/15, .bg-amber-500\/20 {
+      background-color: rgba(212, 175, 55, 0.17) !important;
+    }
+    .border-amber-500 {
+      border-color: #D4AF37 !important;
+    }
+    .border-amber-500\/10, .border-amber-500\/15 {
+      border-color: rgba(212, 175, 55, 0.18) !important;
+    }
+    .border-amber-500\/20, .border-amber-500\/25 {
+      border-color: rgba(212, 175, 55, 0.28) !important;
+    }
+    .border-amber-500\/30, .border-amber-500\/40 {
+      border-color: rgba(212, 175, 55, 0.42) !important;
+    }
+    .border-amber-500\/50, .border-amber-500\/60 {
+      border-color: rgba(229, 198, 135, 0.58) !important;
+    }
 
- @media (prefers-reduced-motion: reduce) {
-  .depth-orb-amber, .depth-orb-slate { transform: none !important; }
-  .depth-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-  .depth-card:hover { transform: none !important; }
- }
+    /* Private-Bank Reserve Jade & Sterling Emerald (Growth & Financial Authority) */
+    .text-emerald-400, .text-emerald-300, .text-emerald-500 {
+      color: #78CCA8 !important;
+    }
+    .bg-emerald-500\/5 {
+      background-color: rgba(20, 108, 80, 0.14) !important;
+    }
+    .bg-emerald-500\/10, .bg-emerald-500\/15 {
+      background-color: rgba(20, 108, 80, 0.22) !important;
+    }
+    .bg-emerald-500\/20 {
+      background-color: rgba(20, 108, 80, 0.30) !important;
+    }
+    .border-emerald-500\/15, .border-emerald-500\/20 {
+      border-color: rgba(120, 204, 168, 0.24) !important;
+    }
+    .border-emerald-500\/25, .border-emerald-500\/30, .border-emerald-500\/40 {
+      border-color: rgba(120, 204, 168, 0.38) !important;
+    }
 
- @media (orientation: landscape) and (max-height: 600px) {
-  main { padding-top: 2rem !important; padding-bottom: 2rem !important; }
-  header { margin-bottom: 2rem !important; padding-bottom: 1rem !important; gap: 2rem !important; }
-  header h1 { font-size: 3rem !important; line-height: 0.95; }
-  .role-nav { margin-bottom: 2.5rem !important; }
- }
+    /* Architectural Surfaces & Velvet Private-Suite Framing */
+    .bg-\[\#0A0D0C\], .bg-\[\#0B0D12\] {
+      background-color: #07090E !important;
+    }
+    .bg-\[\#0D100F\], .bg-\[\#101413\], .bg-\[\#12151E\], .bg-\[\#111622\] {
+      background: linear-gradient(165deg, rgba(19, 26, 39, 0.95) 0%, rgba(10, 14, 22, 0.98) 100%) !important;
+    }
+    .bg-\[\#141A17\] {
+      background: radial-gradient(125% 95% at 50% 0%, rgba(212, 175, 55, 0.16) 0%, rgba(18, 25, 38, 0.97) 62%, rgba(11, 15, 23, 0.99) 100%) !important;
+      box-shadow: 0 28px 68px -18px rgba(0, 0, 0, 0.92), 0 0 36px rgba(212, 175, 55, 0.12), inset 0 1px 0 rgba(246, 227, 181, 0.32) !important;
+    }
 
- @media (max-width: 1023px) {
-  .btn-hire { max-width: 100%; padding-left: 1.25rem !important; padding-right: 1.25rem !important; white-space: normal !important; }
-  .role-nav { justify-content: flex-start !important; flex-wrap: wrap; overflow-x: visible !important; gap: 0.75rem 1.25rem !important; }
-  .role-nav .role-btn { white-space: normal; text-align: left; }
-  .role-nav .role-btn:last-child { border-left: 0 !important; padding-left: 0 !important; }
-  #concepts-filter-bar { flex-wrap: wrap; overflow-x: visible !important; }
- }
+    /* Engraved Metallic Bullion Shimmer on Key Valuation & Pricing Figures */
+    .text-3xl.font-hero.text-amber-500,
+    .text-2xl.font-hero.text-amber-500,
+    .text-4xl.font-hero.text-amber-500 {
+      background: linear-gradient(135deg, #FFF6DC 0%, #E6C883 48%, #B88E30 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 4px 24px rgba(212, 175, 55, 0.18);
+    }
 
- .font-hero { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: 0.03em; font-weight: 800; }
- .font-studio { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: 0.12em; font-weight: 600; }
- .font-mono-hud { font-family: 'JetBrains Mono', monospace; }
- .font-serif-title { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.02em; font-weight: 700; }
- .font-serif-sub { font-family: 'Inter', sans-serif; font-style: italic; }
+    /* Executive Typography Refinement */
+    h1, h2, h3 {
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-mono {
+      letter-spacing: 0.08em;
+    }
 
- /* Softened Film Grain Overlay */
- .noise-overlay {
-  position: fixed;
-  top: 0; left: 0; width: 100vw; height: 100vh;
-  pointer-events: none;
-  z-index: 90;
-  opacity: 0.022;
-  background: url('https://grainy-gradients.vercel.app/noise.svg');
-  filter: contrast(150%) brightness(105%);
- }
-
- /* Stacked Rotating Cards Component */
- .card-stack-wrap {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  perspective: 600px;
- }
- .card-stack-layer-back2 {
-  position: absolute;
-  inset: 0;
-  background: rgba(19, 24, 35, 0.95);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 9999px;
-  transform: rotate(-3.5deg) translate(-2px, -2px);
-  pointer-events: none;
-  transition: transform 0.4s ease, border-color 0.4s ease;
- }
- .card-stack-layer-back1 {
-  position: absolute;
-  inset: 0;
-  background: rgba(25, 32, 46, 0.95);
-  border: 1px solid rgba(247, 185, 85, 0.35);
-  border-radius: 9999px;
-  transform: rotate(2.5deg) translate(2px, -1px);
-  pointer-events: none;
-  transition: transform 0.4s ease, border-color 0.4s ease;
- }
- .concept-card:hover .card-stack-layer-back2 {
-  transform: rotate(-6deg) translate(-4px, -3px);
-  border-color: rgba(247, 185, 85, 0.45);
- }
- .concept-card:hover .card-stack-layer-back1 {
-  transform: rotate(4.5deg) translate(3px, -2px);
-  border-color: rgba(247, 185, 85, 0.65);
- }
- .card-stack-front {
-  position: relative;
-  z-index: 10;
-  background: rgba(16, 20, 30, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(247, 185, 85, 0.4);
-  border-radius: 9999px;
-  padding: 0.2rem 0.65rem;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  cursor: pointer;
-  user-select: none;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7);
-  transition: border-color 0.3s ease, transform 0.3s ease;
- }
- .card-stack-front:hover {
-  border-color: rgba(247, 185, 85, 0.85);
-  background: rgba(23, 29, 43, 0.98);
- }
- .rotating-card-track {
-  position: relative;
-  display: inline-block;
-  min-width: 120px;
-  max-width: 170px;
-  height: 13px;
-  overflow: hidden;
-  vertical-align: middle;
- }
- .rotating-card-item {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  opacity: 0;
-  transform: translateY(8px) rotateX(-20deg);
-  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-  pointer-events: none;
- }
- .rotating-card-item.active {
-  opacity: 1;
-  transform: translateY(0) rotateX(0deg);
-  pointer-events: auto;
- }
- .rotating-card-item.exiting {
-  opacity: 0;
-  transform: translateY(-8px) rotateX(20deg);
- }
-
- /* Navigation Dock */
- .role-nav {
-  justify-content: flex-start;
-  justify-content: safe center;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  border-radius: 9999px;
-  background: rgba(20, 26, 38, 0.86) !important;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  padding-left: 1rem !important;
-  padding-right: 1rem !important;
-  box-shadow: 0 14px 36px -8px rgba(5, 8, 14, 0.62);
- }
- .role-nav::-webkit-scrollbar {
-  display: none;
- }
-
- /* Navigation Dock Buttons */
- .role-btn {
-  font-family: 'Inter', sans-serif; font-weight: 600;
-  font-size: 0.68rem;
-  color: #9AA6B8;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  position: relative;
-  padding: 0.75rem 0;
-  white-space: nowrap;
-  flex-shrink: 0;
- }
- @media (min-width: 1400px) {
-  .role-btn {
-   font-size: 0.74rem;
-   letter-spacing: 0.1em;
-  }
- }
- .role-btn:hover {
-  color: #FAF8F5;
- }
- .role-btn.active {
-  color: #FFFFFF;
-  text-shadow: 0 0 12px rgba(247, 185, 85, 0.6);
- }
- .role-btn::after {
-  content: '';
-  position: absolute;
-  bottom: -2px; left: 0;
-  width: 0%; height: 2px;
-  border-radius: 9999px;
-  background: var(--accent-amber);
-  transition: width 0.3s ease;
- }
- .role-btn.active::after { width: 100%; }
-
- /* CTA Button — Warm Inviting Pill Capsule */
- .btn-hire {
-  background: linear-gradient(135deg, #F9C56A 0%, #F5A623 55%, #E88B1A 100%);
-  color: #0D1118;
-  font-family: 'Inter', sans-serif;
-  font-weight: 700;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  padding: 1.05rem 2.8rem;
-  border-radius: 9999px !important;
-  clip-path: none !important;
-  box-shadow: 0 10px 26px -6px rgba(245, 166, 35, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  display: inline-block;
- }
- .btn-hire:hover {
-  background: linear-gradient(135deg, #FFE0A3 0%, #F9C56A 60%, #F5A623 100%);
-  color: #0D1118;
-  transform: translateY(-2px);
-  box-shadow: 0 14px 32px -6px rgba(247, 185, 85, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.65);
- }
-
- /* Security Toast Notification & Asset Shielding */
- #securityToast {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 100;
-  border-radius: 9999px !important;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(calc(100% + 48px));
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease, visibility 0.25s ease;
-  pointer-events: none;
- }
- #securityToast.show {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
- }
- .concept-card img, header img {
-  -webkit-user-drag: none;
-  user-select: none;
- }
-
- /* Client-Facing Warm Palette & Soft Architectural Shape Harmonization */
- .bg-\[\#050505\], .bg-\[\#060807\] { background-color: #121722 !important; }
- .bg-\[\#0A0A0C\], .bg-\[\#0A0D0B\], .bg-\[\#0E1210\] { background-color: rgba(24, 31, 45, 0.94) !important; }
- .border-\[\#222225\], .border-\[\#1C2420\] { border-color: rgba(255, 236, 209, 0.11) !important; }
- .text-\[\#888\], .text-\[\#8E9B96\] { color: #B6C0D0 !important; }
- .rounded-2xl { border-radius: 1.75rem !important; }
- .rounded-xl { border-radius: 1.4rem !important; }
- .rounded-lg { border-radius: 1.1rem !important; }
- header a.rounded, .btn-deck-request, .concept-filter-btn { border-radius: 9999px !important; }
-</style>
+  </style>
 </head>
 <body class="antialiased selection:bg-amber-600 selection:text-white">
 
