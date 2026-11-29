@@ -57,6 +57,19 @@ function openDeckRequestModal(projectId, encodedTitle, encodedFormat) {
   if (idInput) idInput.value = projectId;
   if (formatInput) formatInput.value = format;
 
+  // Show Project / Campaign Goal input when a Commercial Deck is requested
+  const isCommercialDeck = /commercial/i.test(format) || ['artisan-culinary', 'omnichannel-multicam', 'apex-enterprise', 'the-weight-of-light'].includes(projectId);
+  const goalContainer = document.getElementById('modal-project-goal-container');
+  const goalInput = document.getElementById('modal-project-goal');
+  if (goalContainer) {
+    if (isCommercialDeck) {
+      goalContainer.classList.remove('hidden');
+    } else {
+      goalContainer.classList.add('hidden');
+      if (goalInput) goalInput.value = '';
+    }
+  }
+
   // Reset states
   if (formContainer) formContainer.classList.remove('hidden');
   if (successContainer) successContainer.classList.add('hidden');
@@ -123,6 +136,7 @@ async function handleDeckRequestSubmit(event) {
   const requesterEmail = ((document.getElementById('modal-requester-email') || document.getElementById('requester-email'))?.value || '').trim();
   const requesterRole = ((document.getElementById('modal-requester-role') || document.getElementById('requester-role'))?.value || '').trim();
   const inquiryScope = ((document.getElementById('modal-inquiry-scope') || document.getElementById('inquiry-scope'))?.value || '').trim();
+  const projectGoal = (document.getElementById('modal-project-goal')?.value || '').trim();
 
   if (!requesterName || !requesterCompany || !requesterEmail) return;
   sessionStorage.setItem('fbp_deck_last_dispatch', String(Date.now()));
@@ -158,7 +172,8 @@ async function handleDeckRequestSubmit(event) {
     `Company/Agency : ${requesterCompany}\n` +
     `Email Address  : ${requesterEmail}\n` +
     `Role / Title   : ${requesterRole || 'Not Specified'}\n` +
-    `Inquiry Scope  : ${inquiryScope || 'Confidential Packaging Review'}\n\n` +
+    `Inquiry Scope  : ${inquiryScope || 'Confidential Packaging Review'}\n` +
+    (projectGoal ? `Project / Goal : ${projectGoal}\n\n` : `\n`) +
     `DISPATCH AUDIT:\n` +
     `This request was submitted via Peter Levi Bethel's Portfolio & Concepts Packaging Suite.\n` +
     `Direct Inquiries  : info@fermionbecproductions.com\n` +
@@ -197,6 +212,7 @@ async function handleDeckRequestSubmit(event) {
         requester_email: requesterEmail,
         requester_role: requesterRole,
         inquiry_scope: inquiryScope,
+        project_goal: projectGoal || 'Not Provided',
         timestamp: timestamp
       })
     }).then(res => res.json()).then(data => {

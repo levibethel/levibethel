@@ -3585,7 +3585,7 @@
      <!-- Read-Only Auto-Captured Project Title -->
      <div>
       <label class="block text-[11px] font-mono-hud text-amber-400/90 uppercase tracking-wider mb-1.5 flex items-center justify-between">
-       <span>Target Concept Dossier</span>
+       <span>Target Concept</span>
        <span class="text-[9px] text-[#8E9B96]">// AUTO-CAPTURED (READ-ONLY)</span>
       </label>
       <div class="relative">
@@ -3678,6 +3678,21 @@
         <option value="Brand Partnership &amp; Sponsorship">Brand Partnership &amp; Sponsorship</option>
        </select>
       </div>
+     </div>
+
+     <!-- Client Project / Campaign Goal (Shown for Commercial Deck Requests) -->
+     <div id="modal-project-goal-container" class="hidden">
+      <label for="modal-project-goal" class="block text-[11px] font-mono-hud text-amber-400 uppercase tracking-wider mb-1.5 flex items-center justify-between">
+       <span>Your Project / Campaign Goal</span>
+       <span class="text-[9px] text-[#8E9B96]">// COMMERCIAL SCOPE &amp; OBJECTIVES</span>
+      </label>
+      <textarea
+       id="modal-project-goal"
+       name="project_goal"
+       rows="3"
+       placeholder="Briefly describe your project, campaign goals, target channels (Connected TV, digital billboards, social), or timeline..."
+       class="w-full bg-[#060807] border border-[#1C2420] rounded px-3.5 py-2.5 text-xs text-white font-mono-hud focus:outline-none focus:border-amber-500 transition leading-relaxed"
+      ></textarea>
      </div>
 
      <!-- Confidentiality Checkbox -->

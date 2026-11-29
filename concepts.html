@@ -1235,7 +1235,7 @@
      <!-- Read-Only Auto-Captured Project Title -->
      <div>
       <label class="block text-[11px] font-mono-hud text-amber-400 uppercase tracking-wider mb-1.5 flex items-center justify-between">
-       <span>Requested Project Deck</span>
+       <span>Target Concept</span>
        <span class="text-[9px] text-[#666]">// AUTO-CAPTURED (READ-ONLY)</span>
       </label>
       <div class="relative">
@@ -1336,6 +1336,21 @@
         <option value="General Agency Review">General Agency Review</option>
        </select>
       </div>
+     </div>
+
+     <!-- Client Project / Campaign Goal (Shown for Commercial Deck Requests) -->
+     <div id="modal-project-goal-container" class="hidden">
+      <label for="modal-project-goal" class="block text-[11px] font-mono-hud text-amber-400 uppercase tracking-wider mb-1.5 flex items-center justify-between">
+       <span>Your Project / Campaign Goal</span>
+       <span class="text-[9px] text-[#888]">// COMMERCIAL SCOPE &amp; OBJECTIVES</span>
+      </label>
+      <textarea
+       id="modal-project-goal"
+       name="project_goal"
+       rows="3"
+       placeholder="Briefly describe your project, campaign goals, target channels (Connected TV, digital billboards, social), or timeline..."
+       class="w-full bg-[#0F0F14] border border-[#2A2A33] text-white text-xs font-mono-hud px-3.5 py-2.5 rounded focus:border-amber-500 focus:bg-[#14141A] focus:outline-none transition leading-relaxed"
+      ></textarea>
      </div>
 
      <!-- Mutual Confidentiality Checkbox -->
