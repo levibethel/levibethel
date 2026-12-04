@@ -1004,6 +1004,156 @@
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 20px -8px rgba(0, 0, 0, 0.55) !important;
  }
 
+
+ /* 8. Overview Offering Cards Shape Harmonization & Clean Stacked Package Deck Elements */
+ .offering-card,
+ a.offering-card,
+ #hero .offering-card,
+ #hero a.offering-card {
+  border-radius: 1.5rem !important;
+ }
+
+ /* Complete Amber/Gold Opacity Override Across All Modifiers (Zero Residual Gold Tone) */
+ .text-amber-500, .text-amber-500\/90, .text-amber-500\/80, .text-amber-500\/70,
+ .text-amber-400, .text-amber-400\/90, .text-amber-400\/80, .text-amber-400\/70,
+ .hover\:text-amber-400:hover, .hover\:text-amber-500:hover, .group-hover\:text-amber-400:hover {
+  color: #7DD3FC !important;
+ }
+ .text-amber-300, .text-amber-300\/90, .text-amber-200, .text-amber-100,
+ .hover\:text-amber-100:hover, .group-hover\:text-amber-100:hover {
+  color: #E0F2FE !important;
+ }
+ .border-amber-500, .border-amber-400, .border-amber-500\/80, .border-amber-500\/70,
+ .border-amber-500\/60, .border-amber-500\/50, .border-amber-500\/40, .border-amber-500\/35,
+ .border-amber-500\/30, .border-amber-500\/25, .border-amber-500\/20,
+ .hover\:border-amber-400:hover, .hover\:border-amber-500:hover {
+  border-color: rgba(125, 211, 252, 0.34) !important;
+ }
+ .bg-amber-500\/20, .hover\:bg-amber-500\/20:hover {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.22) 0%, rgba(125, 211, 252, 0.08) 100%) !important;
+ }
+ .hover\:bg-amber-500:hover {
+  background: linear-gradient(180deg, #F8FAFC 0%, #7DD3FC 100%) !important;
+  color: #04060A !important;
+ }
+
+ /* Refined Parallel Liquid-Glass Stacked Package Deck Element (Zero Messy Tilted Rotation or Badge Collision) */
+ .card-stack-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 4px;
+ }
+ .card-stack-layer-back2 {
+  position: absolute !important;
+  top: -5px !important;
+  left: 10px !important;
+  right: 10px !important;
+  bottom: 5px !important;
+  inset: auto !important;
+  height: 100% !important;
+  background: rgba(8, 14, 24, 0.72) !important;
+  border: 1px solid rgba(186, 230, 253, 0.16) !important;
+  border-radius: 0.65rem !important;
+  transform: none !important;
+  pointer-events: none;
+  transition: top 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.32s ease !important;
+ }
+ .card-stack-layer-back1 {
+  position: absolute !important;
+  top: -2.5px !important;
+  left: 5px !important;
+  right: 5px !important;
+  bottom: 2.5px !important;
+  inset: auto !important;
+  height: 100% !important;
+  background: rgba(12, 20, 34, 0.84) !important;
+  border: 1px solid rgba(125, 211, 252, 0.28) !important;
+  border-radius: 0.7rem !important;
+  transform: none !important;
+  pointer-events: none;
+  transition: top 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.32s ease !important;
+ }
+ .concept-card:hover .card-stack-layer-back2 {
+  top: -7px !important;
+  transform: none !important;
+  border-color: rgba(125, 211, 252, 0.32) !important;
+ }
+ .concept-card:hover .card-stack-layer-back1 {
+  top: -3.5px !important;
+  transform: none !important;
+  border-color: rgba(125, 211, 252, 0.48) !important;
+ }
+ .card-stack-front {
+  position: relative !important;
+  z-index: 10 !important;
+  background: linear-gradient(160deg, rgba(16, 26, 42, 0.94) 0%, rgba(6, 10, 18, 0.96) 100%) !important;
+  backdrop-filter: blur(18px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(190%) !important;
+  border: 1px solid rgba(125, 211, 252, 0.42) !important;
+  border-radius: 0.75rem !important;
+  padding: 0.28rem 0.75rem !important;
+  box-shadow: 0 8px 22px -6px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.45rem !important;
+ }
+ .card-stack-front:hover {
+  border-color: rgba(186, 230, 253, 0.75) !important;
+  background: linear-gradient(160deg, rgba(22, 36, 56, 0.96) 0%, rgba(10, 16, 28, 0.98) 100%) !important;
+ }
+ .rotating-card-track {
+  position: relative !important;
+  display: inline-block !important;
+  width: 235px !important;
+  min-width: 180px !important;
+  max-width: 255px !important;
+  height: 15px !important;
+  line-height: 15px !important;
+  overflow: hidden !important;
+  vertical-align: middle !important;
+ }
+ @media (max-width: 480px) {
+  .rotating-card-track {
+   width: 175px !important;
+   max-width: 185px !important;
+  }
+ }
+ .rotating-card-item {
+  line-height: 15px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.03em !important;
+  color: #F1F5F9 !important;
+ }
+
+
+ /* Position Stacked Package Element cleanly at bottom-right of thumbnail header so it never collides with top-left/top-right badges */
+ .concept-card .aspect-\[2\.39\/1\] > .top-3.left-3 {
+  position: static !important;
+ }
+ .concept-card .aspect-\[2\.39\/1\] > .top-3.left-3 > span:first-child {
+  position: absolute !important;
+  top: 0.75rem !important;
+  left: 0.75rem !important;
+  z-index: 20 !important;
+ }
+ .concept-card .aspect-\[2\.39\/1\] .card-stack-wrap {
+  position: absolute !important;
+  bottom: 0.65rem !important;
+  right: 0.75rem !important;
+  z-index: 25 !important;
+  margin-top: 0 !important;
+ }
+ @media (max-width: 640px) {
+  .concept-card .aspect-\[2\.39\/1\] > .bottom-2\.5.left-3 {
+   display: none !important;
+  }
+  .concept-card .aspect-\[2\.39\/1\] .card-stack-wrap {
+   left: 0.75rem !important;
+   right: auto !important;
+  }
+ }
+
 </style>
 </head>
 <body class="antialiased selection:bg-amber-600 selection:text-white">
@@ -2093,7 +2243,7 @@
         <div class="rotating-card-track">
          <span class="rotating-card-item active text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">01/06 60s Cinematic Kitchen Anthem</span>
          <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">02/06 4x Vertical Social Cutdowns</span>
-         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">03/06 On-Location Commercial Rig Manifest</span>
+         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">03/06 Location Commercial Rig Manifest</span>
          <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">04/06 Motivated Practical Key Lighting</span>
          <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">05/06 High-Speed Food Texture Framing</span>
          <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">06/06 DaVinci Resolve Master Grade</span>
@@ -2245,7 +2395,7 @@
          <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">03/06 Industrial Optical Rig Strategy</span>
          <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">04/06 Motivated Chiaroscuro Key Light</span>
          <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">05/06 B2B Buyer Conversion Manifest</span>
-         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">06/06 DaVinci Resolve Master Broadcast Stems</span>
+         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">06/06 DaVinci Master Broadcast Stems</span>
         </div>
        </div>
       </div>
@@ -2359,9 +2509,9 @@
          <span class="rotating-card-item active text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">01/12 110-Page Master Screenplay</span>
          <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">02/12 12-Slide Visual Lookbook Deck</span>
          <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">03/12 Official 10-Slide Pitch Deck</span>
-         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">04/12 $2.15M Budget Top Sheet ($2.0305M Net Cash SPV)</span>
-         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">05/12 35%–39% NJEDA Tax Credit ($543.4K–$605.5K Rebate)</span>
-         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">06/12 23-Day Master Production Plan ($195K Contingency)</span>
+         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">04/12 $2.15M Budget & Net Cash SPV</span>
+         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">05/12 35%–39% NJEDA Tax Credit Plan</span>
+         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">06/12 23-Day Master Production Plan</span>
         </div>
        </div>
       </div>
@@ -2443,7 +2593,7 @@
          <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">03/08 Anamorphic Visual Lookbook</span>
          <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">04/08 6-Location 12-Day Clustered Plan</span>
          <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">05/08 6-Camera Simultaneous Workflow</span>
-         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">06/08 $250K–$2.1M Scalable Budget &amp; NJEDA Waterfall</span>
+         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">06/08 $250K–$2.1M Scalable Budget</span>
          <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">07/08 Pre-Lit Spatial Blocking Blueprint</span>
          <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">08/08 Matriarchal &amp; Antagonist Packaging</span>
         </div>
@@ -2522,9 +2672,9 @@
         <span class="text-amber-400/90 font-bold uppercase tracking-wider text-[8px] flex-shrink-0">CO-PROD:</span>
         <div class="rotating-card-track">
          <span class="rotating-card-item active text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">01/06 200-Page Historical Horror Script</span>
-         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">02/06 $475,000 Gross Budget (100% Backed)</span>
-         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">03/06 SI Productions Co-Prod (0% Dilution)</span>
-         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">04/06 34%–39% Blended NJEDA Tax Credit Plan</span>
+         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">02/06 $475K Budget (100% Backed)</span>
+         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">03/06 SI Co-Production (0% Dilution)</span>
+         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">04/06 34%–39% NJEDA Tax Credit Plan</span>
          <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">05/06 North Jersey Period Locations</span>
          <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider">06/06 Anamorphic Tallow &amp; Fog Lookbook</span>
         </div>
@@ -2750,12 +2900,12 @@
          <span class="rotating-card-item active text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="0">01/12 110-Page Master Screenplay</span>
          <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="1">02/12 12-Slide Visual Lookbook Deck</span>
          <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="2">03/12 Official 10-Slide Pitch Deck</span>
-         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="3">04/12 $2.15M Budget Top Sheet ($2.0305M Net Cash SPV)</span>
-         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="4">05/12 35%–39% NJEDA Tax Credit ($543.4K–$605.5K Rebate)</span>
-         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="5">06/12 23-Day Master Production Plan ($195K Contingency)</span>
+         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="3">04/12 $2.15M Budget & Net Cash SPV</span>
+         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="4">05/12 35%–39% NJEDA Tax Credit Plan</span>
+         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="5">06/12 23-Day Master Production Plan</span>
          <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="6">07/12 Brand Sponsorship Stack Dossier</span>
          <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="7">08/12 Camera &amp; Multicam Case Study</span>
-         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="8">09/12 Cast &amp; Crew Sourcing Dossier ($260K ATL Cast Quotes)</span>
+         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="8">09/12 Cast &amp; Crew Sourcing Dossier</span>
          <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="9">10/12 Equipment &amp; Office Manifest</span>
          <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="10">11/12 Director's Thematic Project Bible</span>
          <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="11">12/12 Executive One-Pager Submission</span>
@@ -2855,7 +3005,7 @@
          <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="2">03/08 Anamorphic Visual Lookbook</span>
          <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="3">04/08 6-Location 12-Day Clustered Plan</span>
          <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="4">05/08 6-Camera Simultaneous Workflow</span>
-         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="5">06/08 $250K–$2.1M Scalable Budget &amp; NJEDA Waterfall</span>
+         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="5">06/08 $250K–$2.1M Scalable Budget</span>
          <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="6">07/08 Pre-Lit Spatial Blocking Blueprint</span>
          <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="7">08/08 Matriarchal &amp; Antagonist Packaging</span>
         </div>
@@ -2951,9 +3101,9 @@
         <div class="rotating-card-track">
          <span class="rotating-card-item active text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="0">01/06 200-Page Master Screenplay &amp; Bible</span>
          <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="1">02/06 Visual Lookbook &amp; Period Design</span>
-         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="2">03/06 $475,000 Gross Budget (100% Backed Model)</span>
-         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="3">04/06 SI Productions Co-Production (0% Dilution)</span>
-         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="4">05/06 34%–39% Blended NJEDA Tax Credit Schedule</span>
+         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="2">03/06 $475K Budget (100% Backed)</span>
+         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="3">04/06 SI Co-Production (0% Dilution)</span>
+         <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="4">05/06 34%–39% NJEDA Tax Credit Plan</span>
          <span class="rotating-card-item text-[9px] font-mono-hud text-[#E5E5E5] uppercase tracking-wider" data-index="5">06/06 North NJ Practical Location Manifest</span>
         </div>
        </div>
