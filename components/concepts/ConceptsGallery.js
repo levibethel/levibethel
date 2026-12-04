@@ -14,7 +14,7 @@ function renderConceptsGallery(projects) {
           <div>
             <div class="flex items-center gap-3 mb-2">
               <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest border border-amber-500/30 px-2.5 py-0.5 rounded bg-amber-500/10">
-                // PACKAGING & VISUAL SLATE
+                PACKAGING & VISUAL SLATE
               </span>
               <span class="text-[11px] font-mono-hud text-[#777] hidden sm:inline-flex items-center gap-1.5">
                 <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
@@ -67,7 +67,7 @@ function renderConceptsGallery(projects) {
 
           <div class="text-[11px] font-mono-hud text-[#555] flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-emerald-500/80 animate-pulse"></span>
-            <span>DIRECTOR & PRODUCER PACKAGES // READY TO PITCH</span>
+            <span>DIRECTOR & PRODUCER PACKAGES • READY TO PITCH</span>
           </div>
         </div>
       </div>
@@ -82,7 +82,7 @@ function renderConceptsGallery(projects) {
         <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-4 mb-8">
           <div>
             <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest block mb-2">
-              // PRODUCTION & PACKAGING CAPABILITIES
+              PRODUCTION & PACKAGING CAPABILITIES
             </span>
             <h3 class="text-2xl sm:text-3xl md:text-4xl text-white font-serif-title">
               Built for Political Campaigns, Commercial Brands & Feature Films
@@ -98,7 +98,7 @@ function renderConceptsGallery(projects) {
           <div class="depth-card bg-[#0A0A0E] border border-[#1F1F26] rounded-xl p-6 md:p-7 flex flex-col justify-between h-full hover:border-amber-500/50">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="text-[11px] font-mono-hud font-bold text-amber-400 uppercase tracking-wider">01 // POLITICAL CAMPAIGN MEDIA</span>
+                <span class="text-[11px] font-mono-hud font-bold text-amber-400 uppercase tracking-wider">01 • POLITICAL CAMPAIGN MEDIA</span>
                 <span class="text-[10px] font-mono-hud text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded uppercase">RAPID DEPLOYMENT</span>
               </div>
               <h4 class="text-xl text-white font-serif-title mb-2.5">
@@ -127,7 +127,7 @@ function renderConceptsGallery(projects) {
           <div class="depth-card bg-[#0A0A0E] border border-[#1F1F26] rounded-xl p-6 md:p-7 flex flex-col justify-between h-full hover:border-amber-500/50">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="text-[11px] font-mono-hud font-bold text-amber-400 uppercase tracking-wider">02 // COMMERCIAL PACKAGES</span>
+                <span class="text-[11px] font-mono-hud font-bold text-amber-400 uppercase tracking-wider">02 • COMMERCIAL PACKAGES</span>
                 <span class="text-[10px] font-mono-hud text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded uppercase">1 SHOOT → 10X ADS</span>
               </div>
               <h4 class="text-xl text-white font-serif-title mb-2.5">
@@ -156,7 +156,7 @@ function renderConceptsGallery(projects) {
           <div class="depth-card bg-[#0A0A0E] border border-[#1F1F26] rounded-xl p-6 md:p-7 flex flex-col justify-between h-full hover:border-amber-500/50">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="text-[11px] font-mono-hud font-bold text-amber-400 uppercase tracking-wider">03 // FILM PACKAGING & PRODUCTION</span>
+                <span class="text-[11px] font-mono-hud font-bold text-amber-400 uppercase tracking-wider">03 • FILM PACKAGING & PRODUCTION</span>
                 <span class="text-[10px] font-mono-hud text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded uppercase">35%–39% NJ TAX CREDIT</span>
               </div>
               <h4 class="text-xl text-white font-serif-title mb-2.5">

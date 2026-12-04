@@ -14,7 +14,7 @@ const CONCEPTS_DATA = [
     "fallbackThumbnail": "assets/images/concepts/the-binding-seam.jpg",
     "aspectRatio": "2.39:1",
     "deckSlides": "Completely Packaged Suite",
-    "confidentialityLevel": "CONFIDENTIAL // WGA REGISTERED IP \u2022 PROTECTED SLATE",
+    "confidentialityLevel": "CONFIDENTIAL • WGA REGISTERED IP \u2022 PROTECTED SLATE",
     "visualTone": "Barnegat Fog \u2022 Obsidian Pitch Pines \u2022 Bog Iron Rust & Amber Flare",
     "tags": [
       "Feature Film",
@@ -53,7 +53,7 @@ const CONCEPTS_DATA = [
     "fallbackThumbnail": "essential3.jpg",
     "aspectRatio": "2.39:1",
     "deckSlides": "Fully Packaged Lookbook & Assets",
-    "confidentialityLevel": "CONFIDENTIAL // FINANCING & PACKAGING SUITE",
+    "confidentialityLevel": "CONFIDENTIAL • FINANCING & PACKAGING SUITE",
     "visualTone": "Character Dynamics \u2022 High-Friction Shadows \u2022 Urban Twilight & Tungsten",
     "tags": [
       "Feature Film",
@@ -88,7 +88,7 @@ const CONCEPTS_DATA = [
     "fallbackThumbnail": "assets/images/concepts/salt-and-skin.jpg",
     "aspectRatio": "2.39:1",
     "deckSlides": "Co-Production Packaging Suite",
-    "confidentialityLevel": "CONFIDENTIAL // WGA REGISTERED IP \u2022 CO-PRODUCTION SLATE",
+    "confidentialityLevel": "CONFIDENTIAL • WGA REGISTERED IP \u2022 CO-PRODUCTION SLATE",
     "visualTone": "Colonial Timber \u2022 Salt Marsh Mist \u2022 Chiaroscuro Candlelight & Iron",
     "tags": [
       "Feature Film",
@@ -121,7 +121,7 @@ const CONCEPTS_DATA = [
     "fallbackThumbnail": "essential2.jpg",
     "aspectRatio": "2.39:1",
     "deckSlides": "6 Slides",
-    "confidentialityLevel": "CONFIDENTIAL // PROPRIETARY COMMERCIAL SPEC",
+    "confidentialityLevel": "CONFIDENTIAL • PROPRIETARY COMMERCIAL SPEC",
     "visualTone": "Anamorphic Optics \u2022 Desert Dawn \u2022 High-Contrast Motivated Light",
     "tags": [
       "Commercial Deck",

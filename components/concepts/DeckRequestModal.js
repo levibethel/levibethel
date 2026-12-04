@@ -13,7 +13,7 @@ function renderDeckRequestModal() {
         <div class="flex justify-between items-start mb-6 border-b border-[#1E1E24] pb-4">
           <div>
             <span class="text-[10px] font-mono-hud text-amber-500 uppercase tracking-widest block mb-1">
-              // DECK ACCESS PROTOCOL • CONFIDENTIAL
+              DECK ACCESS PROTOCOL • CONFIDENTIAL
             </span>
             <h3 class="text-2xl sm:text-3xl font-hero text-white tracking-wide">
               REQUEST PACKAGING DOSSIER
@@ -47,7 +47,7 @@ function renderDeckRequestModal() {
             <div>
               <label class="block text-[11px] font-mono-hud text-amber-400 uppercase tracking-wider mb-1.5 flex items-center justify-between">
                 <span>Target Concept</span>
-                <span class="text-[9px] text-[#666]">// AUTO-CAPTURED (READ-ONLY)</span>
+                <span class="text-[9px] text-[#666]">AUTO-CAPTURED (READ-ONLY)</span>
               </label>
               <div class="relative">
                 <input 
@@ -153,7 +153,7 @@ function renderDeckRequestModal() {
             <div id="modal-project-goal-container" class="hidden">
               <label for="modal-project-goal" class="block text-[11px] font-mono-hud text-amber-400 uppercase tracking-wider mb-1.5 flex items-center justify-between">
                 <span>Your Project / Campaign Goal</span>
-                <span class="text-[9px] text-[#888]">// COMMERCIAL SCOPE & OBJECTIVES</span>
+                <span class="text-[9px] text-[#888]">COMMERCIAL SCOPE & OBJECTIVES</span>
               </label>
               <textarea
                 id="modal-project-goal"
@@ -205,7 +205,7 @@ function renderDeckRequestModal() {
           </svg>
         </div>
         <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest block mb-2">
-          // FINAL STEP: CLIENT TRANSMISSION
+          FINAL STEP: CLIENT TRANSMISSION
         </span>
         <h3 class="text-2xl font-hero text-white mb-2">
           SEND INQUIRY VIA EMAIL APP

@@ -27,7 +27,7 @@ function triggerSecurityToast(msg) {
   const toast = document.getElementById('securityToast');
   const label = document.getElementById('securityToastMessage');
   if (!toast || !label) return;
-  label.innerText = msg || 'Fermion Bec Productions // WGA & Commercial IP Protected';
+  label.innerText = msg || 'Fermion Bec Productions • WGA & Commercial IP Protected';
   toast.classList.add('show');
   setTimeout(() => {
     toast.classList.remove('show');
@@ -160,7 +160,7 @@ async function handleDeckRequestSubmit(event) {
   // Build Structured Email Content
   const emailSubject = `[FBP DECK REQUEST] ${projectTitle} - ${requesterCompany} (${refCode})`;
   const emailBodyText = `==================================================\n` +
-    `FERMION BEC PRODUCTIONS // DECK ACCESS PROTOCOL\n` +
+    `FERMION BEC PRODUCTIONS • DECK ACCESS PROTOCOL\n` +
     `==================================================\n` +
     `REFERENCE CODE : ${refCode}\n` +
     `TIMESTAMP      : ${timestamp}\n\n` +
@@ -363,11 +363,11 @@ function initAssetProtectionShields() {
     img.setAttribute('draggable', 'false');
     img.addEventListener('dragstart', (e) => {
       e.preventDefault();
-      triggerSecurityToast('Fermion Bec Productions // Lookbook & Visual IP Protected');
+      triggerSecurityToast('Fermion Bec Productions • Lookbook & Visual IP Protected');
     });
     img.addEventListener('contextmenu', (e) => {
       e.preventDefault();
-      triggerSecurityToast('Fermion Bec Productions // Lookbook & Visual IP Protected');
+      triggerSecurityToast('Fermion Bec Productions • Lookbook & Visual IP Protected');
     });
   });
 }

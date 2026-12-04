@@ -347,7 +347,7 @@
    display: none !important;
   }
   body:not(.clearance-verified)::before {
-   content: "FERMION BEC PRODUCTIONS // EXECUTIVE CLEARANCE REQUIRED — UNAUTHORIZED PRINT BLOCKED";
+   content: "FERMION BEC PRODUCTIONS • EXECUTIVE CLEARANCE REQUIRED — UNAUTHORIZED PRINT BLOCKED";
    display: block !important;
    font-family: monospace;
    font-size: 14pt;
@@ -807,6 +807,96 @@
   box-shadow: 0 14px 34px -8px rgba(0, 0, 0, 0.8), 0 0 24px -6px rgba(56, 189, 248, 0.28), inset 0 1px 0 0 rgba(255, 255, 255, 0.45) !important;
  }
 
+
+ /* 7. Seamless Edge-Scrolling Tab Distortion, Unclipped Descenders & Pill/Soft-Curve Harmonization (Zero Sharp Corners) */
+ #hero h2 {
+  line-height: 1.16 !important;
+  padding-bottom: 0.14em !important;
+  overflow: visible !important;
+ }
+ header h1, section h2.font-serif-title, section h2.font-hero {
+  line-height: 1.14 !important;
+  padding-bottom: 0.08em !important;
+ }
+
+ /* Remove all separate visible droplets on tab & carousel edges; apply seamless edge-fade & optical distortion to tabs scrolling into carousel edges */
+ .role-nav::before,
+ .role-nav::after,
+ .nav-pill-slider::before,
+ .nav-pill-slider::after {
+  content: none !important;
+  display: none !important;
+ }
+ .role-nav {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0px, rgba(0, 0, 0, 0.35) 16px, #000 44px, #000 calc(100% - 44px), rgba(0, 0, 0, 0.35) calc(100% - 16px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0px, rgba(0, 0, 0, 0.35) 16px, #000 44px, #000 calc(100% - 44px), rgba(0, 0, 0, 0.35) calc(100% - 16px), transparent 100%);
+ }
+ .nav-pill-btn,
+ .role-btn {
+  transform-origin: center center;
+  will-change: transform, filter, opacity;
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, opacity 0.15s ease !important;
+ }
+
+ /* Unified Soft-Corner & Pill-Button Design Language (Zero Sharp Corners) */
+ .rounded {
+  border-radius: 1.15rem !important;
+ }
+ .rounded-lg {
+  border-radius: 1.25rem !important;
+ }
+ .rounded-xl {
+  border-radius: 1.5rem !important;
+ }
+ .rounded-2xl {
+  border-radius: 1.75rem !important;
+ }
+ button,
+ a.rounded,
+ a.rounded-lg,
+ a.rounded-xl,
+ a.btn-hire,
+ a.btn-gold,
+ a.btn-secondary,
+ .btn-hire,
+ .btn-gold,
+ .btn-secondary,
+ .btn-deck-request,
+ .concept-filter-btn,
+ #offers a,
+ #concepts-packaging a.rounded,
+ #tab-focus-bar button {
+  border-radius: 9999px !important;
+ }
+ .option-btn {
+  border-radius: 1.35rem !important;
+ }
+ span.rounded,
+ div.rounded.inline-flex,
+ .concept-card span.rounded,
+ #visual-debt span.rounded,
+ #offers span.rounded,
+ #work span.rounded,
+ #film-packages span.rounded,
+ #concepts-packaging span.rounded,
+ #engine span.rounded,
+ #agency span.rounded,
+ #careers span.rounded {
+  border-radius: 9999px !important;
+ }
+ /* Restore soft layered glass cards inside containers (override border-radius: 0 !important) */
+ .depth-card .bg-\[\#060807\],
+ .depth-card .bg-\[\#0E1210\],
+ .bg-\[\#0A0D0B\] .bg-\[\#060807\],
+ .bg-\[\#0A0D0B\] .bg-\[\#0E1210\],
+ .bg-\[\#0A0A0C\] .bg-\[\#070709\] {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.05) 0%, rgba(10, 16, 28, 0.58) 100%) !important;
+  border: 1px solid rgba(186, 230, 253, 0.11) !important;
+  border-radius: 1.25rem !important;
+  padding: 0.85rem 1.1rem !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 20px -8px rgba(0, 0, 0, 0.55) !important;
+ }
+
 </style>
 </head>
 <body class="antialiased selection:bg-amber-600 selection:text-white" oncontextmenu="handleRightClick(event)">
@@ -818,7 +908,7 @@
      <animate attributeName="baseFrequency" values="0.018 0.065;0.024 0.082;0.018 0.065" dur="9s" repeatCount="indefinite" />
     </feTurbulence>
     <feGaussianBlur in="liquidRipple" stdDeviation="1.4" result="smoothRipple" />
-    <feDisplacementMap in="SourceGraphic" in2="smoothRipple" scale="7" xChannelSelector="R" yChannelSelector="G" />
+    <feDisplacementMap in="SourceGraphic" in2="smoothRipple" scale="4" xChannelSelector="R" yChannelSelector="G" />
    </filter>
   </defs>
  </svg>
@@ -839,7 +929,7 @@
  <!-- SECURITY TOAST NOTIFICATION -->
  <div id="securityToast" class="bg-[#0E0E12] border border-amber-500/50 text-white px-4 py-3 rounded-lg shadow-[0_0_30px_rgba(0,0,0,0.9)] flex items-center gap-3 font-mono-hud text-xs">
   <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
-  <span id="securityToastMessage">Fermion Bec Productions // Proprietary Document Protected</span>
+  <span id="securityToastMessage">Fermion Bec Productions • Proprietary Document Protected</span>
  </div>
 
  <!-- EXECUTIVE ACCESS GATE OVERLAY (DUAL-STATE CLEARANCE) -->
@@ -877,7 +967,7 @@
       class="cinema-input text-center text-sm uppercase tracking-widest font-mono-hud"
       autofocus
      >
-     <p id="gateErrorMessage" class="text-red-400 text-[11px] font-mono-hud mt-2 hidden">INVALID KEY // CLEARANCE DENIED</p>
+     <p id="gateErrorMessage" class="text-red-400 text-[11px] font-mono-hud mt-2 hidden">INVALID KEY • CLEARANCE DENIED</p>
     </div>
 
     <button type="submit" class="btn-gold w-full justify-center">
@@ -925,7 +1015,7 @@
  <div class="mb-8 p-3.5 rounded-lg bg-[#0E0E12] border border-amber-500/30 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-[10px] font-mono-hud text-[#888]">
   <div class="flex items-center gap-2">
    <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-   <span class="text-amber-400 font-bold uppercase tracking-wider">RESTRICTED COMMERCIAL SPECIFICATION // TRADE SECRET</span>
+   <span class="text-amber-400 font-bold uppercase tracking-wider">RESTRICTED COMMERCIAL SPECIFICATION • TRADE SECRET</span>
    <span>• N.J.S.A. 56:15-1 &amp; 18 U.S.C. § 1836</span>
   </div>
   <div id="authStatusBadge" class="text-emerald-400 font-semibold flex items-center gap-1.5">
@@ -943,7 +1033,7 @@
      <span class="text-xs font-mono-hud text-amber-500 border border-amber-500/30 px-2 py-0.5 rounded bg-amber-500/10 tracking-widest uppercase">Fermion Bec Productions</span>
      <span class="text-xs font-mono-hud text-emerald-400 flex items-center gap-1.5">
       <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-      COMMERCIAL SOW // 2026
+      COMMERCIAL SOW • 2026
      </span>
     </div>
     <h1 class="text-4xl md:text-6xl text-white font-hero tracking-wider">
@@ -983,7 +1073,7 @@
  <div class="depth-card mb-14 bg-[#0A0A0C] border border-amber-500/40 p-6 md:p-8 rounded-xl relative no-print shadow-[0_0_30px_rgba(217,119,6,0.1)]">
   <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 pb-6 border-b border-[#1C1C22]">
    <div>
-    <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest block mb-1">// THREE-STEP EXECUTION PROTOCOL</span>
+    <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest block mb-1">THREE-STEP EXECUTION PROTOCOL</span>
     <h3 class="text-xl md:text-2xl text-white font-hero tracking-wider">CONFIGURE SCOPE, LOCK DISCOVERY, THEN DIGITALLY SEAL</h3>
     <p class="text-xs text-[#888] font-mono-hud mt-1">High-ticket commercial productions require technical feasibility and schedule alignment prior to contract execution.</p>
    </div>
@@ -1000,7 +1090,7 @@
   <div class="pt-6">
    <div class="flex items-center gap-3 mb-3">
     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-    <span class="text-xs font-mono-hud text-emerald-400 font-bold uppercase tracking-wider">// 2-7-21 ONBOARDING GUARANTEE &amp; DELIVERY STANDARD</span>
+    <span class="text-xs font-mono-hud text-emerald-400 font-bold uppercase tracking-wider">2-7-21 ONBOARDING GUARANTEE &amp; DELIVERY STANDARD</span>
     <span class="text-[10px] font-mono-hud text-[#666] hidden md:inline">• COMMITTED EXECUTION VELOCITY</span>
    </div>
    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -1033,7 +1123,7 @@
  <section id="step-client-info" class="mb-20 depth-reveal">
   <div class="mb-6 flex justify-between items-end">
    <div>
-    <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest">// STEP 01: SCOPE CONFIGURATION</span>
+    <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest">STEP 01: SCOPE CONFIGURATION</span>
     <h2 class="text-3xl md:text-4xl text-white font-hero tracking-wider">SELECT ENGAGEMENT &amp; CLIENT CUSTOMIZATION</h2>
    </div>
    <span class="text-xs font-mono-hud text-[#777] hidden sm:block">LIVE CONTRACT SYNCHRONIZATION</span>
@@ -1045,7 +1135,7 @@
    <div class="mb-12 pb-10 border-b border-[#18181D]">
     <div class="flex items-center justify-between mb-5">
      <div>
-      <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest block mb-0.5">01 // SINGLE-CAMPAIGN ENGAGEMENTS</span>
+      <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest block mb-0.5">01 • SINGLE-CAMPAIGN ENGAGEMENTS</span>
       <h3 class="text-lg md:text-xl text-white font-hero tracking-wider">FIXED-SCOPE COMMERCIAL CAMPAIGNS</h3>
      </div>
      <span class="text-[10px] font-mono-hud text-emerald-400 uppercase">CLICK TO SELECT CAMPAIGN</span>
@@ -1108,7 +1198,7 @@
    <!-- SECTION B: THE PARTNERSHIP LADDER — RECURRING RETAINERS (UNIFIED 3-COLUMN GRID) -->
    <div id="retainerSelectionContainer" class="mb-12 pb-10 border-b border-[#18181D]">
     <div class="mb-6">
-     <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest block mb-0.5">02 // RECURRING RETAINER INFRASTRUCTURE</span>
+     <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest block mb-0.5">02 • RECURRING RETAINER INFRASTRUCTURE</span>
      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
       <h3 id="retainerHeadingLabel" class="text-xl md:text-2xl text-white font-hero tracking-wider">THE PARTNERSHIP LADDER</h3>
       <button type="button" onclick="clearRetainerAttachment()" class="text-[10px] font-mono-hud text-[#888] hover:text-amber-400 border border-[#26262E] px-2.5 py-1 rounded self-start sm:self-auto">
@@ -1123,12 +1213,12 @@
     <input type="radio" name="retainerChoice" id="retainerNoneRadio" value="None" checked class="hidden">
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-     <!-- Card 1 — TIER 01 // CONTENT INFRASTRUCTURE ($4,000 / mo) -->
-     <label id="retainerCardTier1" class="option-card depth-card flex flex-col justify-between h-full cursor-pointer" onclick="selectRetainerTier('Tier 01 // Content Infrastructure ($4,000/mo)', 4000, this)">
-      <input type="radio" name="retainerChoice" value="Tier 01 // Content Infrastructure ($4,000/mo)" class="hidden">
+     <!-- Card 1 — TIER 01 • CONTENT INFRASTRUCTURE ($4,000 / mo) -->
+     <label id="retainerCardTier1" class="option-card depth-card flex flex-col justify-between h-full cursor-pointer" onclick="selectRetainerTier('Tier 01 • Content Infrastructure ($4,000/mo)', 4000, this)">
+      <input type="radio" name="retainerChoice" value="Tier 01 • Content Infrastructure ($4,000/mo)" class="hidden">
       <div>
        <div class="flex items-center justify-between gap-2 mb-2">
-        <span class="text-xs font-mono-hud text-amber-500 font-bold">TIER 01 // CONTENT INFRASTRUCTURE</span>
+        <span class="text-xs font-mono-hud text-amber-500 font-bold">TIER 01 • CONTENT INFRASTRUCTURE</span>
         <span class="text-[9px] font-mono-hud text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded uppercase">FOUNDATION</span>
        </div>
        <p class="text-[11px] text-[#888] font-mono-hud mb-4">Med Spas, Luxury Real Estate, Specialized Industrial</p>
@@ -1145,15 +1235,15 @@
       </span>
      </label>
 
-     <!-- Card 2 — TIER 02 // GROWTH MEDIA PARTNER ($7,000 / mo) -->
-     <label id="retainerCardTier2" class="option-card depth-card border-amber-500 flex flex-col justify-between h-full relative cursor-pointer shadow-[0_0_25px_rgba(217,119,6,0.15)]" onclick="selectRetainerTier('Tier 02 // Growth Media Partner ($7,000/mo)', 7000, this)">
-      <input type="radio" name="retainerChoice" value="Tier 02 // Growth Media Partner ($7,000/mo)" class="hidden">
+     <!-- Card 2 — TIER 02 • GROWTH MEDIA PARTNER ($7,000 / mo) -->
+     <label id="retainerCardTier2" class="option-card depth-card border-amber-500 flex flex-col justify-between h-full relative cursor-pointer shadow-[0_0_25px_rgba(217,119,6,0.15)]" onclick="selectRetainerTier('Tier 02 • Growth Media Partner ($7,000/mo)', 7000, this)">
+      <input type="radio" name="retainerChoice" value="Tier 02 • Growth Media Partner ($7,000/mo)" class="hidden">
       <span class="absolute -top-3 right-5 bg-amber-500 text-black text-[9px] font-mono-hud font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-       MOST POPULAR // GROWTH
+       MOST POPULAR • GROWTH
       </span>
       <div>
        <div class="flex items-center justify-between gap-2 mb-2">
-        <span class="text-xs font-mono-hud text-amber-400 font-bold">TIER 02 // GROWTH MEDIA PARTNER</span>
+        <span class="text-xs font-mono-hud text-amber-400 font-bold">TIER 02 • GROWTH MEDIA PARTNER</span>
        </div>
        <p class="text-[11px] text-[#888] font-mono-hud mb-4">Mid-Market B2B Leaders ($10M–$100M ARR), Logistics Fleets, Tech</p>
        <div class="text-3xl text-amber-500 font-hero mb-4 pb-3 border-b border-[#1C1C22]">$7,000 <span class="text-xs font-mono-hud text-[#777] font-normal">/ mo</span></div>
@@ -1169,12 +1259,12 @@
       </span>
      </label>
 
-     <!-- Card 3 — TIER 03 // STUDIO INFRASTRUCTURE ($12,000 / mo) -->
-     <label id="retainerCardTier3" class="option-card depth-card flex flex-col justify-between h-full cursor-pointer" onclick="selectRetainerTier('Tier 03 // Studio Infrastructure ($12,000/mo)', 12000, this)">
-      <input type="radio" name="retainerChoice" value="Tier 03 // Studio Infrastructure ($12,000/mo)" class="hidden">
+     <!-- Card 3 — TIER 03 • STUDIO INFRASTRUCTURE ($12,000 / mo) -->
+     <label id="retainerCardTier3" class="option-card depth-card flex flex-col justify-between h-full cursor-pointer" onclick="selectRetainerTier('Tier 03 • Studio Infrastructure ($12,000/mo)', 12000, this)">
+      <input type="radio" name="retainerChoice" value="Tier 03 • Studio Infrastructure ($12,000/mo)" class="hidden">
       <div>
        <div class="flex items-center justify-between gap-2 mb-2">
-        <span class="text-xs font-mono-hud text-amber-500 font-bold">TIER 03 // STUDIO INFRASTRUCTURE</span>
+        <span class="text-xs font-mono-hud text-amber-500 font-bold">TIER 03 • STUDIO INFRASTRUCTURE</span>
         <span class="text-[9px] font-mono-hud text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded uppercase">FULL ENGINE</span>
        </div>
        <p class="text-[11px] text-[#888] font-mono-hud mb-4">Regional Healthcare Networks, Pharma, $50M–$100M+ Corporate HQs</p>
@@ -1197,7 +1287,7 @@
    <!-- SECTION C: PROGRAMMATIC DOOH & CONNECTED TV OUTREACH BUCKET ADD-ON -->
    <div id="doohSelectionContainer" class="mb-12 pb-10 border-b border-[#18181D]">
     <div class="mb-6">
-     <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest block mb-0.5">03 // PROGRAMMATIC DIGITAL BILLBOARDS &amp; CONNECTED TV OUTREACH BUCKET</span>
+     <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest block mb-0.5">03 • PROGRAMMATIC DIGITAL BILLBOARDS &amp; CONNECTED TV OUTREACH BUCKET</span>
      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
       <h3 class="text-xl md:text-2xl text-white font-hero tracking-wider">DIGITAL BILLBOARD &amp; STREAMING TV DEPLOYMENT (OPTIONAL ADD-ON)</h3>
       <button type="button" onclick="clearDoohAttachment()" class="text-[10px] font-mono-hud text-[#888] hover:text-amber-400 border border-[#26262E] px-2.5 py-1 rounded self-start sm:self-auto">
@@ -1245,7 +1335,7 @@
    <!-- SECTION D: PRODUCTION MULTIPLIERS & TECHNICAL ADD-ONS (4-ITEM SPEC GRID) -->
    <div class="mb-12 pb-10 border-b border-[#18181D]">
     <div class="mb-5">
-     <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest font-bold block mb-0.5">04 // PRODUCTION MULTIPLIERS &amp; TECHNICAL ADD-ONS</span>
+     <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest font-bold block mb-0.5">04 • PRODUCTION MULTIPLIERS &amp; TECHNICAL ADD-ONS</span>
      <p class="text-xs text-[#888] font-mono-hud leading-relaxed">
       Modular capabilities added per shoot day or per campaign—zero bloated agency markups.
      </p>
@@ -1388,28 +1478,28 @@
  <section class="mb-20 depth-reveal">
   <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
    <div class="depth-card bg-[#0A0A0C] border border-[#1F1F24] p-6 rounded-xl">
-    <span class="text-[10px] font-mono-hud text-amber-500 uppercase tracking-widest block mb-1">// PRODUCER ENTITY</span>
+    <span class="text-[10px] font-mono-hud text-amber-500 uppercase tracking-widest block mb-1">PRODUCER ENTITY</span>
     <h3 class="font-serif-title text-base text-white font-semibold mb-1">Fermion Bec Productions</h3>
     <p class="text-xs text-[#888] font-mono-hud">Toms River, NJ 08753</p>
     <a href="https://fermionbecproductions.com" target="_blank" class="text-xs text-amber-400 underline font-mono-hud mt-2 block">fermionbecproductions.com</a>
    </div>
 
    <div class="depth-card bg-[#0A0A0C] border border-[#1F1F24] p-6 rounded-xl">
-    <span class="text-[10px] font-mono-hud text-amber-500 uppercase tracking-widest block mb-1">// CLIENT ENTITY</span>
+    <span class="text-[10px] font-mono-hud text-amber-500 uppercase tracking-widest block mb-1">CLIENT ENTITY</span>
     <h3 id="displayClientCompany" class="font-serif-title text-base text-white font-semibold mb-1">[Client Organization]</h3>
     <p id="displayClientLocation" class="text-xs text-[#888] font-mono-hud">Tri-State / On Location</p>
     <span id="displayClientSignatory" class="text-xs text-amber-400 font-mono-hud mt-2 block">Signatory: Pending Input</span>
    </div>
 
    <div class="depth-card bg-[#0A0A0C] border border-[#1F1F24] p-6 rounded-xl">
-    <span class="text-[10px] font-mono-hud text-amber-500 uppercase tracking-widest block mb-1">// INVESTMENT &amp; TERMS</span>
+    <span class="text-[10px] font-mono-hud text-amber-500 uppercase tracking-widest block mb-1">INVESTMENT &amp; TERMS</span>
     <h3 id="displayInvestmentTotal" class="font-serif-title text-2xl text-white font-bold mb-1">$50,000 USD</h3>
     <p id="displayPaymentTerms" class="text-xs text-emerald-400 font-mono-hud">Terms: Option A (30% / 40% / 30%)</p>
     <span id="displayRetainerAttached" class="text-[11px] text-[#888] font-mono-hud block mt-1">Retainer: None</span>
    </div>
 
    <div class="depth-card bg-[#0A0A0C] border border-[#1F1F24] p-6 rounded-xl">
-    <span class="text-[10px] font-mono-hud text-amber-500 uppercase tracking-widest block mb-1">// PRODUCTION DATES</span>
+    <span class="text-[10px] font-mono-hud text-amber-500 uppercase tracking-widest block mb-1">PRODUCTION DATES</span>
     <h3 id="displayTimeline" class="font-serif-title text-lg text-white font-bold mb-1">Q4 2026 (Target Window)</h3>
     <p id="displayExecutionPacing" class="text-xs text-[#888] font-mono-hud">5-Week Execution Runway</p>
     <span id="displayCrewSpec" class="text-[11px] text-amber-400 font-mono-hud mt-1 block">● 13-Person Production Crew</span>
@@ -1421,7 +1511,7 @@
  <section id="step-booking" class="mb-20 depth-reveal">
   <div class="mb-6 flex justify-between items-end">
    <div>
-    <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest">// STEP 02: SCHEDULE ALIGNMENT</span>
+    <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest">STEP 02: SCHEDULE ALIGNMENT</span>
     <h2 class="text-3xl md:text-4xl text-white font-hero tracking-wider">BOOK TECHNICAL DISCOVERY &amp; KICKOFF</h2>
    </div>
    <span class="text-xs font-mono-hud text-emerald-400">CALENDAR RESERVATION PROTOCOL</span>
@@ -1464,10 +1554,10 @@
  <section class="mb-20 depth-reveal">
   <div class="mb-6 flex justify-between items-end">
    <div>
-    <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest">// SCOPE OF DELIVERABLES</span>
+    <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest">SCOPE OF DELIVERABLES</span>
     <h2 class="text-3xl md:text-4xl text-white font-hero tracking-wider">CONTRACTED MASTER ASSETS</h2>
    </div>
-   <span class="text-xs font-mono-hud text-[#777] hidden sm:block">DAVINCI WIDE GAMUT // PRORES 422 HQ</span>
+   <span class="text-xs font-mono-hud text-[#777] hidden sm:block">DAVINCI WIDE GAMUT • PRORES 422 HQ</span>
   </div>
 
   <div class="bg-[#0A0A0C] border border-[#1F1F24] rounded-xl overflow-x-auto">
@@ -1519,7 +1609,7 @@
  <section id="step-signing" class="mb-24 depth-reveal">
   <div class="mb-6 flex justify-between items-end">
    <div>
-    <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest">// STEP 03: LEGAL EXECUTION</span>
+    <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest">STEP 03: LEGAL EXECUTION</span>
     <h2 class="text-3xl md:text-4xl text-white font-hero tracking-wider">CREATIVE SERVICES AGREEMENT (CSA)</h2>
    </div>
    <span class="text-xs font-mono-hud text-amber-500">GOVERNING LAW: NEW JERSEY</span>
@@ -1583,7 +1673,7 @@
 
     <!-- Producer Signatory (Locked) -->
     <div class="space-y-4">
-     <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest block">// PRODUCER SIGNATORY</span>
+     <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest block">PRODUCER SIGNATORY</span>
      <div class="border-b border-white/20 pb-2 pt-6">
       <span class="font-serif-sub italic text-2xl text-amber-400">Peter Bethel</span>
      </div>
@@ -1598,7 +1688,7 @@
     <!-- Client Signatory (Interactive Input & Pad) -->
     <div class="space-y-4">
      <div class="flex justify-between items-center">
-      <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest block">// CLIENT SIGNATORY</span>
+      <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest block">CLIENT SIGNATORY</span>
       <button type="button" onclick="clearSignature()" class="text-[10px] font-mono-hud text-red-400 hover:underline no-print">Clear Signature</button>
      </div>
 
@@ -1629,7 +1719,7 @@
     <div class="flex items-start sm:items-center gap-3">
      <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse mt-1 sm:mt-0 flex-shrink-0"></span>
      <div class="text-xs font-mono-hud">
-      <span class="text-amber-400 font-bold uppercase tracking-wider block sm:inline">// STRIPE MILESTONE SETTLEMENT READY:</span>
+      <span class="text-amber-400 font-bold uppercase tracking-wider block sm:inline">STRIPE MILESTONE SETTLEMENT READY:</span>
       <span id="stripePreviewMilestoneText" class="text-white font-semibold ml-0 sm:ml-1.5">$15,000 USD (30% Signing Milestone — 02. Flagship Campaign)</span>
       <span id="stripePreviewDoohAddon" class="text-amber-300/90 hidden"></span>
      </div>
@@ -1667,7 +1757,7 @@
    <div class="flex justify-between items-start pb-4 mb-5 border-b border-[#1E1E24]">
     <div>
      <span class="text-[10px] font-mono-hud text-amber-500 uppercase tracking-widest block mb-1">
-      // STRIPE MILESTONE SETTLEMENT TERMINAL • PCI-DSS LEVEL 1
+      STRIPE MILESTONE SETTLEMENT TERMINAL • PCI-DSS LEVEL 1
      </span>
      <h3 class="text-xl sm:text-2xl font-hero text-white tracking-wider" id="stripeModalTitle">
       INITIALIZE MILESTONE PAYMENT
@@ -1736,7 +1826,7 @@
      <!-- PANEL A: US BANK / ACH DIRECT DEBIT INPUTS -->
      <div id="achFieldsPanel" class="p-4 rounded-xl bg-[#070709] border border-[#222228] space-y-3.5">
       <div class="flex items-center justify-between border-b border-[#1A1A20] pb-2">
-       <span class="text-[10px] font-mono-hud text-emerald-400 uppercase tracking-widest font-bold">// US BANK ACCOUNT • ACH DIRECT DEBIT DETAILS</span>
+       <span class="text-[10px] font-mono-hud text-emerald-400 uppercase tracking-widest font-bold">US BANK ACCOUNT • ACH DIRECT DEBIT DETAILS</span>
        <span class="text-[10px] font-mono-hud text-[#777]">256-BIT TLS ENCRYPTED</span>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1784,7 +1874,7 @@
      <!-- PANEL B: CORPORATE CREDIT / DEBIT CARD INPUTS -->
      <div id="cardFieldsPanel" class="p-4 rounded-xl bg-[#070709] border border-[#222228] space-y-3.5 hidden">
       <div class="flex items-center justify-between border-b border-[#1A1A20] pb-2">
-       <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest font-bold">// CORPORATE CARD • INSTANT CHECKOUT DETAILS</span>
+       <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest font-bold">CORPORATE CARD • INSTANT CHECKOUT DETAILS</span>
        <span id="detectedCardBrandBadge" class="text-[10px] font-mono-hud text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded">VISA • MC • AMEX</span>
       </div>
       <div>
@@ -1809,7 +1899,7 @@
 
      <!-- SHARED BILLING ADDRESS & SAVE PAYMENT METHOD (REQUIRED BY FIELD INTENTS) -->
      <div class="p-4 rounded-xl bg-[#070709] border border-[#222228] space-y-3">
-      <span class="text-[10px] font-mono-hud text-[#AAA] uppercase tracking-widest font-bold block">// BILLING ADDRESS &amp; TAX JURISDICTION (REQUIRED)</span>
+      <span class="text-[10px] font-mono-hud text-[#AAA] uppercase tracking-widest font-bold block">BILLING ADDRESS &amp; TAX JURISDICTION (REQUIRED)</span>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
        <div class="sm:col-span-2">
         <input type="text" id="billingAddressStreet" class="cinema-input text-xs py-2" placeholder="Corporate Billing Street Address *" autocomplete="billing street-address" required>
@@ -2014,7 +2104,7 @@
   const cleanLabel = String(clearanceLabel || 'AUTHORIZED PARTNER').replace(/[^A-Z0-9 _•/-]/gi, '').substring(0, 36);
   const shortToken = String(sessionToken || 'VERIFIED').substring(0, 12).toUpperCase();
   const dateStamp = new Date().toISOString().slice(0, 10);
-  const stampText = `FBP CONFIDENTIAL // ${cleanLabel} • ${shortToken} • ${dateStamp}`;
+  const stampText = `FBP CONFIDENTIAL • ${cleanLabel} • ${shortToken} • ${dateStamp}`;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="520" height="260"><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#F59E0B" font-family="monospace" font-size="11" font-weight="bold" letter-spacing="2" transform="rotate(-24 260 130)">${stampText}</text></svg>`;
   wm.style.backgroundImage = `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
  }
@@ -2071,7 +2161,7 @@
    console.warn(err);
   }
 
-  unlockContent('DISCOVERY GUEST // ' + comp.toUpperCase());
+  unlockContent('DISCOVERY GUEST • ' + comp.toUpperCase());
   showToast('Discovery Clearance Granted for ' + comp);
  }
 
@@ -2152,7 +2242,7 @@
 
  function handleRightClick(e) {
   e.preventDefault();
-  showToast('Fermion Bec Productions // Commercial Spec & IP Protected');
+  showToast('Fermion Bec Productions • Commercial Spec & IP Protected');
   return false;
  }
 
@@ -2523,7 +2613,7 @@
 
   const contractSubject = `[CONTRACT EXECUTED] Creative Services Agreement Sealed - ${company} (${auditRef})`;
   const contractBody = `================================================================================\n` +
-   `FERMION BEC PRODUCTIONS // LEGAL EXECUTION RECORD\n` +
+   `FERMION BEC PRODUCTIONS • LEGAL EXECUTION RECORD\n` +
    `CREATIVE SERVICES AGREEMENT & STATEMENT OF WORK (SOW) - DIGITALLY SEALED\n` +
    `================================================================================\n` +
    `SEAL AUDIT REF : ${auditRef}\n` +
@@ -2643,7 +2733,7 @@
       <div>
        <div class="flex flex-wrap items-center gap-2 mb-1.5">
         <span class="text-[10px] font-mono-hud font-bold uppercase tracking-widest text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-0.5 rounded">
-         STEP 04 // INSTANT STRIPE MILESTONE SETTLEMENT
+         STEP 04 • INSTANT STRIPE MILESTONE SETTLEMENT
         </span>
         <span class="text-[10px] font-mono-hud text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded">
          ★ US BANK ACH DIRECT DEBIT ($5 FEE CAP) OR CORPORATE CARD
@@ -2671,7 +2761,7 @@
 
   const executeBtn = document.getElementById('btnExecuteAgreement');
   if (executeBtn) {
-   executeBtn.innerHTML = '<span>Agreement Sealed &amp; Dispatched // ' + auditRef + '</span>';
+   executeBtn.innerHTML = '<span>Agreement Sealed &amp; Dispatched • ' + auditRef + '</span>';
    executeBtn.classList.add('bg-emerald-500', 'text-black', 'pointer-events-none');
   }
 
@@ -2838,19 +2928,19 @@
     milestoneKey = 'retainer_4000';
     linkSlug = STRIPE_MILESTONE_LINKS.retainer_4000;
     amountFormatted = '$4,000 / mo';
-    milestoneSummary = 'Month 1 Retainer (Tier 01 // Content Infrastructure)';
+    milestoneSummary = 'Month 1 Retainer (Tier 01 • Content Infrastructure)';
     buttonLabel = 'Activate Tier 01 Retainer ($4,000/mo) via Stripe';
    } else if (selectedPayment.includes('$7,000')) {
     milestoneKey = 'retainer_7000';
     linkSlug = STRIPE_MILESTONE_LINKS.retainer_7000;
     amountFormatted = '$7,000 / mo';
-    milestoneSummary = 'Month 1 Retainer (Tier 02 // Growth Media Partner)';
+    milestoneSummary = 'Month 1 Retainer (Tier 02 • Growth Media Partner)';
     buttonLabel = 'Activate Tier 02 Retainer ($7,000/mo) via Stripe';
    } else {
     milestoneKey = 'retainer_12000';
     linkSlug = STRIPE_MILESTONE_LINKS.retainer_12000;
     amountFormatted = '$12,000 / mo';
-    milestoneSummary = 'Month 1 Retainer (Tier 03 // Studio Infrastructure)';
+    milestoneSummary = 'Month 1 Retainer (Tier 03 • Studio Infrastructure)';
     buttonLabel = 'Activate Tier 03 Retainer ($12,000/mo) via Stripe';
    }
   }
@@ -3135,7 +3225,47 @@
   updateScrollDepth();
   updateStripeLivePreview();
  });
- </script>
+ 
+ // Seamless Tab Carousel Edge Distortion: warps tabs smoothly as they scroll into the left/right edges of the carousel (zero separate visible drops)
+ function updateCarouselEdgeDistortion() {
+  document.querySelectorAll('.role-nav').forEach(nav => {
+   const navRect = nav.getBoundingClientRect();
+   if (!navRect.width) return;
+   const edgeZone = 82;
+   nav.querySelectorAll('.nav-pill-btn, .role-btn').forEach(tab => {
+    const tabRect = tab.getBoundingClientRect();
+    const tabCenter = (tabRect.left + tabRect.right) / 2;
+    const distLeft = tabCenter - navRect.left;
+    const distRight = navRect.right - tabCenter;
+    const minDist = Math.min(distLeft, distRight);
+
+    if (minDist < edgeZone) {
+     const t = Math.max(0, Math.min(1, (edgeZone - minDist) / edgeZone));
+     const ease = t * t;
+     const scaleX = (1 - ease * 0.16).toFixed(3);
+     const scaleY = (1 - ease * 0.10).toFixed(3);
+     const blurPx = (ease * 2.4).toFixed(2);
+     const alpha = Math.max(0.18, 1 - ease * 0.78).toFixed(3);
+     const origin = distLeft < distRight ? 'right center' : 'left center';
+     tab.style.transformOrigin = origin;
+     tab.style.transform = `scale3d(${scaleX}, ${scaleY}, 1)`;
+     tab.style.filter = ease > 0.28 ? `blur(${blurPx}px) url(#liquid-drop-edge-filter)` : `blur(${blurPx}px)`;
+     tab.style.opacity = alpha;
+    } else {
+     tab.style.transform = 'scale3d(1, 1, 1)';
+     tab.style.filter = 'none';
+     tab.style.opacity = '1';
+    }
+   });
+  });
+ }
+ document.querySelectorAll('.role-nav').forEach(nav => {
+  nav.addEventListener('scroll', () => requestAnimationFrame(updateCarouselEdgeDistortion), { passive: true });
+ });
+ window.addEventListener('resize', () => requestAnimationFrame(updateCarouselEdgeDistortion), { passive: true });
+ requestAnimationFrame(updateCarouselEdgeDistortion);
+
+</script>
 
 </body>
 </html>

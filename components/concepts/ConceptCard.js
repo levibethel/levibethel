@@ -113,7 +113,7 @@ function createConceptCard(project) {
           <!-- Format Category Header -->
           <div class="flex items-center justify-between gap-2 mb-3">
             <span class="text-[11px] font-mono-hud text-amber-500 tracking-[0.2em] uppercase">
-              // ${project.format}
+              ${project.format}
             </span>
           </div>
 

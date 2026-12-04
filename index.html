@@ -914,6 +914,96 @@
   box-shadow: 0 14px 34px -8px rgba(0, 0, 0, 0.8), 0 0 24px -6px rgba(56, 189, 248, 0.28), inset 0 1px 0 0 rgba(255, 255, 255, 0.45) !important;
  }
 
+
+ /* 7. Seamless Edge-Scrolling Tab Distortion, Unclipped Descenders & Pill/Soft-Curve Harmonization (Zero Sharp Corners) */
+ #hero h2 {
+  line-height: 1.16 !important;
+  padding-bottom: 0.14em !important;
+  overflow: visible !important;
+ }
+ header h1, section h2.font-serif-title, section h2.font-hero {
+  line-height: 1.14 !important;
+  padding-bottom: 0.08em !important;
+ }
+
+ /* Remove all separate visible droplets on tab & carousel edges; apply seamless edge-fade & optical distortion to tabs scrolling into carousel edges */
+ .role-nav::before,
+ .role-nav::after,
+ .nav-pill-slider::before,
+ .nav-pill-slider::after {
+  content: none !important;
+  display: none !important;
+ }
+ .role-nav {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0px, rgba(0, 0, 0, 0.35) 16px, #000 44px, #000 calc(100% - 44px), rgba(0, 0, 0, 0.35) calc(100% - 16px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0px, rgba(0, 0, 0, 0.35) 16px, #000 44px, #000 calc(100% - 44px), rgba(0, 0, 0, 0.35) calc(100% - 16px), transparent 100%);
+ }
+ .nav-pill-btn,
+ .role-btn {
+  transform-origin: center center;
+  will-change: transform, filter, opacity;
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, opacity 0.15s ease !important;
+ }
+
+ /* Unified Soft-Corner & Pill-Button Design Language (Zero Sharp Corners) */
+ .rounded {
+  border-radius: 1.15rem !important;
+ }
+ .rounded-lg {
+  border-radius: 1.25rem !important;
+ }
+ .rounded-xl {
+  border-radius: 1.5rem !important;
+ }
+ .rounded-2xl {
+  border-radius: 1.75rem !important;
+ }
+ button,
+ a.rounded,
+ a.rounded-lg,
+ a.rounded-xl,
+ a.btn-hire,
+ a.btn-gold,
+ a.btn-secondary,
+ .btn-hire,
+ .btn-gold,
+ .btn-secondary,
+ .btn-deck-request,
+ .concept-filter-btn,
+ #offers a,
+ #concepts-packaging a.rounded,
+ #tab-focus-bar button {
+  border-radius: 9999px !important;
+ }
+ .option-btn {
+  border-radius: 1.35rem !important;
+ }
+ span.rounded,
+ div.rounded.inline-flex,
+ .concept-card span.rounded,
+ #visual-debt span.rounded,
+ #offers span.rounded,
+ #work span.rounded,
+ #film-packages span.rounded,
+ #concepts-packaging span.rounded,
+ #engine span.rounded,
+ #agency span.rounded,
+ #careers span.rounded {
+  border-radius: 9999px !important;
+ }
+ /* Restore soft layered glass cards inside containers (override border-radius: 0 !important) */
+ .depth-card .bg-\[\#060807\],
+ .depth-card .bg-\[\#0E1210\],
+ .bg-\[\#0A0D0B\] .bg-\[\#060807\],
+ .bg-\[\#0A0D0B\] .bg-\[\#0E1210\],
+ .bg-\[\#0A0A0C\] .bg-\[\#070709\] {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.05) 0%, rgba(10, 16, 28, 0.58) 100%) !important;
+  border: 1px solid rgba(186, 230, 253, 0.11) !important;
+  border-radius: 1.25rem !important;
+  padding: 0.85rem 1.1rem !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 20px -8px rgba(0, 0, 0, 0.55) !important;
+ }
+
 </style>
 </head>
 <body class="antialiased selection:bg-amber-600 selection:text-white">
@@ -925,7 +1015,7 @@
      <animate attributeName="baseFrequency" values="0.018 0.065;0.024 0.082;0.018 0.065" dur="9s" repeatCount="indefinite" />
     </feTurbulence>
     <feGaussianBlur in="liquidRipple" stdDeviation="1.4" result="smoothRipple" />
-    <feDisplacementMap in="SourceGraphic" in2="smoothRipple" scale="7" xChannelSelector="R" yChannelSelector="G" />
+    <feDisplacementMap in="SourceGraphic" in2="smoothRipple" scale="4" xChannelSelector="R" yChannelSelector="G" />
    </filter>
   </defs>
  </svg>
@@ -943,14 +1033,14 @@
  <div class="noise-overlay"></div>
  <div id="securityToast" class="bg-[#0E1210] border border-amber-500/50 text-white px-4 py-3 rounded-lg shadow-[0_0_30px_rgba(0,0,0,0.9)] flex items-center gap-3 font-mono-hud text-xs">
   <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
-  <span id="securityToastMessage">Fermion Bec Productions // Commercial Spec &amp; IP Protected</span>
+  <span id="securityToastMessage">Fermion Bec Productions • Commercial Spec &amp; IP Protected</span>
  </div>
 
  <!-- TOP UTILITY STRIP -->
  <div class="border-b border-[#1C2420] bg-[#0A0D0B]/95 backdrop-blur-md text-xs font-mono-hud py-2.5 px-6 relative z-20">
   <div class="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-start lg:items-center gap-2">
    <div class="flex items-center gap-3 text-[#8E9B96] flex-wrap">
-    <span class="text-[#FF9800] font-bold">FBP // FERMION BEC PRODUCTIONS</span>
+    <span class="text-[#FF9800] font-bold">FBP • FERMION BEC PRODUCTIONS</span>
     <span class="text-[#2D3A34] hidden sm:inline">|</span>
     <span class="hidden sm:inline">COMMERCIAL AND FILM PRODUCTION</span>
    </div>
@@ -997,7 +1087,7 @@
      <span>Client Proposal &amp; SOW ↗</span>
     </a>
     <a href="https://calendar.app.google/3og6zHZ5Qp3iL6HT7" target="_blank" class="text-xs font-mono-hud font-bold text-amber-500 hover:text-white uppercase tracking-widest transition flex items-center gap-2 border border-amber-500/30 px-4 py-2.5 rounded bg-amber-500/5 hover:bg-amber-500/20 whitespace-nowrap">
-     <span>// SCHEDULE CALL</span>
+     <span>SCHEDULE CALL</span>
      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
     </a>
    </div>
@@ -1110,7 +1200,7 @@
     <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
      <div>
       <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest font-bold block mb-1">
-       // COMPLETE OUTREACH BUCKET • PRODUCTION TO DIRECT AD PLACEMENT
+       COMPLETE OUTREACH BUCKET • PRODUCTION TO DIRECT AD PLACEMENT
       </span>
       <p class="text-xs text-[#F0F3F1] leading-relaxed">
        One coordinated production day captures your hero film and formats your ad inventory for direct deployment across living-room TVs and digital billboards:
@@ -1150,7 +1240,7 @@
   <!-- SHOWREEL MONITOR (Interactive Tools Moved to Subtle Bottom Footer Bar) -->
   <div id="reel" class="pt-2">
    <div id="monitor" class="monitor-frame aspect-scope bg-black relative rounded-lg">
-    <video id="hero-video" controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="if(window.showSecurityToast){showSecurityToast('FBP // Master Reel Stream Protected');} return false;" autoplay loop muted playsinline class="w-full h-full object-cover opacity-90">
+    <video id="hero-video" controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="if(window.showSecurityToast){showSecurityToast('FBP • Master Reel Stream Protected');} return false;" autoplay loop muted playsinline class="w-full h-full object-cover opacity-90">
      <source src="REEL-2.mp4" type="video/mp4">
      Your browser does not support video playback.
     </video>
@@ -1182,7 +1272,7 @@
  <section id="visual-debt" class="mb-20 pt-4 depth-reveal tab-section-hidden">
   <div class="max-w-3xl mb-12">
    <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest block mb-2">
-    // THE SILENT ENTERPRISE CONVERSION KILLER
+    THE SILENT ENTERPRISE CONVERSION KILLER
    </span>
    <h2 class="text-3xl sm:text-4xl md:text-5xl text-white font-serif-title mb-6">
     The Visual Debt Crisis in High-Ticket B2B Sales
@@ -1201,7 +1291,7 @@
    <div class="depth-card bg-[#0E1210] border border-[#1C2420] rounded-xl p-7 flex flex-col justify-between hover:border-red-500/40">
     <div>
      <div class="flex items-center justify-between mb-4">
-      <span class="text-xs font-mono-hud text-red-400 uppercase tracking-wider font-semibold">01 // COMMODITY FREELANCER</span>
+      <span class="text-xs font-mono-hud text-red-400 uppercase tracking-wider font-semibold">01 • COMMODITY FREELANCER</span>
       <span class="text-[10px] font-mono-hud text-red-400/80 bg-red-500/10 px-2 py-0.5 rounded border border-red-500/20">HIGH RISK</span>
      </div>
      <h3 class="text-xl font-hero text-white mb-3 tracking-wide">The Freelancer Roulette</h3>
@@ -1234,7 +1324,7 @@
    <div class="depth-card bg-[#0E1210] border border-[#1C2420] rounded-xl p-7 flex flex-col justify-between hover:border-amber-500/40">
     <div>
      <div class="flex items-center justify-between mb-4">
-      <span class="text-xs font-mono-hud text-amber-400 uppercase tracking-wider font-semibold">02 // IN-HOUSE TRAP</span>
+      <span class="text-xs font-mono-hud text-amber-400 uppercase tracking-wider font-semibold">02 • IN-HOUSE TRAP</span>
       <span class="text-[10px] font-mono-hud text-amber-400/80 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">HIDDEN DRAIN</span>
      </div>
      <h3 class="text-xl font-hero text-white mb-3 tracking-wide">The Internal Fluff Engine</h3>
@@ -1270,7 +1360,7 @@
     </span>
     <div>
      <div class="flex items-center justify-between mb-4">
-      <span class="text-xs font-mono-hud text-emerald-400 uppercase tracking-wider font-semibold">03 // VIDEO INFRASTRUCTURE</span>
+      <span class="text-xs font-mono-hud text-emerald-400 uppercase tracking-wider font-semibold">03 • VIDEO INFRASTRUCTURE</span>
       <span class="text-[10px] font-mono-hud text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">REVENUE DRIVER</span>
      </div>
      <h3 class="text-xl font-hero text-white mb-3 tracking-wide">The Fermion Bec Productions Standard</h3>
@@ -1304,7 +1394,7 @@
   <div class="depth-card p-6 rounded-xl bg-[#0E1210] border border-amber-500/30 flex flex-col sm:flex-row justify-between items-center gap-6">
    <div>
     <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest block mb-1">
-     // DIAGNOSTIC FORMULA
+     DIAGNOSTIC FORMULA
     </span>
     <p class="text-sm font-mono-hud text-[#F0F3F1]">
      <strong class="text-white">Visual Debt Formula:</strong> Outdated Media × $100K Deal Size = Silent Enterprise Pipeline Attrition.
@@ -1322,7 +1412,7 @@
  <section id="offers" class="mb-20 pt-4 border-t border-[#1C2420] depth-reveal tab-section-hidden">
   <div class="max-w-3xl mb-10">
    <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest block mb-2">
-    02 // PRODUCTIZED OFFERS &amp; UNIFIED PRICING ARCHITECTURE
+    02 • PRODUCTIZED OFFERS &amp; UNIFIED PRICING ARCHITECTURE
    </span>
    <h2 class="text-3xl sm:text-4xl md:text-5xl text-white font-serif-title mb-5">
     The Productized Commercial Revenue Architecture
@@ -1337,7 +1427,7 @@
    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 pb-5 mb-5 border-b border-[#1C2420]">
     <div>
      <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest font-bold block mb-1">
-      // WHY FIXED-SCOPE PRICING DELIVERS HIGHER ROI
+      WHY FIXED-SCOPE PRICING DELIVERS HIGHER ROI
      </span>
      <h3 class="text-lg sm:text-xl text-white font-hero tracking-wide">
       ONE PRODUCTION ENGINE REPLACES THREE SEPARATE VENDORS
@@ -1349,19 +1439,19 @@
    </div>
    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs font-mono-hud">
     <div class="p-4 rounded-xl bg-[#0E1210] border border-[#1C2420]">
-     <span class="text-amber-400 font-bold block mb-1">01 // 10X AD INVENTORY PER SHOOT</span>
+     <span class="text-amber-400 font-bold block mb-1">01 • 10X AD INVENTORY PER SHOOT</span>
      <p class="text-[#8E9B96] leading-relaxed">
       Instead of paying $25,000+ per single commercial spot, one multi-camera shoot day outputs your 60–90s hero film, paired 30s + 15s TV spots, 10s billboard loops, and 9:16 social hooks simultaneously.
      </p>
     </div>
     <div class="p-4 rounded-xl bg-[#0E1210] border border-[#1C2420]">
-     <span class="text-emerald-400 font-bold block mb-1">02 // DIRECT LIVING-ROOM TV TOOLS</span>
+     <span class="text-emerald-400 font-bold block mb-1">02 • DIRECT LIVING-ROOM TV TOOLS</span>
      <p class="text-[#8E9B96] leading-relaxed">
       Deploy your finished 30s + 15s masters directly onto major broadcast and streaming TV platforms with $0 minimum media spend and zero 15%–20% agency buying fees—driving +51% site visit lift and 5.3x ROAS.
      </p>
     </div>
     <div class="p-4 rounded-xl bg-[#0E1210] border border-[#1C2420]">
-     <span class="text-amber-400 font-bold block mb-1">03 // PAY-PER-PLAY DIGITAL BILLBOARDS</span>
+     <span class="text-amber-400 font-bold block mb-1">03 • PAY-PER-PLAY DIGITAL BILLBOARDS</span>
      <p class="text-[#8E9B96] leading-relaxed">
       Extend the exact same shoot onto highway, commuter corridor, and retail digital billboards with hour-by-hour commuter dayparting, instant live artwork swaps, and zero vinyl printing costs.
      </p>
@@ -1374,7 +1464,7 @@
    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8">
     <div>
      <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest font-semibold block mb-1">
-      01 // SINGLE-CAMPAIGN ENGAGEMENTS
+      01 • SINGLE-CAMPAIGN ENGAGEMENTS
      </span>
      <h3 class="text-2xl sm:text-3xl text-white font-hero tracking-wide">
       FIXED-SCOPE COMMERCIAL CAMPAIGNS
@@ -1482,7 +1572,7 @@
   <div class="mb-20">
    <div class="max-w-3xl mb-8">
     <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest font-semibold block mb-1">
-     02 // RECURRING RETAINER INFRASTRUCTURE
+     02 • RECURRING RETAINER INFRASTRUCTURE
     </span>
     <h3 class="text-2xl sm:text-3xl text-white font-hero tracking-wide mb-2">
      THE PARTNERSHIP LADDER
@@ -1493,11 +1583,11 @@
    </div>
 
    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-    <!-- Card 1 — TIER 01 // CONTENT INFRASTRUCTURE -->
+    <!-- Card 1 — TIER 01 • CONTENT INFRASTRUCTURE -->
     <div class="depth-card bg-[#0E1210] border border-[#1C2420] rounded-xl p-7 flex flex-col justify-between h-full hover:border-amber-500/40">
      <div>
       <div class="flex items-center justify-between gap-2 mb-2">
-       <span class="text-xs font-mono-hud text-amber-500 font-bold uppercase tracking-wider">TIER 01 // CONTENT INFRASTRUCTURE</span>
+       <span class="text-xs font-mono-hud text-amber-500 font-bold uppercase tracking-wider">TIER 01 • CONTENT INFRASTRUCTURE</span>
        <span class="text-[10px] font-mono-hud text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded uppercase tracking-wider flex-shrink-0">FOUNDATION</span>
       </div>
       <p class="text-xs text-[#8E9B96] mb-5">Med Spas, Luxury Real Estate, Specialized Industrial</p>
@@ -1529,14 +1619,14 @@
      </a>
     </div>
 
-    <!-- Card 2 — TIER 02 // GROWTH MEDIA PARTNER (Featured) -->
+    <!-- Card 2 — TIER 02 • GROWTH MEDIA PARTNER (Featured) -->
     <div class="depth-card bg-[#141A17] border-2 border-amber-500 rounded-xl p-7 flex flex-col justify-between h-full relative shadow-[0_0_35px_rgba(255,152,0,0.18)]">
      <span class="absolute -top-3 right-6 bg-amber-500 text-black text-[10px] font-mono-hud font-bold px-3 py-0.5 rounded-full uppercase tracking-wider">
-      MOST POPULAR // GROWTH
+      MOST POPULAR • GROWTH
      </span>
      <div>
       <div class="flex items-center justify-between gap-2 mb-2">
-       <span class="text-xs font-mono-hud text-amber-400 font-bold uppercase tracking-wider">TIER 02 // GROWTH MEDIA PARTNER</span>
+       <span class="text-xs font-mono-hud text-amber-400 font-bold uppercase tracking-wider">TIER 02 • GROWTH MEDIA PARTNER</span>
       </div>
       <p class="text-xs text-[#8E9B96] mb-5">Mid-Market B2B Leaders ($10M–$100M ARR), Logistics Fleets, Tech</p>
       <div class="flex items-baseline gap-1.5 mb-6 pb-5 border-b border-[#1C2420]">
@@ -1567,11 +1657,11 @@
      </a>
     </div>
 
-    <!-- Card 3 — TIER 03 // STUDIO INFRASTRUCTURE -->
+    <!-- Card 3 — TIER 03 • STUDIO INFRASTRUCTURE -->
     <div class="depth-card bg-[#0E1210] border border-[#1C2420] rounded-xl p-7 flex flex-col justify-between h-full hover:border-amber-500/40">
      <div>
       <div class="flex items-center justify-between gap-2 mb-2">
-       <span class="text-xs font-mono-hud text-amber-500 font-bold uppercase tracking-wider">TIER 03 // STUDIO INFRASTRUCTURE</span>
+       <span class="text-xs font-mono-hud text-amber-500 font-bold uppercase tracking-wider">TIER 03 • STUDIO INFRASTRUCTURE</span>
        <span class="text-[10px] font-mono-hud text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded uppercase tracking-wider flex-shrink-0">FULL ENGINE</span>
       </div>
       <p class="text-xs text-[#8E9B96] mb-5">Regional Healthcare Networks, Pharma, $50M–$100M+ Corporate HQs</p>
@@ -1613,7 +1703,7 @@
   <div class="mb-20">
    <div class="max-w-3xl mb-8">
     <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest font-semibold block mb-1">
-     03 // PROGRAMMATIC DOOH &amp; DIGITAL BILLBOARDS
+     03 • PROGRAMMATIC DOOH &amp; DIGITAL BILLBOARDS
     </span>
     <h3 class="text-2xl sm:text-3xl text-white font-hero tracking-wide mb-2">
      HIGHWAY &amp; RETAIL DIGITAL OUT-OF-HOME
@@ -1649,7 +1739,7 @@
     <!-- DOOH 2: REGIONAL TAKEOVER -->
     <div class="depth-card bg-[#141A17] border-2 border-amber-500 rounded-xl p-7 flex flex-col justify-between h-full relative shadow-[0_0_35px_rgba(255,152,0,0.18)]">
      <span class="absolute -top-3 right-6 bg-amber-500 text-black text-[10px] font-mono-hud font-bold px-3 py-0.5 rounded-full uppercase tracking-wider">
-      MOST POPULAR // CORRIDOR
+      MOST POPULAR • CORRIDOR
      </span>
      <div>
       <div class="flex items-center justify-between gap-2 mb-2">
@@ -1699,7 +1789,7 @@
    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 pb-7 mb-8 border-b border-[#1C2420]">
     <div>
      <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest font-bold block mb-1">
-      04 // COMPLETE OMNICHANNEL OUTREACH BUCKET
+      04 • COMPLETE OMNICHANNEL OUTREACH BUCKET
      </span>
      <h3 class="text-2xl sm:text-3xl text-white font-hero tracking-wide">
       LIVING-ROOM TV &amp; DIGITAL BILLBOARD SCALE WITHOUT AGENCY MARKUPS
@@ -1714,7 +1804,7 @@
     <!-- Bucket 1: Direct CTV & Streaming TV Ad Buying Tools -->
     <div class="depth-card bg-[#0E1210] border border-[#1C2420] rounded-xl p-6 flex flex-col justify-between">
      <div>
-      <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest block mb-2">01 // LIVING-ROOM STREAMING TV</span>
+      <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest block mb-2">01 • LIVING-ROOM STREAMING TV</span>
       <h4 class="text-lg font-hero text-white mb-2">Direct Cross-Network CTV Ad Placement</h4>
       <p class="text-xs text-[#8E9B96] leading-relaxed mb-4">
        Every Launchpad Sprint, Flagship Campaign, and Retainer outputs broadcast-compliant 30s + 15s CTV masters ready for direct self-serve placement across top broadcast and streaming television networks—reaching <strong class="text-white">125M+ U.S. households</strong> down to the exact ZIP code with <strong class="text-emerald-400">$0 minimum media spend</strong> and <strong class="text-emerald-400">zero agency middleman fees</strong>.
@@ -1728,7 +1818,7 @@
     <!-- Bucket 2: National Streaming & Co-Op Network Marketing Tools -->
     <div class="depth-card bg-[#0E1210] border border-[#1C2420] rounded-xl p-6 flex flex-col justify-between">
      <div>
-      <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest block mb-2">02 // FULL-FUNNEL TV ATTRIBUTION</span>
+      <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest block mb-2">02 • FULL-FUNNEL TV ATTRIBUTION</span>
       <h4 class="text-lg font-hero text-white mb-2">Paired 30s + 15s CTV Performance</h4>
       <p class="text-xs text-[#8E9B96] leading-relaxed mb-4">
        Our connected TV marketing tools power premium living-room inventory with real-time pixel attribution, household frequency controls, and co-op media pooling across growth accounts—verifying site visits, lead conversions, and physical foot traffic directly from television exposure.
@@ -1742,7 +1832,7 @@
     <!-- Bucket 3: Programmatic Digital Billboard (DOOH) Tools -->
     <div class="depth-card bg-[#0E1210] border border-[#1C2420] rounded-xl p-6 flex flex-col justify-between">
      <div>
-      <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest block mb-2">03 // ROADSIDE &amp; RETAIL DOOH</span>
+      <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest block mb-2">03 • ROADSIDE &amp; RETAIL DOOH</span>
       <h4 class="text-lg font-hero text-white mb-2">Pay-Per-Play Digital Billboard Control</h4>
       <p class="text-xs text-[#8E9B96] leading-relaxed mb-4">
        Surround your target buyers on their daily commute by pairing living-room CTV spots with synchronized digital billboards, bus shelters, retail displays, and office tower screens. Control exact play hours, hourly budget pace, and live artwork swaps from one dashboard.
@@ -1779,7 +1869,7 @@
   <div class="bg-[#0A0D0B]/95 border border-[#1C2420] rounded-2xl p-7 md:p-10 mb-10">
    <div class="max-w-3xl mb-8">
     <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest font-bold block mb-1">
-     05 // PRODUCTION MULTIPLIERS &amp; TECHNICAL ADD-ONS
+     05 • PRODUCTION MULTIPLIERS &amp; TECHNICAL ADD-ONS
     </span>
     <p class="text-xs sm:text-sm text-[#8E9B96] leading-relaxed">
      Modular capabilities added per shoot day or per campaign—zero bloated agency markups.
@@ -1861,7 +1951,7 @@
   <div class="depth-card p-6 rounded-xl bg-[#060807] border border-amber-500/30 flex flex-col sm:flex-row justify-between items-center gap-4">
    <div>
     <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest font-bold block mb-1">
-     // MASTER SERVICES AGREEMENT &amp; DIGITAL SOW EXECUTION
+     MASTER SERVICES AGREEMENT &amp; DIGITAL SOW EXECUTION
     </span>
     <p class="text-xs font-mono-hud text-[#8E9B96]">
      Review transparent line-item deliverables, mutual non-disclosure terms, and execute client agreements digitally:
@@ -1881,7 +1971,7 @@
    <div>
     <div class="flex items-center gap-3 mb-2">
      <span class="text-xs font-mono-hud text-amber-500 border border-amber-500/30 px-2.5 py-0.5 rounded bg-amber-500/10 tracking-widest uppercase">
-      // COMMERCIAL VIDEO INFRASTRUCTURE
+      COMMERCIAL VIDEO INFRASTRUCTURE
      </span>
      <span class="text-xs font-mono-hud text-emerald-400 flex items-center gap-1.5">
       <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -1944,7 +2034,7 @@
     <div class="p-6 flex flex-col flex-grow justify-between">
      <div>
       <span class="text-[11px] font-mono-hud text-amber-500 tracking-[0.2em] uppercase block mb-1">
-       // AUTOMOTIVE LUXURY COMMERCIAL SPEC
+       AUTOMOTIVE LUXURY COMMERCIAL SPEC
       </span>
       <h3 class="font-serif-title text-2xl text-white tracking-wide mb-3 group-hover:text-amber-100 transition-colors font-semibold">
        The Weight of Light
@@ -1952,15 +2042,15 @@
 
       <div class="space-y-2.5 text-xs font-mono-hud mb-6">
        <div class="p-2.5 rounded bg-[#060807] border border-[#1C2420]">
-        <strong class="text-amber-400 block mb-0.5">// BUSINESS OBJECTIVE:</strong>
+        <strong class="text-amber-400 block mb-0.5">BUSINESS OBJECTIVE:</strong>
         <span class="text-[#8E9B96]">Re-anchor electric mobility around aerodynamic sculpture, targeting ultra-high-net-worth buyers and de-risking high-ticket vehicle adoption.</span>
        </div>
        <div class="p-2.5 rounded bg-[#060807] border border-[#1C2420]">
-        <strong class="text-amber-400 block mb-0.5">// OPTICAL / PRODUCTION STRATEGY:</strong>
+        <strong class="text-amber-400 block mb-0.5">OPTICAL / PRODUCTION STRATEGY:</strong>
         <span class="text-[#8E9B96]">Anamorphic primes, 2.39:1 scope, desert dawn motivated negative fill, DaVinci Wide Gamut color space.</span>
        </div>
        <div class="p-2.5 rounded bg-[#060807] border border-[#1C2420]">
-        <strong class="text-emerald-400 block mb-0.5">// FINISHED MASTER ASSET:</strong>
+        <strong class="text-emerald-400 block mb-0.5">FINISHED MASTER ASSET:</strong>
         <span class="text-[#8E9B96]">6-Slide Executive Proposal, 4K Master Cutdowns, Vehicle Framing Grids &amp; DaVinci Wide Gamut CST Profiles.</span>
        </div>
       </div>
@@ -2019,7 +2109,7 @@
     <div class="p-6 flex flex-col flex-grow justify-between">
      <div>
       <span class="text-[11px] font-mono-hud text-amber-500 tracking-[0.2em] uppercase block mb-1">
-       // CULINARY &amp; LUXURY HOSPITALITY COMMERCIAL SPEC
+       CULINARY &amp; LUXURY HOSPITALITY COMMERCIAL SPEC
       </span>
       <h3 class="font-serif-title text-2xl text-white tracking-wide mb-3 group-hover:text-amber-100 transition-colors font-semibold">
        Artisan Culinary &amp; Kitchen Craft Spec
@@ -2027,15 +2117,15 @@
 
       <div class="space-y-2.5 text-xs font-mono-hud mb-6">
        <div class="p-2.5 rounded bg-[#060807] border border-[#1C2420]">
-        <strong class="text-amber-400 block mb-0.5">// BUSINESS OBJECTIVE:</strong>
+        <strong class="text-amber-400 block mb-0.5">BUSINESS OBJECTIVE:</strong>
         <span class="text-[#8E9B96]">De-risk high-ticket brand positioning for luxury culinary and hospitality ventures by capturing tactile food artistry, motivated kitchen atmosphere, and chef discipline.</span>
        </div>
        <div class="p-2.5 rounded bg-[#060807] border border-[#1C2420]">
-        <strong class="text-amber-400 block mb-0.5">// OPTICAL / PRODUCTION STRATEGY:</strong>
+        <strong class="text-amber-400 block mb-0.5">OPTICAL / PRODUCTION STRATEGY:</strong>
         <span class="text-[#8E9B96]">High-speed macro framing, motivated tungsten &amp; practical kitchen lighting, steam atmosphere diffusion, and rich filmic color grading in DaVinci Resolve.</span>
        </div>
        <div class="p-2.5 rounded bg-[#060807] border border-[#1C2420]">
-        <strong class="text-emerald-400 block mb-0.5">// FINISHED MASTER ASSET:</strong>
+        <strong class="text-emerald-400 block mb-0.5">FINISHED MASTER ASSET:</strong>
         <span class="text-[#8E9B96]">60s Brand Anthem, 4x Social Stems (9:16 &amp; 16:9), Graded 4K B-Roll Texture Library &amp; Spatial Audio Stems.</span>
        </div>
       </div>
@@ -2093,7 +2183,7 @@
     <div class="p-6 flex flex-col flex-grow justify-between">
      <div>
       <span class="text-[11px] font-mono-hud text-amber-500 tracking-[0.2em] uppercase block mb-1">
-       // MULTI-CAMERA LIVE COMMERCIAL &amp; SUMMIT INFRASTRUCTURE
+       MULTI-CAMERA LIVE COMMERCIAL &amp; SUMMIT INFRASTRUCTURE
       </span>
       <h3 class="font-serif-title text-2xl text-white tracking-wide mb-3 group-hover:text-amber-100 transition-colors font-semibold">
        Omni-Channel Commercial Summit Spec
@@ -2101,15 +2191,15 @@
 
       <div class="space-y-2.5 text-xs font-mono-hud mb-6">
        <div class="p-2.5 rounded bg-[#060807] border border-[#1C2420]">
-        <strong class="text-amber-400 block mb-0.5">// BUSINESS OBJECTIVE:</strong>
+        <strong class="text-amber-400 block mb-0.5">BUSINESS OBJECTIVE:</strong>
         <span class="text-[#8E9B96]">Transform high-stakes live corporate summits, brand keynotes, and product launches into an evergreen multi-platform asset engine that converts ongoing pipeline.</span>
        </div>
        <div class="p-2.5 rounded bg-[#060807] border border-[#1C2420]">
-        <strong class="text-amber-400 block mb-0.5">// OPTICAL / PRODUCTION STRATEGY:</strong>
+        <strong class="text-amber-400 block mb-0.5">OPTICAL / PRODUCTION STRATEGY:</strong>
         <span class="text-[#8E9B96]">Synchronized multi-camera coverage with motivated rim lighting, low-latency live monitoring, and rhythmic editorial pacing in DaVinci Resolve.</span>
        </div>
        <div class="p-2.5 rounded bg-[#060807] border border-[#1C2420]">
-        <strong class="text-emerald-400 block mb-0.5">// FINISHED MASTER ASSET:</strong>
+        <strong class="text-emerald-400 block mb-0.5">FINISHED MASTER ASSET:</strong>
         <span class="text-[#8E9B96]">Turnkey Multi-Cam Production Manifest, Dynamic Spatial Blocking Blueprint &amp; Rapid-Deployment Omnichannel Content Stems.</span>
        </div>
       </div>
@@ -2168,7 +2258,7 @@
     <div class="p-6 flex flex-col flex-grow justify-between">
      <div>
       <span class="text-[11px] font-mono-hud text-amber-500 tracking-[0.2em] uppercase block mb-1">
-       // ADVANCED INDUSTRIAL &amp; B2B ENTERPRISE SPEC
+       ADVANCED INDUSTRIAL &amp; B2B ENTERPRISE SPEC
       </span>
       <h3 class="font-serif-title text-2xl text-white tracking-wide mb-3 group-hover:text-amber-100 transition-colors font-semibold">
        Apex Enterprise Infrastructure Spec
@@ -2176,15 +2266,15 @@
 
       <div class="space-y-2.5 text-xs font-mono-hud mb-6">
        <div class="p-2.5 rounded bg-[#060807] border border-[#1C2420]">
-        <strong class="text-amber-400 block mb-0.5">// BUSINESS OBJECTIVE:</strong>
+        <strong class="text-amber-400 block mb-0.5">BUSINESS OBJECTIVE:</strong>
         <span class="text-[#8E9B96]">De-risk 7-figure enterprise procurement and supply-chain bids by visually demonstrating robotic precision, manufacturing rigor, and executive reliability.</span>
        </div>
        <div class="p-2.5 rounded bg-[#060807] border border-[#1C2420]">
-        <strong class="text-amber-400 block mb-0.5">// OPTICAL / PRODUCTION STRATEGY:</strong>
+        <strong class="text-amber-400 block mb-0.5">OPTICAL / PRODUCTION STRATEGY:</strong>
         <span class="text-[#8E9B96]">Macro cinema optics, motivated chiaroscuro key lighting, clinical negative fill, and DaVinci Wide Gamut industrial color timing.</span>
        </div>
        <div class="p-2.5 rounded bg-[#060807] border border-[#1C2420]">
-        <strong class="text-emerald-400 block mb-0.5">// FINISHED MASTER ASSET:</strong>
+        <strong class="text-emerald-400 block mb-0.5">FINISHED MASTER ASSET:</strong>
         <span class="text-[#8E9B96]">90s Enterprise Anthem Film, 4x Procurement Cutdowns (16:9 &amp; 9:16), High-Resolution Plant Framing Grids &amp; Broadcast Master Stems.</span>
        </div>
       </div>
@@ -2212,7 +2302,7 @@
    <div>
     <div class="flex items-center gap-3 mb-2">
      <span class="text-xs font-mono-hud text-red-400 border border-red-500/30 px-2.5 py-0.5 rounded bg-red-500/10 tracking-widest uppercase">
-      // SEPARATED &amp; PROTECTED IP • PACKAGED FILM SLATE
+      SEPARATED &amp; PROTECTED IP • PACKAGED FILM SLATE
      </span>
      <span class="text-xs font-mono-hud text-amber-400 flex items-center gap-1.5">
       <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
@@ -2284,7 +2374,7 @@
     <div class="p-6 flex flex-col flex-grow justify-between">
      <div>
       <span class="text-[11px] font-mono-hud text-amber-500 tracking-[0.2em] uppercase block mb-1">
-       // FOLK-HORROR FEATURE PACKAGE
+       FOLK-HORROR FEATURE PACKAGE
       </span>
       <h3 class="font-serif-title text-2xl text-white tracking-wide mb-3 group-hover:text-amber-100 transition-colors font-semibold">
        The Binding Seam
@@ -2298,15 +2388,15 @@
 
       <div class="space-y-2.5 text-xs font-mono-hud mb-6">
        <div class="p-2.5 rounded bg-[#060807] border border-[#1C2420]">
-        <strong class="text-amber-400 block mb-0.5">// BUSINESS OBJECTIVE:</strong>
+        <strong class="text-amber-400 block mb-0.5">BUSINESS OBJECTIVE:</strong>
         <span class="text-[#8E9B96]">De-risk equity in a $2.15M Gross ($2.0305M Net Cash SPV) production via $543.4K–$605.5K NJEDA tax credits (35%–39% on $1.725M QNJPE), reducing net unbacked risk to $1.451M (35%) / $1.389M (39%).</span>
        </div>
        <div class="p-2.5 rounded bg-[#060807] border border-[#1C2420]">
-        <strong class="text-amber-400 block mb-0.5">// OPTICAL / PRODUCTION STRATEGY:</strong>
+        <strong class="text-amber-400 block mb-0.5">OPTICAL / PRODUCTION STRATEGY:</strong>
         <span class="text-[#8E9B96]">23-day shoot • $195K hard contingency • $120K practical FX • Barnegat Bay fog, obsidian pitch pine textures &amp; $260K ATL SAG-AFTRA LBA cast packaging.</span>
        </div>
        <div class="p-2.5 rounded bg-[#060807] border border-[#1C2420]">
-        <strong class="text-emerald-400 block mb-0.5">// FINISHED MASTER ASSET:</strong>
+        <strong class="text-emerald-400 block mb-0.5">FINISHED MASTER ASSET:</strong>
         <span class="text-[#8E9B96]">110-Page Master Screenplay, Lookbook, SAG-AFTRA $2.15M Budget Top Sheet ($2.0305M Net Cash SPV) &amp; 23-Day Master Production Plan.</span>
        </div>
       </div>
@@ -2368,7 +2458,7 @@
     <div class="p-6 flex flex-col flex-grow justify-between">
      <div>
       <span class="text-[11px] font-mono-hud text-amber-500 tracking-[0.2em] uppercase block mb-1">
-       // ACTION COMEDY FEATURE PACKAGE
+       ACTION COMEDY FEATURE PACKAGE
       </span>
       <h3 class="font-serif-title text-2xl text-white tracking-wide mb-3 group-hover:text-amber-100 transition-colors font-semibold">
        Crossfire Cousins
@@ -2381,15 +2471,15 @@
 
       <div class="space-y-2.5 text-xs font-mono-hud mb-6">
        <div class="p-2.5 rounded bg-[#060807] border border-[#1C2420]">
-        <strong class="text-amber-400 block mb-0.5">// BUSINESS OBJECTIVE:</strong>
+        <strong class="text-amber-400 block mb-0.5">BUSINESS OBJECTIVE:</strong>
         <span class="text-[#8E9B96]">Deploy an elastic $250K–$2.1M scalable budget architecture tailored to investor risk profile, distribution strategy, and New Jersey film tax credit optimization.</span>
        </div>
        <div class="p-2.5 rounded bg-[#060807] border border-[#1C2420]">
-        <strong class="text-amber-400 block mb-0.5">// OPTICAL / PRODUCTION STRATEGY:</strong>
+        <strong class="text-amber-400 block mb-0.5">OPTICAL / PRODUCTION STRATEGY:</strong>
         <span class="text-[#8E9B96]">6-camera simultaneous heist farce coverage, high-friction shadows, dynamic blocking, urban twilight &amp; tungsten optical palette.</span>
        </div>
        <div class="p-2.5 rounded bg-[#060807] border border-[#1C2420]">
-        <strong class="text-emerald-400 block mb-0.5">// FINISHED MASTER ASSET:</strong>
+        <strong class="text-emerald-400 block mb-0.5">FINISHED MASTER ASSET:</strong>
         <span class="text-[#8E9B96]">108-Page Action Comedy Script, 13-Slide Production Pitch Deck, $250K–$2.1M Scalable Financial &amp; NJEDA Waterfall &amp; 12-Day Clustered Schedule.</span>
        </div>
       </div>
@@ -2449,7 +2539,7 @@
     <div class="p-6 flex flex-col flex-grow justify-between">
      <div>
       <span class="text-[11px] font-mono-hud text-amber-500 tracking-[0.2em] uppercase block mb-1">
-       // REVOLUTIONARY FOLK-HORROR PACKAGE
+       REVOLUTIONARY FOLK-HORROR PACKAGE
       </span>
       <h3 class="font-serif-title text-2xl text-white tracking-wide mb-3 group-hover:text-amber-100 transition-colors font-semibold">
        Salt &amp; Skin
@@ -2462,15 +2552,15 @@
 
       <div class="space-y-2.5 text-xs font-mono-hud mb-6">
        <div class="p-2.5 rounded bg-[#060807] border border-[#1C2420]">
-        <strong class="text-amber-400 block mb-0.5">// BUSINESS OBJECTIVE:</strong>
+        <strong class="text-amber-400 block mb-0.5">BUSINESS OBJECTIVE:</strong>
         <span class="text-[#8E9B96]">Execute a $475,000 gross budget co-production 100% backed with SI Productions at 0% external equity dilution, capturing a 34%–39% blended NJEDA tax credit.</span>
        </div>
        <div class="p-2.5 rounded bg-[#060807] border border-[#1C2420]">
-        <strong class="text-amber-400 block mb-0.5">// OPTICAL / PRODUCTION STRATEGY:</strong>
+        <strong class="text-amber-400 block mb-0.5">OPTICAL / PRODUCTION STRATEGY:</strong>
         <span class="text-[#8E9B96]">Filmed across North Jersey period locations with tallow candle chiaroscuro, salt-cured parchment textures &amp; 2.39:1 anamorphic framing.</span>
        </div>
        <div class="p-2.5 rounded bg-[#060807] border border-[#1C2420]">
-        <strong class="text-emerald-400 block mb-0.5">// FINISHED MASTER ASSET:</strong>
+        <strong class="text-emerald-400 block mb-0.5">FINISHED MASTER ASSET:</strong>
         <span class="text-[#8E9B96]">200-Page Period Screenplay, $475,000 FBP × SI Productions Co-Production Dossier, 34%–39% Blended NJEDA Waterfall &amp; North Jersey Location Manifest.</span>
        </div>
       </div>
@@ -2495,7 +2585,7 @@
    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 pb-7 mb-8 border-b border-[#1C2420]">
     <div>
      <span class="text-[11px] font-mono-hud text-amber-400 uppercase tracking-widest block mb-2">
-      // FEATURE FILM PACKAGING &amp; INDUSTRY SERVICES
+      FEATURE FILM PACKAGING &amp; INDUSTRY SERVICES
      </span>
      <h3 class="text-2xl sm:text-3xl md:text-4xl text-white font-hero tracking-wide leading-tight">
       FILM PRODUCTION, PACKAGING &amp; CO-PRODUCTION SERVICES
@@ -2510,7 +2600,7 @@
     <!-- Film Service 1 -->
     <div class="bg-[#0E1210] border border-[#1C2420] hover:border-amber-500/40 rounded-xl p-6 transition-all">
      <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest block mb-2">
-      01 // SCRIPT &amp; STORY PACKAGING
+      01 • SCRIPT &amp; STORY PACKAGING
      </span>
      <h4 class="text-base text-white font-hero tracking-wide mb-2">
       WGA Screenplays &amp; Visual Lookbooks
@@ -2523,7 +2613,7 @@
     <!-- Film Service 2 -->
     <div class="bg-[#0E1210] border border-[#1C2420] hover:border-amber-500/40 rounded-xl p-6 transition-all">
      <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest block mb-2">
-      02 // BUDGETING &amp; SCHEDULING
+      02 • BUDGETING &amp; SCHEDULING
      </span>
      <h4 class="text-base text-white font-hero tracking-wide mb-2">
       SAG-AFTRA Top Sheets &amp; Stripboards
@@ -2536,7 +2626,7 @@
     <!-- Film Service 3 -->
     <div class="bg-[#0E1210] border border-[#1C2420] hover:border-amber-500/40 rounded-xl p-6 transition-all">
      <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest block mb-2">
-      03 // PHYSICAL LINE PRODUCTION
+      03 • PHYSICAL LINE PRODUCTION
      </span>
      <h4 class="text-base text-white font-hero tracking-wide mb-2">
       Multi-Camera Set &amp; Location Logistics
@@ -2549,7 +2639,7 @@
     <!-- Film Service 4 -->
     <div class="bg-[#0E1210] border border-[#1C2420] hover:border-amber-500/40 rounded-xl p-6 transition-all">
      <span class="text-[10px] font-mono-hud text-emerald-400 uppercase tracking-widest block mb-2">
-      04 // TAX INCENTIVES &amp; WATERFALL
+      04 • TAX INCENTIVES &amp; WATERFALL
      </span>
      <h4 class="text-base text-white font-hero tracking-wide mb-2">
       35%–39% NJEDA Film Tax Credit
@@ -2570,7 +2660,7 @@
     <div>
      <div class="flex items-center gap-3 mb-2">
       <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest border border-amber-500/30 px-2.5 py-0.5 rounded bg-amber-500/10">
-       // PACKAGING &amp; PITCH SLATE
+       PACKAGING &amp; PITCH SLATE
       </span>
       <span class="text-[11px] font-mono-hud text-emerald-400 flex items-center gap-1.5">
        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -2627,7 +2717,7 @@
 
     <div class="text-[11px] font-mono-hud text-[#8E9B96] flex items-center gap-2">
      <span class="w-2 h-2 rounded-full bg-emerald-500/80 animate-pulse"></span>
-     <span>PROPRIETARY SLATE // READY TO PITCH</span>
+     <span>PROPRIETARY SLATE • READY TO PITCH</span>
     </div>
    </div>
   </div>
@@ -2690,7 +2780,7 @@
      <div>
       <div class="flex items-center justify-between gap-2 mb-3">
        <span class="text-[11px] font-mono-hud text-amber-500 tracking-[0.2em] uppercase">
-        // COMPLETELY PACKAGED FEATURE LENGTH HORROR
+        COMPLETELY PACKAGED FEATURE LENGTH HORROR
        </span>
       </div>
       <h3 class="font-serif-title text-2xl md:text-3xl text-white tracking-wide mb-3 group-hover:text-amber-100 transition-colors font-semibold">
@@ -2708,7 +2798,7 @@
       </p>
       <div class="text-[10px] font-mono-hud text-[#8E9B96] border-l-2 border-amber-500/30 pl-3 mb-6 space-y-1">
        <p><span class="text-white/80">ATMOSPHERE:</span> Barnegat Fog • Obsidian Pitch Pines • Bog Iron Rust &amp; Amber Flare</p>
-       <p><span class="text-white/80">PROTECTION:</span> CONFIDENTIAL // WGA REGISTERED IP • PROTECTED SLATE</p>
+       <p><span class="text-white/80">PROTECTION:</span> CONFIDENTIAL • WGA REGISTERED IP • PROTECTED SLATE</p>
       </div>
       <div class="flex flex-wrap gap-1.5 mb-8">
        <span class="text-[10px] font-mono-hud text-[#8E9B96] bg-[#060807] border border-[#1C2420] px-2 py-0.5 rounded tracking-wider uppercase">Feature Film</span>
@@ -2789,7 +2879,7 @@
      <div>
       <div class="flex items-center justify-between gap-2 mb-3">
        <span class="text-[11px] font-mono-hud text-amber-500 tracking-[0.2em] uppercase">
-        // FEATURE FILM PRODUCTION DECK
+        FEATURE FILM PRODUCTION DECK
        </span>
       </div>
       <h3 class="font-serif-title text-2xl md:text-3xl text-white tracking-wide mb-3 group-hover:text-amber-100 transition-colors font-semibold">
@@ -2807,7 +2897,7 @@
       </p>
       <div class="text-[10px] font-mono-hud text-[#8E9B96] border-l-2 border-amber-500/30 pl-3 mb-6 space-y-1">
        <p><span class="text-white/80">ATMOSPHERE:</span> Character Dynamics • High-Friction Shadows • Urban Twilight &amp; Tungsten</p>
-       <p><span class="text-white/80">PROTECTION:</span> CONFIDENTIAL // FINANCING &amp; PACKAGING SUITE</p>
+       <p><span class="text-white/80">PROTECTION:</span> CONFIDENTIAL • FINANCING &amp; PACKAGING SUITE</p>
       </div>
       <div class="flex flex-wrap gap-1.5 mb-8">
        <span class="text-[10px] font-mono-hud text-[#8E9B96] bg-[#060807] border border-[#1C2420] px-2 py-0.5 rounded tracking-wider uppercase">Feature Film</span>
@@ -2886,7 +2976,7 @@
      <div>
       <div class="flex items-center justify-between gap-2 mb-3">
        <span class="text-[11px] font-mono-hud text-amber-500 tracking-[0.2em] uppercase">
-        // REVOLUTIONARY FOLK-HORROR FEATURE PACKAGE
+        REVOLUTIONARY FOLK-HORROR FEATURE PACKAGE
        </span>
       </div>
       <h3 class="font-serif-title text-2xl md:text-3xl text-white tracking-wide mb-3 group-hover:text-amber-100 transition-colors font-semibold">
@@ -2904,7 +2994,7 @@
       </p>
       <div class="text-[10px] font-mono-hud text-[#8E9B96] border-l-2 border-amber-500/30 pl-3 mb-6 space-y-1">
        <p><span class="text-white/80">ATMOSPHERE:</span> Colonial Timber • Salt Marsh Mist • Chiaroscuro Candlelight &amp; Iron</p>
-       <p><span class="text-white/80">PROTECTION:</span> CONFIDENTIAL // WGA REGISTERED IP • CO-PRODUCTION SLATE</p>
+       <p><span class="text-white/80">PROTECTION:</span> CONFIDENTIAL • WGA REGISTERED IP • CO-PRODUCTION SLATE</p>
       </div>
       <div class="flex flex-wrap gap-1.5 mb-8">
        <span class="text-[10px] font-mono-hud text-[#8E9B96] bg-[#060807] border border-[#1C2420] px-2 py-0.5 rounded tracking-wider uppercase">Feature Film</span>
@@ -2983,7 +3073,7 @@
      <div>
       <div class="flex items-center justify-between gap-2 mb-3">
        <span class="text-[11px] font-mono-hud text-amber-500 tracking-[0.2em] uppercase">
-        // COMMERCIAL CONCEPT DECK (LUCID MOTORS)
+        COMMERCIAL CONCEPT DECK (LUCID MOTORS)
        </span>
       </div>
       <h3 class="font-serif-title text-2xl md:text-3xl text-white tracking-wide mb-3 group-hover:text-amber-100 transition-colors font-semibold">
@@ -3001,7 +3091,7 @@
       </p>
       <div class="text-[10px] font-mono-hud text-[#8E9B96] border-l-2 border-amber-500/30 pl-3 mb-6 space-y-1">
        <p><span class="text-white/80">ATMOSPHERE:</span> Anamorphic Optics • Desert Dawn • High-Contrast Motivated Light</p>
-       <p><span class="text-white/80">PROTECTION:</span> CONFIDENTIAL // PROPRIETARY COMMERCIAL SPEC</p>
+       <p><span class="text-white/80">PROTECTION:</span> CONFIDENTIAL • PROPRIETARY COMMERCIAL SPEC</p>
       </div>
       <div class="flex flex-wrap gap-1.5 mb-8">
        <span class="text-[10px] font-mono-hud text-[#8E9B96] bg-[#060807] border border-[#1C2420] px-2 py-0.5 rounded tracking-wider uppercase">Commercial Deck</span>
@@ -3038,7 +3128,7 @@
    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-4 mb-8">
     <div>
      <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest block mb-2">
-      // PRODUCTION &amp; PACKAGING CAPABILITIES
+      PRODUCTION &amp; PACKAGING CAPABILITIES
      </span>
      <h3 class="text-2xl sm:text-3xl md:text-4xl text-white font-serif-title">
       Built for Political Campaigns, Commercial Brands &amp; Feature Films
@@ -3054,7 +3144,7 @@
     <div class="depth-card bg-[#0E1210] border border-[#1C2420] rounded-xl p-6 md:p-7 flex flex-col justify-between h-full hover:border-amber-500/50">
      <div>
       <div class="flex items-center justify-between gap-2 mb-3">
-       <span class="text-[11px] font-mono-hud font-bold text-amber-400 uppercase tracking-wider">01 // POLITICAL CAMPAIGN MEDIA</span>
+       <span class="text-[11px] font-mono-hud font-bold text-amber-400 uppercase tracking-wider">01 • POLITICAL CAMPAIGN MEDIA</span>
        <span class="text-[10px] font-mono-hud text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded uppercase">RAPID DEPLOYMENT</span>
       </div>
       <h4 class="text-xl text-white font-serif-title mb-2.5">
@@ -3083,7 +3173,7 @@
     <div class="depth-card bg-[#0E1210] border border-[#1C2420] rounded-xl p-6 md:p-7 flex flex-col justify-between h-full hover:border-amber-500/50">
      <div>
       <div class="flex items-center justify-between gap-2 mb-3">
-       <span class="text-[11px] font-mono-hud font-bold text-amber-400 uppercase tracking-wider">02 // COMMERCIAL PACKAGES</span>
+       <span class="text-[11px] font-mono-hud font-bold text-amber-400 uppercase tracking-wider">02 • COMMERCIAL PACKAGES</span>
        <span class="text-[10px] font-mono-hud text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded uppercase">1 SHOOT → 10X ADS</span>
       </div>
       <h4 class="text-xl text-white font-serif-title mb-2.5">
@@ -3112,7 +3202,7 @@
     <div class="depth-card bg-[#0E1210] border border-[#1C2420] rounded-xl p-6 md:p-7 flex flex-col justify-between h-full hover:border-amber-500/50">
      <div>
       <div class="flex items-center justify-between gap-2 mb-3">
-       <span class="text-[11px] font-mono-hud font-bold text-amber-400 uppercase tracking-wider">03 // FILM PACKAGING &amp; PRODUCTION</span>
+       <span class="text-[11px] font-mono-hud font-bold text-amber-400 uppercase tracking-wider">03 • FILM PACKAGING &amp; PRODUCTION</span>
        <span class="text-[10px] font-mono-hud text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded uppercase">35%–39% NJ TAX CREDIT</span>
       </div>
       <h4 class="text-xl text-white font-serif-title mb-2.5">
@@ -3144,7 +3234,7 @@
  <section id="engine" class="mb-20 pt-4 border-t border-[#1C2420] depth-reveal tab-section-hidden">
   <div class="max-w-3xl mb-14">
    <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest block mb-2">
-    // PHYSICAL DISCIPLINE &amp; POST INTEGRITY
+    PHYSICAL DISCIPLINE &amp; POST INTEGRITY
    </span>
    <h2 class="text-3xl sm:text-4xl md:text-5xl text-white font-serif-title mb-6">
     The Production Engine: De-Risking Set Execution
@@ -3157,7 +3247,7 @@
   <!-- 4 Production Pillars -->
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
    <div class="depth-card bg-[#0E1210] border border-[#1C2420] p-6 rounded-xl hover:border-amber-500/40">
-    <span class="text-xs font-mono-hud text-amber-500 font-bold block mb-2">01 // PRODUCTION SCALE</span>
+    <span class="text-xs font-mono-hud text-amber-500 font-bold block mb-2">01 • PRODUCTION SCALE</span>
     <h3 class="text-xl text-white font-hero mb-2 tracking-wide">Adaptable Cinema Packages</h3>
     <p class="text-xs text-[#8E9B96] leading-relaxed">
      Versatile experience across all leading camera ecosystems and cinema optics—custom-scaling gear to fit the exact aesthetic, scope, and budget of your campaign.
@@ -3165,7 +3255,7 @@
    </div>
 
    <div class="depth-card bg-[#0E1210] border border-[#1C2420] p-6 rounded-xl hover:border-amber-500/40">
-    <span class="text-xs font-mono-hud text-amber-500 font-bold block mb-2">02 // LIGHTING CRAFT</span>
+    <span class="text-xs font-mono-hud text-amber-500 font-bold block mb-2">02 • LIGHTING CRAFT</span>
     <h3 class="text-xl text-white font-hero mb-2 tracking-wide">Motivated Lighting &amp; Depth</h3>
     <p class="text-xs text-[#8E9B96] leading-relaxed">
      Sculpting dimensional light and shadow to create an unmistakable premium look that instantly elevates brand stature above competitors.
@@ -3173,7 +3263,7 @@
    </div>
 
    <div class="depth-card bg-[#0E1210] border border-[#1C2420] p-6 rounded-xl hover:border-amber-500/40">
-    <span class="text-xs font-mono-hud text-amber-500 font-bold block mb-2">03 // COLOR PIPELINE</span>
+    <span class="text-xs font-mono-hud text-amber-500 font-bold block mb-2">03 • COLOR PIPELINE</span>
     <h3 class="text-xl text-white font-hero mb-2 tracking-wide">DaVinci Resolve Studio</h3>
     <p class="text-xs text-[#8E9B96] leading-relaxed">
      Finishing every project in DaVinci Resolve Studio for rich, cinema-grade fidelity that commands attention in executive boardrooms and across digital channels.
@@ -3181,7 +3271,7 @@
    </div>
 
    <div class="depth-card bg-[#0E1210] border border-[#1C2420] p-6 rounded-xl hover:border-amber-500/40">
-    <span class="text-xs font-mono-hud text-amber-500 font-bold block mb-2">04 // PRODUCTION VELOCITY</span>
+    <span class="text-xs font-mono-hud text-amber-500 font-bold block mb-2">04 • PRODUCTION VELOCITY</span>
     <h3 class="text-xl text-white font-hero mb-2 tracking-wide">The 2-7-21 Standard</h3>
     <p class="text-xs text-[#8E9B96] leading-relaxed">
      Milestone-locked execution ensuring your master film and modular pipeline cutdowns are locked and delivered in 21 days with zero bureaucracy.
@@ -3196,7 +3286,7 @@
      <img src="director.jpg" alt="Commercial Direction BTS" class="w-full h-full object-cover filter grayscale contrast-125 group-hover:filter-none transition-all duration-700">
      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
      <span class="absolute bottom-3 left-3 text-[10px] font-mono-hud text-amber-400 bg-black/80 px-2.5 py-1 rounded border border-amber-500/30">
-      DIRECTOR // ON-SET COMMAND
+      DIRECTOR • ON-SET COMMAND
      </span>
     </div>
     <div class="p-5">
@@ -3212,7 +3302,7 @@
      <img src="dp.jpg" alt="Cinematography &amp; Camera Systems" class="w-full h-full object-cover filter grayscale contrast-125 group-hover:filter-none transition-all duration-700">
      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
      <span class="absolute bottom-3 left-3 text-[10px] font-mono-hud text-amber-400 bg-black/80 px-2.5 py-1 rounded border border-amber-500/30">
-      CINEMATOGRAPHY // VERSATILE RIGS
+      CINEMATOGRAPHY • VERSATILE RIGS
      </span>
     </div>
     <div class="p-5">
@@ -3228,7 +3318,7 @@
      <img src="editor.jpg" alt="DaVinci Resolve Post Suite" class="w-full h-full object-cover filter grayscale contrast-125 group-hover:filter-none transition-all duration-700">
      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
      <span class="absolute bottom-3 left-3 text-[10px] font-mono-hud text-amber-400 bg-black/80 px-2.5 py-1 rounded border border-amber-500/30">
-      POST SUITE // RESOLVE COLOR
+      POST SUITE • RESOLVE COLOR
      </span>
     </div>
     <div class="p-5">
@@ -3247,7 +3337,7 @@
    <div class="max-w-3xl mb-10">
     <div class="flex items-center gap-3 mb-2">
      <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest border border-amber-500/30 px-2.5 py-0.5 rounded bg-amber-500/10">
-      // B2B PARTNERSHIP PORTAL
+      B2B PARTNERSHIP PORTAL
      </span>
      <span class="text-xs font-mono-hud text-emerald-400 font-semibold">
       ● 100% WHITE-LABEL DELIVERY
@@ -3335,7 +3425,7 @@
 
    <div class="md:col-span-7">
     <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest block mb-2">
-     // FOUNDER LEADERSHIP &amp; ON-SET CRAFT
+     FOUNDER LEADERSHIP &amp; ON-SET CRAFT
     </span>
     <h2 class="text-3xl sm:text-4xl md:text-5xl text-white font-serif-title mb-6">
      A Decade of Production Experience. Zero Corporate Bloat.
@@ -3403,7 +3493,7 @@
 
    <div class="md:col-span-7">
     <span class="text-xs font-mono-hud text-emerald-400 uppercase tracking-widest block mb-2">
-     // EXECUTIVE PRODUCTION, OPERATIONS &amp; CLIENT SUCCESS
+     EXECUTIVE PRODUCTION, OPERATIONS &amp; CLIENT SUCCESS
     </span>
     <h3 class="text-3xl sm:text-4xl md:text-5xl text-white font-serif-title mb-6">
      Executive Rigor That Turns Creative Vision Into Predictable Client ROI.
@@ -3448,7 +3538,7 @@
    <div>
     <div class="flex items-center gap-3 mb-2">
      <span class="text-xs font-mono-hud text-emerald-400 border border-emerald-500/30 px-2.5 py-0.5 rounded bg-emerald-500/10 tracking-widest uppercase">
-      // PRODUCTION ROSTER &amp; TALENT PIPELINE
+      PRODUCTION ROSTER &amp; TALENT PIPELINE
      </span>
      <span class="text-xs font-mono-hud text-amber-400 flex items-center gap-1.5">
       <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -3471,7 +3561,7 @@
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
    <div class="depth-card bg-[#0E1210] border border-[#1C2420] rounded-xl p-6 hover:border-amber-500/40 flex flex-col justify-between">
     <div>
-     <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest font-bold block mb-2">01 // CAMERA, LIGHTING &amp; GRIP</span>
+     <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest font-bold block mb-2">01 • CAMERA, LIGHTING &amp; GRIP</span>
      <h3 class="text-lg text-white font-hero tracking-wide mb-2">Camera &amp; G&amp;E Department</h3>
      <p class="text-xs text-[#8E9B96] leading-relaxed mb-4">
       Vetting experienced 1st/2nd ACs, Gaffers, Key Grips, Gimbal/Steadicam operators, and multi-camera operators versed in cinema RAW pipelines and motivated LED lighting.
@@ -3482,7 +3572,7 @@
 
    <div class="depth-card bg-[#0E1210] border border-[#1C2420] rounded-xl p-6 hover:border-amber-500/40 flex flex-col justify-between">
     <div>
-     <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest font-bold block mb-2">02 // PHYSICAL PRODUCTION &amp; SOUND</span>
+     <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest font-bold block mb-2">02 • PHYSICAL PRODUCTION &amp; SOUND</span>
      <h3 class="text-lg text-white font-hero tracking-wide mb-2">Set Operations, AD &amp; Audio</h3>
      <p class="text-xs text-[#8E9B96] leading-relaxed mb-4">
       Recruiting 1st ADs, Line Producers, Production Coordinators, Location Sound Mixers, Boom Operators, DITs, and Set PAs for commercial sprints and feature shoots.
@@ -3493,7 +3583,7 @@
 
    <div class="depth-card bg-[#0E1210] border border-[#1C2420] rounded-xl p-6 hover:border-amber-500/40 flex flex-col justify-between">
     <div>
-     <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest font-bold block mb-2">03 // POST &amp; OMNICHANNEL MEDIA</span>
+     <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest font-bold block mb-2">03 • POST &amp; OMNICHANNEL MEDIA</span>
      <h3 class="text-lg text-white font-hero tracking-wide mb-2">DaVinci Resolve &amp; Ad Specialists</h3>
      <p class="text-xs text-[#8E9B96] leading-relaxed mb-4">
       Onboarding DaVinci Resolve Editors, Colorists, Fairlight Sound Designers, Motion Artists, and CTV / Digital Billboard campaign coordinators.
@@ -3504,7 +3594,7 @@
 
    <div class="depth-card bg-[#0E1210] border border-amber-500/40 rounded-xl p-6 hover:border-amber-500 flex flex-col justify-between shadow-[0_0_25px_rgba(255,152,0,0.08)]">
     <div>
-     <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest font-bold block mb-2">04 // NEW BUSINESS &amp; CLIENT GROWTH</span>
+     <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest font-bold block mb-2">04 • NEW BUSINESS &amp; CLIENT GROWTH</span>
      <h3 class="text-lg text-white font-hero tracking-wide mb-2">Commercial Sales &amp; Account Directors</h3>
      <p class="text-xs text-[#8E9B96] leading-relaxed mb-4">
       Recruiting Commercial Sales Reps, Business Development Directors, and Enterprise Account Executives to prospect and close B2B retainers, agency white-label deals, and CTV/billboard campaigns.
@@ -3518,7 +3608,7 @@
   <div class="depth-card bg-[#0A0D0B] border border-amber-500/40 rounded-2xl p-7 md:p-11 shadow-[0_0_45px_rgba(0,0,0,0.85)]">
    <div class="max-w-3xl mb-8">
     <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest font-bold block mb-1">
-     // CANDIDATE DOSSIER &amp; RESUME SUBMISSION TERMINAL
+     CANDIDATE DOSSIER &amp; RESUME SUBMISSION TERMINAL
     </span>
     <h3 class="text-2xl sm:text-3xl text-white font-hero tracking-wide mb-2">
      SUBMIT YOUR PRODUCTION RESUME &amp; REEL
@@ -3665,7 +3755,7 @@
      <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
     </div>
     <span class="text-xs font-mono-hud text-emerald-400 uppercase tracking-widest block mb-2">
-     // CREW ROSTER DOSSIER LOGGED
+     CREW ROSTER DOSSIER LOGGED
     </span>
     <h4 class="text-2xl font-hero text-white mb-2" id="candidate-success-heading">
      CANDIDATE PROFILE TRANSMITTED
@@ -3692,7 +3782,7 @@
  <section id="audit" class="mb-20 pt-4 border-t border-[#1C2420] depth-reveal tab-section-hidden">
   <div class="depth-card bg-[#0E1210] border-2 border-amber-500/70 rounded-2xl p-8 md:p-14 text-center relative shadow-[0_0_60px_rgba(255,152,0,0.15)]">
    <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest block mb-3">
-    // INITIATE PRODUCTION INFRASTRUCTURE
+    INITIATE PRODUCTION INFRASTRUCTURE
    </span>
    <h2 class="text-3xl sm:text-5xl md:text-6xl text-white font-serif-title mb-6">
     Book a 15-Minute Visual Debt Assessment
@@ -3754,7 +3844,7 @@
  <div id="quiz-modal" class="fixed inset-0 bg-black/95 z-50 hidden flex items-center justify-center p-6 backdrop-blur-md">
   <div class="bg-[#0E1210] border border-amber-500/40 rounded-2xl max-w-2xl w-full p-8 md:p-10 relative shadow-[0_0_60px_rgba(255,152,0,0.2)]">
    <div class="flex justify-between items-center mb-6">
-    <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest">// PRODUCTION MATURITY AUDIT</span>
+    <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest">PRODUCTION MATURITY AUDIT</span>
     <button onclick="closeQuiz()" class="text-xs font-mono-hud text-[#8E9B96] hover:text-white">[CLOSE ✕]</button>
    </div>
 
@@ -3771,7 +3861,7 @@
     <!-- Quiz Email Dispatch Form -->
     <div id="quiz-email-dispatch-box" class="mt-8 pt-6 border-t border-[#1C2420] max-w-md mx-auto text-left">
      <span class="text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest block mb-1">
-      // EMAIL DISPATCH &amp; EXECUTIVE AUDIT REPORT
+      EMAIL DISPATCH &amp; EXECUTIVE AUDIT REPORT
      </span>
      <p class="text-xs text-[#8E9B96] font-mono-hud mb-3">
       Receive the complete diagnostic breakdown, recommended package specifications, and custom production roadmap in your inbox:
@@ -3801,7 +3891,7 @@
     <div class="flex items-center gap-3">
      <div>
       <span class="text-[10px] font-mono-hud text-amber-500 uppercase tracking-widest block mb-1">
-       // DECK ACCESS PROTOCOL • CONFIDENTIAL
+       DECK ACCESS PROTOCOL • CONFIDENTIAL
       </span>
       <h3 class="text-2xl sm:text-3xl font-hero text-white tracking-wide">
        REQUEST PACKAGING DOSSIER
@@ -3833,7 +3923,7 @@
      <div>
       <label class="block text-[11px] font-mono-hud text-amber-400/90 uppercase tracking-wider mb-1.5 flex items-center justify-between">
        <span>Target Concept</span>
-       <span class="text-[9px] text-[#8E9B96]">// AUTO-CAPTURED (READ-ONLY)</span>
+       <span class="text-[9px] text-[#8E9B96]">AUTO-CAPTURED (READ-ONLY)</span>
       </label>
       <div class="relative">
        <input
@@ -3931,7 +4021,7 @@
      <div id="modal-project-goal-container" class="hidden">
       <label for="modal-project-goal" class="block text-[11px] font-mono-hud text-amber-400 uppercase tracking-wider mb-1.5 flex items-center justify-between">
        <span>Your Project / Campaign Goal</span>
-       <span class="text-[9px] text-[#8E9B96]">// COMMERCIAL SCOPE &amp; OBJECTIVES</span>
+       <span class="text-[9px] text-[#8E9B96]">COMMERCIAL SCOPE &amp; OBJECTIVES</span>
       </label>
       <textarea
        id="modal-project-goal"
@@ -3985,7 +4075,7 @@
      </svg>
     </div>
     <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest block mb-2">
-     // FINAL STEP: CLIENT TRANSMISSION
+     FINAL STEP: CLIENT TRANSMISSION
     </span>
     <h3 class="text-2xl font-hero text-white mb-2">
      SEND INQUIRY VIA EMAIL APP
@@ -4099,7 +4189,7 @@
   const toast = document.getElementById('securityToast');
   const label = document.getElementById('securityToastMessage');
   if (!toast || !label) return;
-  label.innerText = msg || 'Fermion Bec Productions // Commercial Spec & IP Protected';
+  label.innerText = msg || 'Fermion Bec Productions • Commercial Spec & IP Protected';
   toast.classList.add('show');
   setTimeout(() => { toast.classList.remove('show'); }, 2800);
  }
@@ -4150,7 +4240,7 @@
   const timestamp = new Date().toISOString();
   const emailSubject = `[FBP AUDIT REPORT] Visual Debt Assessment: ${title} - ${name} (${refCode})`;
   const emailBody = `==================================================\n` +
-   `FERMION BEC PRODUCTIONS // VISUAL DEBT AUDIT\n` +
+   `FERMION BEC PRODUCTIONS • VISUAL DEBT AUDIT\n` +
    `==================================================\n` +
    `AUDIT REFERENCE : ${refCode}\n` +
    `TIMESTAMP : ${timestamp}\n\n` +
@@ -4350,7 +4440,7 @@
   const timestamp = new Date().toISOString();
   const subject = `[FBP CREW INTAKE] ${role} — ${name} (${refCode})`;
   const bodyText = `==================================================\n` +
-   `FERMION BEC PRODUCTIONS // CREW & CANDIDATE INTAKE\n` +
+   `FERMION BEC PRODUCTIONS • CREW & CANDIDATE INTAKE\n` +
    `==================================================\n` +
    `REFERENCE ID    : ${refCode}\n` +
    `TIMESTAMP       : ${timestamp}\n\n` +
@@ -4447,6 +4537,7 @@
   slider.style.height = `${btnRect.height}px`;
   slider.style.transform = `translate3d(${offsetLeft}px, ${offsetTop}px, 0) scaleX(1.06) scaleY(0.94)`;
   slider.style.opacity = '1';
+  if (typeof updateCarouselEdgeDistortion === 'function') requestAnimationFrame(updateCarouselEdgeDistortion);
 
   if (navLiquidMorphTimer) clearTimeout(navLiquidMorphTimer);
   navLiquidMorphTimer = setTimeout(() => {
@@ -4587,6 +4678,46 @@
  <script src="components/concepts/ConceptCard.js"></script>
  <script src="components/concepts/DeckRequestModal.js"></script>
  <script src="components/concepts/ConceptsGallery.js"></script>
- <script src="js/concepts.js"></script>
+ <script src="js/concepts.js">
+ // Seamless Tab Carousel Edge Distortion: warps tabs smoothly as they scroll into the left/right edges of the carousel (zero separate visible drops)
+ function updateCarouselEdgeDistortion() {
+  document.querySelectorAll('.role-nav').forEach(nav => {
+   const navRect = nav.getBoundingClientRect();
+   if (!navRect.width) return;
+   const edgeZone = 82;
+   nav.querySelectorAll('.nav-pill-btn, .role-btn').forEach(tab => {
+    const tabRect = tab.getBoundingClientRect();
+    const tabCenter = (tabRect.left + tabRect.right) / 2;
+    const distLeft = tabCenter - navRect.left;
+    const distRight = navRect.right - tabCenter;
+    const minDist = Math.min(distLeft, distRight);
+
+    if (minDist < edgeZone) {
+     const t = Math.max(0, Math.min(1, (edgeZone - minDist) / edgeZone));
+     const ease = t * t;
+     const scaleX = (1 - ease * 0.16).toFixed(3);
+     const scaleY = (1 - ease * 0.10).toFixed(3);
+     const blurPx = (ease * 2.4).toFixed(2);
+     const alpha = Math.max(0.18, 1 - ease * 0.78).toFixed(3);
+     const origin = distLeft < distRight ? 'right center' : 'left center';
+     tab.style.transformOrigin = origin;
+     tab.style.transform = `scale3d(${scaleX}, ${scaleY}, 1)`;
+     tab.style.filter = ease > 0.28 ? `blur(${blurPx}px) url(#liquid-drop-edge-filter)` : `blur(${blurPx}px)`;
+     tab.style.opacity = alpha;
+    } else {
+     tab.style.transform = 'scale3d(1, 1, 1)';
+     tab.style.filter = 'none';
+     tab.style.opacity = '1';
+    }
+   });
+  });
+ }
+ document.querySelectorAll('.role-nav').forEach(nav => {
+  nav.addEventListener('scroll', () => requestAnimationFrame(updateCarouselEdgeDistortion), { passive: true });
+ });
+ window.addEventListener('resize', () => requestAnimationFrame(updateCarouselEdgeDistortion), { passive: true });
+ requestAnimationFrame(updateCarouselEdgeDistortion);
+
+</script>
 </body>
 </html>

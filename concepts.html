@@ -760,6 +760,96 @@
   box-shadow: 0 14px 34px -8px rgba(0, 0, 0, 0.8), 0 0 24px -6px rgba(56, 189, 248, 0.28), inset 0 1px 0 0 rgba(255, 255, 255, 0.45) !important;
  }
 
+
+ /* 7. Seamless Edge-Scrolling Tab Distortion, Unclipped Descenders & Pill/Soft-Curve Harmonization (Zero Sharp Corners) */
+ #hero h2 {
+  line-height: 1.16 !important;
+  padding-bottom: 0.14em !important;
+  overflow: visible !important;
+ }
+ header h1, section h2.font-serif-title, section h2.font-hero {
+  line-height: 1.14 !important;
+  padding-bottom: 0.08em !important;
+ }
+
+ /* Remove all separate visible droplets on tab & carousel edges; apply seamless edge-fade & optical distortion to tabs scrolling into carousel edges */
+ .role-nav::before,
+ .role-nav::after,
+ .nav-pill-slider::before,
+ .nav-pill-slider::after {
+  content: none !important;
+  display: none !important;
+ }
+ .role-nav {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0px, rgba(0, 0, 0, 0.35) 16px, #000 44px, #000 calc(100% - 44px), rgba(0, 0, 0, 0.35) calc(100% - 16px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0px, rgba(0, 0, 0, 0.35) 16px, #000 44px, #000 calc(100% - 44px), rgba(0, 0, 0, 0.35) calc(100% - 16px), transparent 100%);
+ }
+ .nav-pill-btn,
+ .role-btn {
+  transform-origin: center center;
+  will-change: transform, filter, opacity;
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, opacity 0.15s ease !important;
+ }
+
+ /* Unified Soft-Corner & Pill-Button Design Language (Zero Sharp Corners) */
+ .rounded {
+  border-radius: 1.15rem !important;
+ }
+ .rounded-lg {
+  border-radius: 1.25rem !important;
+ }
+ .rounded-xl {
+  border-radius: 1.5rem !important;
+ }
+ .rounded-2xl {
+  border-radius: 1.75rem !important;
+ }
+ button,
+ a.rounded,
+ a.rounded-lg,
+ a.rounded-xl,
+ a.btn-hire,
+ a.btn-gold,
+ a.btn-secondary,
+ .btn-hire,
+ .btn-gold,
+ .btn-secondary,
+ .btn-deck-request,
+ .concept-filter-btn,
+ #offers a,
+ #concepts-packaging a.rounded,
+ #tab-focus-bar button {
+  border-radius: 9999px !important;
+ }
+ .option-btn {
+  border-radius: 1.35rem !important;
+ }
+ span.rounded,
+ div.rounded.inline-flex,
+ .concept-card span.rounded,
+ #visual-debt span.rounded,
+ #offers span.rounded,
+ #work span.rounded,
+ #film-packages span.rounded,
+ #concepts-packaging span.rounded,
+ #engine span.rounded,
+ #agency span.rounded,
+ #careers span.rounded {
+  border-radius: 9999px !important;
+ }
+ /* Restore soft layered glass cards inside containers (override border-radius: 0 !important) */
+ .depth-card .bg-\[\#060807\],
+ .depth-card .bg-\[\#0E1210\],
+ .bg-\[\#0A0D0B\] .bg-\[\#060807\],
+ .bg-\[\#0A0D0B\] .bg-\[\#0E1210\],
+ .bg-\[\#0A0A0C\] .bg-\[\#070709\] {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.05) 0%, rgba(10, 16, 28, 0.58) 100%) !important;
+  border: 1px solid rgba(186, 230, 253, 0.11) !important;
+  border-radius: 1.25rem !important;
+  padding: 0.85rem 1.1rem !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 20px -8px rgba(0, 0, 0, 0.55) !important;
+ }
+
 </style>
 </head>
 <body class="antialiased selection:bg-amber-600 selection:text-white">
@@ -771,7 +861,7 @@
      <animate attributeName="baseFrequency" values="0.018 0.065;0.024 0.082;0.018 0.065" dur="9s" repeatCount="indefinite" />
     </feTurbulence>
     <feGaussianBlur in="liquidRipple" stdDeviation="1.4" result="smoothRipple" />
-    <feDisplacementMap in="SourceGraphic" in2="smoothRipple" scale="7" xChannelSelector="R" yChannelSelector="G" />
+    <feDisplacementMap in="SourceGraphic" in2="smoothRipple" scale="4" xChannelSelector="R" yChannelSelector="G" />
    </filter>
   </defs>
  </svg>
@@ -788,7 +878,7 @@
  <div class="noise-overlay"></div>
  <div id="securityToast" class="bg-[#0A0A0E] border border-amber-500/50 text-white px-4 py-3 rounded-lg shadow-[0_0_30px_rgba(0,0,0,0.9)] flex items-center gap-3 font-mono-hud text-xs">
   <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
-  <span id="securityToastMessage">Fermion Bec Productions // WGA &amp; Commercial IP Protected</span>
+  <span id="securityToastMessage">Fermion Bec Productions • WGA &amp; Commercial IP Protected</span>
  </div>
 
  <!-- MAIN CONTAINER -->
@@ -816,7 +906,7 @@
      <span>Client Proposal &amp; SOW ↗</span>
     </a>
     <a href="https://calendar.app.google/3og6zHZ5Qp3iL6HT7" target="_blank" class="text-xs font-mono-hud font-bold text-amber-500 hover:text-white uppercase tracking-widest transition flex items-center gap-2 border border-amber-500/30 px-4 py-2.5 rounded bg-amber-500/5 hover:bg-amber-500/20 whitespace-nowrap">
-     <span>// SCHEDULE CALL</span>
+     <span>SCHEDULE CALL</span>
      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
     </a>
    </div>
@@ -848,7 +938,7 @@
     <div>
      <div class="flex items-center gap-3 mb-2">
       <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest border border-amber-500/30 px-2.5 py-0.5 rounded bg-amber-500/10">
-       // PACKAGING &amp; PITCH SLATE
+       PACKAGING &amp; PITCH SLATE
       </span>
       <span class="text-[11px] font-mono-hud text-emerald-400 flex items-center gap-1.5">
        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -905,7 +995,7 @@
 
     <div class="text-[11px] font-mono-hud text-[#555] flex items-center gap-2">
      <span class="w-2 h-2 rounded-full bg-emerald-500/80 animate-pulse"></span>
-     <span>PROPRIETARY SLATE // READY TO PITCH</span>
+     <span>PROPRIETARY SLATE • READY TO PITCH</span>
     </div>
    </div>
   </div>
@@ -968,7 +1058,7 @@
      <div>
       <div class="flex items-center justify-between gap-2 mb-3">
        <span class="text-[11px] font-mono-hud text-amber-500 tracking-[0.2em] uppercase">
-        // COMPLETELY PACKAGED FEATURE LENGTH HORROR
+        COMPLETELY PACKAGED FEATURE LENGTH HORROR
        </span>
       </div>
       <h3 class="font-serif-title text-2xl md:text-3xl text-white tracking-wide mb-3 group-hover:text-amber-100 transition-colors font-semibold">
@@ -986,7 +1076,7 @@
       </p>
       <div class="text-[10px] font-mono-hud text-[#686870] border-l-2 border-amber-500/30 pl-3 mb-6 space-y-1">
        <p><span class="text-[#888]">ATMOSPHERE:</span> Barnegat Fog • Obsidian Pitch Pines • Bog Iron Rust &amp; Amber Flare</p>
-       <p><span class="text-[#888]">PROTECTION:</span> CONFIDENTIAL // WGA REGISTERED IP • PROTECTED SLATE</p>
+       <p><span class="text-[#888]">PROTECTION:</span> CONFIDENTIAL • WGA REGISTERED IP • PROTECTED SLATE</p>
       </div>
       <div class="flex flex-wrap gap-1.5 mb-8">
        <span class="text-[10px] font-mono-hud text-[#888] bg-[#121216] border border-[#222226] px-2 py-0.5 rounded tracking-wider uppercase">Feature Film</span>
@@ -1067,7 +1157,7 @@
      <div>
       <div class="flex items-center justify-between gap-2 mb-3">
        <span class="text-[11px] font-mono-hud text-amber-500 tracking-[0.2em] uppercase">
-        // FEATURE FILM PRODUCTION DECK
+        FEATURE FILM PRODUCTION DECK
        </span>
       </div>
       <h3 class="font-serif-title text-2xl md:text-3xl text-white tracking-wide mb-3 group-hover:text-amber-100 transition-colors font-semibold">
@@ -1085,7 +1175,7 @@
       </p>
       <div class="text-[10px] font-mono-hud text-[#686870] border-l-2 border-amber-500/30 pl-3 mb-6 space-y-1">
        <p><span class="text-[#888]">ATMOSPHERE:</span> Character Dynamics • High-Friction Shadows • Urban Twilight &amp; Tungsten</p>
-       <p><span class="text-[#888]">PROTECTION:</span> CONFIDENTIAL // FINANCING &amp; PACKAGING SUITE</p>
+       <p><span class="text-[#888]">PROTECTION:</span> CONFIDENTIAL • FINANCING &amp; PACKAGING SUITE</p>
       </div>
       <div class="flex flex-wrap gap-1.5 mb-8">
        <span class="text-[10px] font-mono-hud text-[#888] bg-[#121216] border border-[#222226] px-2 py-0.5 rounded tracking-wider uppercase">Feature Film</span>
@@ -1164,7 +1254,7 @@
      <div>
       <div class="flex items-center justify-between gap-2 mb-3">
        <span class="text-[11px] font-mono-hud text-amber-500 tracking-[0.2em] uppercase">
-        // REVOLUTIONARY FOLK-HORROR FEATURE PACKAGE
+        REVOLUTIONARY FOLK-HORROR FEATURE PACKAGE
        </span>
       </div>
       <h3 class="font-serif-title text-2xl md:text-3xl text-white tracking-wide mb-3 group-hover:text-amber-100 transition-colors font-semibold">
@@ -1182,7 +1272,7 @@
       </p>
       <div class="text-[10px] font-mono-hud text-[#686870] border-l-2 border-amber-500/30 pl-3 mb-6 space-y-1">
        <p><span class="text-[#888]">ATMOSPHERE:</span> Colonial Timber • Salt Marsh Mist • Chiaroscuro Candlelight &amp; Iron</p>
-       <p><span class="text-[#888]">PROTECTION:</span> CONFIDENTIAL // WGA REGISTERED IP • CO-PRODUCTION SLATE</p>
+       <p><span class="text-[#888]">PROTECTION:</span> CONFIDENTIAL • WGA REGISTERED IP • CO-PRODUCTION SLATE</p>
       </div>
       <div class="flex flex-wrap gap-1.5 mb-8">
        <span class="text-[10px] font-mono-hud text-[#888] bg-[#121216] border border-[#222226] px-2 py-0.5 rounded tracking-wider uppercase">Feature Film</span>
@@ -1261,7 +1351,7 @@
      <div>
       <div class="flex items-center justify-between gap-2 mb-3">
        <span class="text-[11px] font-mono-hud text-amber-500 tracking-[0.2em] uppercase">
-        // COMMERCIAL CONCEPT DECK (LUCID MOTORS)
+        COMMERCIAL CONCEPT DECK (LUCID MOTORS)
        </span>
       </div>
       <h3 class="font-serif-title text-2xl md:text-3xl text-white tracking-wide mb-3 group-hover:text-amber-100 transition-colors font-semibold">
@@ -1279,7 +1369,7 @@
       </p>
       <div class="text-[10px] font-mono-hud text-[#686870] border-l-2 border-amber-500/30 pl-3 mb-6 space-y-1">
        <p><span class="text-[#888]">ATMOSPHERE:</span> Anamorphic Optics • Desert Dawn • High-Contrast Motivated Light</p>
-       <p><span class="text-[#888]">PROTECTION:</span> CONFIDENTIAL // PROPRIETARY COMMERCIAL SPEC</p>
+       <p><span class="text-[#888]">PROTECTION:</span> CONFIDENTIAL • PROPRIETARY COMMERCIAL SPEC</p>
       </div>
       <div class="flex flex-wrap gap-1.5 mb-8">
        <span class="text-[10px] font-mono-hud text-[#888] bg-[#121216] border border-[#222226] px-2 py-0.5 rounded tracking-wider uppercase">Commercial Deck</span>
@@ -1316,7 +1406,7 @@
    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-4 mb-8">
     <div>
      <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest block mb-2">
-      // PRODUCTION &amp; PACKAGING CAPABILITIES
+      PRODUCTION &amp; PACKAGING CAPABILITIES
      </span>
      <h3 class="text-2xl sm:text-3xl md:text-4xl text-white font-serif-title">
       Built for Political Campaigns, Commercial Brands &amp; Feature Films
@@ -1332,7 +1422,7 @@
     <div class="depth-card bg-[#0A0A0E] border border-[#1F1F26] rounded-xl p-6 md:p-7 flex flex-col justify-between h-full hover:border-amber-500/50">
      <div>
       <div class="flex items-center justify-between gap-2 mb-3">
-       <span class="text-[11px] font-mono-hud font-bold text-amber-400 uppercase tracking-wider">01 // POLITICAL CAMPAIGN MEDIA</span>
+       <span class="text-[11px] font-mono-hud font-bold text-amber-400 uppercase tracking-wider">01 • POLITICAL CAMPAIGN MEDIA</span>
        <span class="text-[10px] font-mono-hud text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded uppercase">RAPID DEPLOYMENT</span>
       </div>
       <h4 class="text-xl text-white font-serif-title mb-2.5">
@@ -1361,7 +1451,7 @@
     <div class="depth-card bg-[#0A0A0E] border border-[#1F1F26] rounded-xl p-6 md:p-7 flex flex-col justify-between h-full hover:border-amber-500/50">
      <div>
       <div class="flex items-center justify-between gap-2 mb-3">
-       <span class="text-[11px] font-mono-hud font-bold text-amber-400 uppercase tracking-wider">02 // COMMERCIAL PACKAGES</span>
+       <span class="text-[11px] font-mono-hud font-bold text-amber-400 uppercase tracking-wider">02 • COMMERCIAL PACKAGES</span>
        <span class="text-[10px] font-mono-hud text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded uppercase">1 SHOOT → 10X ADS</span>
       </div>
       <h4 class="text-xl text-white font-serif-title mb-2.5">
@@ -1390,7 +1480,7 @@
     <div class="depth-card bg-[#0A0A0E] border border-[#1F1F26] rounded-xl p-6 md:p-7 flex flex-col justify-between h-full hover:border-amber-500/50">
      <div>
       <div class="flex items-center justify-between gap-2 mb-3">
-       <span class="text-[11px] font-mono-hud font-bold text-amber-400 uppercase tracking-wider">03 // FILM PACKAGING &amp; PRODUCTION</span>
+       <span class="text-[11px] font-mono-hud font-bold text-amber-400 uppercase tracking-wider">03 • FILM PACKAGING &amp; PRODUCTION</span>
        <span class="text-[10px] font-mono-hud text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded uppercase">35%–39% NJ TAX CREDIT</span>
       </div>
       <h4 class="text-xl text-white font-serif-title mb-2.5">
@@ -1421,7 +1511,7 @@
 
  <!-- FOOTER -->
  <footer class="text-center py-16 border-t border-[#222225] bg-[#0A0A0C]/50 rounded p-8 depth-reveal">
-  <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest block mb-3">// INITIATE PRODUCTION</span>
+  <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest block mb-3">INITIATE PRODUCTION</span>
   <h2 class="text-4xl md:text-5xl text-white mb-6 font-hero">READY TO ELEVATE YOUR NEXT COMMERCIAL OR FEATURE?</h2>
 
   <div class="flex justify-center items-center mb-10">
@@ -1447,7 +1537,7 @@
     <div class="flex items-center gap-3">
      <div>
       <span class="text-[10px] font-mono-hud text-amber-500 uppercase tracking-widest block mb-1">
-       // DECK ACCESS PROTOCOL • CONFIDENTIAL
+       DECK ACCESS PROTOCOL • CONFIDENTIAL
       </span>
       <h3 class="text-2xl sm:text-3xl font-hero text-white tracking-wide">
        REQUEST PACKAGING DOSSIER
@@ -1483,7 +1573,7 @@
      <div>
       <label class="block text-[11px] font-mono-hud text-amber-400 uppercase tracking-wider mb-1.5 flex items-center justify-between">
        <span>Target Concept</span>
-       <span class="text-[9px] text-[#666]">// AUTO-CAPTURED (READ-ONLY)</span>
+       <span class="text-[9px] text-[#666]">AUTO-CAPTURED (READ-ONLY)</span>
       </label>
       <div class="relative">
        <input
@@ -1589,7 +1679,7 @@
      <div id="modal-project-goal-container" class="hidden">
       <label for="modal-project-goal" class="block text-[11px] font-mono-hud text-amber-400 uppercase tracking-wider mb-1.5 flex items-center justify-between">
        <span>Your Project / Campaign Goal</span>
-       <span class="text-[9px] text-[#888]">// COMMERCIAL SCOPE &amp; OBJECTIVES</span>
+       <span class="text-[9px] text-[#888]">COMMERCIAL SCOPE &amp; OBJECTIVES</span>
       </label>
       <textarea
        id="modal-project-goal"
@@ -1641,7 +1731,7 @@
      </svg>
     </div>
     <span class="text-xs font-mono-hud text-amber-500 uppercase tracking-widest block mb-2">
-     // FINAL STEP: CLIENT TRANSMISSION
+     FINAL STEP: CLIENT TRANSMISSION
     </span>
     <h3 class="text-2xl font-hero text-white mb-2">
      SEND INQUIRY VIA EMAIL APP
@@ -1719,6 +1809,46 @@
  <script src="components/concepts/ConceptCard.js"></script>
  <script src="components/concepts/DeckRequestModal.js"></script>
  <script src="components/concepts/ConceptsGallery.js"></script>
- <script src="js/concepts.js"></script>
+ <script src="js/concepts.js">
+ // Seamless Tab Carousel Edge Distortion: warps tabs smoothly as they scroll into the left/right edges of the carousel (zero separate visible drops)
+ function updateCarouselEdgeDistortion() {
+  document.querySelectorAll('.role-nav').forEach(nav => {
+   const navRect = nav.getBoundingClientRect();
+   if (!navRect.width) return;
+   const edgeZone = 82;
+   nav.querySelectorAll('.nav-pill-btn, .role-btn').forEach(tab => {
+    const tabRect = tab.getBoundingClientRect();
+    const tabCenter = (tabRect.left + tabRect.right) / 2;
+    const distLeft = tabCenter - navRect.left;
+    const distRight = navRect.right - tabCenter;
+    const minDist = Math.min(distLeft, distRight);
+
+    if (minDist < edgeZone) {
+     const t = Math.max(0, Math.min(1, (edgeZone - minDist) / edgeZone));
+     const ease = t * t;
+     const scaleX = (1 - ease * 0.16).toFixed(3);
+     const scaleY = (1 - ease * 0.10).toFixed(3);
+     const blurPx = (ease * 2.4).toFixed(2);
+     const alpha = Math.max(0.18, 1 - ease * 0.78).toFixed(3);
+     const origin = distLeft < distRight ? 'right center' : 'left center';
+     tab.style.transformOrigin = origin;
+     tab.style.transform = `scale3d(${scaleX}, ${scaleY}, 1)`;
+     tab.style.filter = ease > 0.28 ? `blur(${blurPx}px) url(#liquid-drop-edge-filter)` : `blur(${blurPx}px)`;
+     tab.style.opacity = alpha;
+    } else {
+     tab.style.transform = 'scale3d(1, 1, 1)';
+     tab.style.filter = 'none';
+     tab.style.opacity = '1';
+    }
+   });
+  });
+ }
+ document.querySelectorAll('.role-nav').forEach(nav => {
+  nav.addEventListener('scroll', () => requestAnimationFrame(updateCarouselEdgeDistortion), { passive: true });
+ });
+ window.addEventListener('resize', () => requestAnimationFrame(updateCarouselEdgeDistortion), { passive: true });
+ requestAnimationFrame(updateCarouselEdgeDistortion);
+
+</script>
 </body>
 </html>
