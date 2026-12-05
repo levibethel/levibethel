@@ -1000,6 +1000,63 @@
   }
  }
 
+
+ /* 9. Unified Liquid-Glass Pill Tabs Across All Navigation Docks (Zero Box Style / Zero Underline Bars) */
+ .role-nav {
+  padding: 0.45rem 0.65rem !important;
+ }
+ .nav-pill-btn,
+ .role-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0.56rem 1.05rem !important;
+  border-radius: 9999px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  position: relative !important;
+  z-index: 1 !important;
+  transition: color 0.25s ease, background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, opacity 0.15s ease !important;
+ }
+ .role-btn::after,
+ .nav-pill-btn::after {
+  content: none !important;
+  display: none !important;
+ }
+ .nav-pill-btn:hover,
+ .role-btn:hover {
+  color: #FFFFFF !important;
+  background: radial-gradient(120% 140% at 50% 15%, rgba(255, 255, 255, 0.16) 0%, rgba(125, 211, 252, 0.1) 60%, rgba(14, 165, 233, 0.05) 100%) !important;
+  border-color: rgba(186, 230, 253, 0.26) !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 4px 16px -4px rgba(2, 12, 28, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+ }
+ /* When a nav dock uses #nav-pill-slider, the slider provides the pill background; when no slider is present, .role-btn.active / .nav-pill-btn.active renders the liquid-glass pill directly */
+ .role-btn.active {
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  border-radius: 9999px !important;
+  background: radial-gradient(115% 140% at 50% 15%, rgba(255, 255, 255, 0.34) 0%, rgba(125, 211, 252, 0.18) 52%, rgba(14, 165, 233, 0.12) 100%) !important;
+  border: 1px solid rgba(186, 230, 253, 0.48) !important;
+  box-shadow:
+   0 8px 24px -4px rgba(2, 12, 28, 0.75),
+   0 0 22px -2px rgba(56, 189, 248, 0.28),
+   inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.65),
+   inset 0 -2px 4px 0 rgba(56, 189, 248, 0.28),
+   inset 8px 0 12px -4px rgba(255, 255, 255, 0.35),
+   inset -8px 0 12px -4px rgba(255, 255, 255, 0.35) !important;
+  text-shadow: 0 0 16px rgba(186, 230, 253, 0.45) !important;
+ }
+ .has-pill-slider .role-btn.active,
+ .has-pill-slider .nav-pill-btn.active {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+ }
+
 </style>
 </head>
 <body class="antialiased selection:bg-amber-600 selection:text-white">
@@ -1064,19 +1121,20 @@
  </header>
 
  <!-- STICKY FULL-SCREEN TAB NAVIGATION DOCK -->
- <nav id="main-role-nav" class="role-nav sticky top-0 bg-[#050505]/95 backdrop-blur-xl z-40 py-3.5 mb-10 border-b border-[#222225] flex items-center gap-3 sm:gap-4 overflow-x-auto px-2 relative" role="tablist" aria-label="Full-Screen Studio Tabs">
-  <a href="index.html#hero" class="role-btn">Overview</a>
-  <a href="index.html#offers" class="role-btn">Commercial Campaigns</a>
-  <a href="index.html#work" class="role-btn">Selected Work</a>
-  <a href="index.html#agency" class="role-btn">White-Label Production</a>
-  <a href="index.html#film-packages" class="role-btn text-amber-400">Feature Films</a>
-  <a href="index.html#concepts-packaging" class="role-btn active text-amber-400 font-semibold">Concepts &amp; Packaging</a>
-  <a href="index.html#visual-debt" class="role-btn">Why Fixed-Scope</a>
-  <a href="index.html#engine" class="role-btn">Production Engine</a>
-  <a href="index.html#founder" class="role-btn">Founder</a>
-  <a href="index.html#careers" class="role-btn text-emerald-400">Crew &amp; Careers</a>
-  <a href="index.html#audit" class="role-btn text-amber-400 font-bold">Book a Call</a>
-  <a href="proposal.html" class="role-btn text-amber-400 font-semibold border-l border-[#222225] pl-3">Client SOW ↗</a>
+ <nav id="main-role-nav" class="role-nav has-pill-slider sticky top-0 bg-[#050505]/95 backdrop-blur-xl z-40 py-3.5 mb-10 border-b border-[#222225] flex items-center gap-2 sm:gap-3 overflow-x-auto px-2 relative" role="tablist" aria-label="Full-Screen Studio Tabs">
+  <div id="nav-pill-slider" class="nav-pill-slider" aria-hidden="true"></div>
+  <a href="index.html#hero" class="nav-pill-btn">Overview</a>
+  <a href="index.html#offers" class="nav-pill-btn">Commercial Campaigns</a>
+  <a href="index.html#work" class="nav-pill-btn">Selected Work</a>
+  <a href="index.html#agency" class="nav-pill-btn">White-Label Production</a>
+  <a href="index.html#film-packages" class="nav-pill-btn text-amber-400">Feature Films</a>
+  <a href="index.html#concepts-packaging" class="nav-pill-btn active font-semibold">Concepts &amp; Packaging</a>
+  <a href="index.html#visual-debt" class="nav-pill-btn">Why Fixed-Scope</a>
+  <a href="index.html#engine" class="nav-pill-btn">Production Engine</a>
+  <a href="index.html#founder" class="nav-pill-btn">Founder</a>
+  <a href="index.html#careers" class="nav-pill-btn text-emerald-400">Crew &amp; Careers</a>
+  <a href="index.html#audit" class="nav-pill-btn text-amber-400 font-bold">Book a Call</a>
+  <a href="proposal.html" class="nav-pill-btn text-amber-400 font-semibold">Client SOW ↗</a>
  </nav>
 
  <!-- CONCEPTS & PACKAGING SECTION -->
@@ -1959,7 +2017,8 @@
  <script src="components/concepts/ConceptCard.js"></script>
  <script src="components/concepts/DeckRequestModal.js"></script>
  <script src="components/concepts/ConceptsGallery.js"></script>
- <script src="js/concepts.js">
+ <script src="js/concepts.js"></script>
+ <script>
  // Seamless Tab Carousel Edge Distortion: warps tabs smoothly as they scroll into the left/right edges of the carousel (zero separate visible drops)
  function updateCarouselEdgeDistortion() {
   document.querySelectorAll('.role-nav').forEach(nav => {
@@ -1998,6 +2057,42 @@
  });
  window.addEventListener('resize', () => requestAnimationFrame(updateCarouselEdgeDistortion), { passive: true });
  requestAnimationFrame(updateCarouselEdgeDistortion);
+
+
+ let navLiquidMorphTimer = null;
+ function moveNavPillSlider(targetBtn) {
+  const nav = document.getElementById('main-role-nav');
+  const slider = document.getElementById('nav-pill-slider');
+  const btn = targetBtn || (nav ? nav.querySelector('.nav-pill-btn.active, .role-btn.active') : null);
+  if (!nav || !slider || !btn) return;
+  const navRect = nav.getBoundingClientRect();
+  const btnRect = btn.getBoundingClientRect();
+  if (!navRect.width || !btnRect.width) return;
+  const offsetLeft = (btnRect.left - navRect.left) + nav.scrollLeft;
+  const offsetTop = (btnRect.top - navRect.top) + nav.scrollTop;
+
+  slider.classList.add('liquid-drop-morph');
+  slider.style.width = `${btnRect.width}px`;
+  slider.style.height = `${btnRect.height}px`;
+  slider.style.transform = `translate3d(${offsetLeft}px, ${offsetTop}px, 0) scaleX(1.06) scaleY(0.94)`;
+  slider.style.opacity = '1';
+
+  if (navLiquidMorphTimer) clearTimeout(navLiquidMorphTimer);
+  navLiquidMorphTimer = setTimeout(() => {
+   slider.classList.remove('liquid-drop-morph');
+   slider.style.transform = `translate3d(${offsetLeft}px, ${offsetTop}px, 0) scaleX(1) scaleY(1)`;
+  }, 260);
+  if (typeof updateCarouselEdgeDistortion === 'function') requestAnimationFrame(updateCarouselEdgeDistortion);
+ }
+ document.querySelectorAll('#main-role-nav .nav-pill-btn').forEach(btn => {
+  btn.addEventListener('mouseenter', () => moveNavPillSlider(btn));
+ });
+ document.getElementById('main-role-nav')?.addEventListener('mouseleave', () => {
+  const activeBtn = document.querySelector('#main-role-nav .nav-pill-btn.active');
+  if (activeBtn) moveNavPillSlider(activeBtn);
+ });
+ window.addEventListener('resize', () => requestAnimationFrame(() => moveNavPillSlider()));
+ requestAnimationFrame(() => moveNavPillSlider());
 
 </script>
 </body>
