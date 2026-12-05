@@ -47,8 +47,6 @@ function createConceptCard(project) {
 
     stackHtml = `
       <div class="card-stack-wrap relative inline-flex items-center" data-stack-id="${project.id}" title="Click to rotate production package assets">
-        <div class="card-stack-layer-back2 absolute inset-0 bg-[#0E0E12]/90 border border-white/10 rounded pointer-events-none transform -rotate-3 -translate-x-1 -translate-y-0.5"></div>
-        <div class="card-stack-layer-back1 absolute inset-0 bg-[#16161D]/90 border border-amber-500/25 rounded pointer-events-none transform rotate-2 translate-x-1 -translate-y-0.5"></div>
         <div class="card-stack-front relative z-10 flex items-center gap-1.5 bg-black/85 backdrop-blur-md border border-amber-500/40 px-2 py-0.5 rounded shadow-lg text-[9px] font-mono-hud cursor-pointer group-hover:border-amber-400 transition-all">
           <span class="w-1.5 h-1.5 rounded-full ${pulseColor} animate-pulse flex-shrink-0"></span>
           <span class="text-amber-400/90 font-bold uppercase tracking-wider flex-shrink-0">${label}</span>

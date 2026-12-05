@@ -1127,6 +1127,52 @@
   transition: opacity 0.16s ease, transform 0.2s ease, visibility 0s linear 0.16s !important;
  }
 
+
+ /* 11. Zero Vertical Placement / Caret / Collapsed-Layer Lines on All Tabs, Buttons & Package Pills */
+ #nav-pill-slider,
+ .nav-pill-slider,
+ .card-stack-layer-back1,
+ .card-stack-layer-back2 {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  pointer-events: none !important;
+ }
+
+ /* Direct Liquid-Glass Pill Styling on Active & Hovered Tabs (No Separate Floating Slider Box Needed) */
+ .nav-pill-btn.active,
+ .role-btn.active,
+ .has-pill-slider .nav-pill-btn.active,
+ .has-pill-slider .role-btn.active {
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  border-radius: 9999px !important;
+  background: radial-gradient(115% 140% at 50% 15%, rgba(255, 255, 255, 0.34) 0%, rgba(125, 211, 252, 0.18) 52%, rgba(14, 165, 233, 0.12) 100%) !important;
+  border: 1px solid rgba(186, 230, 253, 0.48) !important;
+  box-shadow:
+   0 8px 24px -4px rgba(2, 12, 28, 0.75),
+   0 0 22px -2px rgba(56, 189, 248, 0.28),
+   inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.65),
+   inset 0 -2px 4px 0 rgba(56, 189, 248, 0.28),
+   inset 8px 0 12px -4px rgba(255, 255, 255, 0.35),
+   inset -8px 0 12px -4px rgba(255, 255, 255, 0.35) !important;
+  text-shadow: 0 0 16px rgba(186, 230, 253, 0.45) !important;
+ }
+ .nav-pill-btn:hover,
+ .role-btn:hover {
+  color: #FFFFFF !important;
+  border-radius: 9999px !important;
+  background: radial-gradient(115% 140% at 50% 15%, rgba(255, 255, 255, 0.22) 0%, rgba(125, 211, 252, 0.12) 55%, rgba(14, 165, 233, 0.06) 100%) !important;
+  border: 1px solid rgba(186, 230, 253, 0.35) !important;
+  box-shadow:
+   0 6px 18px -4px rgba(2, 12, 28, 0.65),
+   inset 0 1px 1px 0 rgba(255, 255, 255, 0.42) !important;
+ }
+
 </style>
 </head>
 <body class="antialiased selection:bg-amber-600 selection:text-white">
@@ -1192,7 +1238,6 @@
 
  <!-- STICKY FULL-SCREEN TAB NAVIGATION DOCK -->
  <nav id="main-role-nav" class="role-nav has-pill-slider sticky top-0 bg-[#050505]/95 backdrop-blur-xl z-40 py-3.5 mb-10 border-b border-[#222225] flex items-center gap-2 sm:gap-3 overflow-x-auto px-2 relative" role="tablist" aria-label="Full-Screen Studio Tabs">
-  <div id="nav-pill-slider" class="nav-pill-slider" aria-hidden="true"></div>
   <a href="index.html#hero" class="nav-pill-btn">Overview</a>
   <a href="index.html#offers" class="nav-pill-btn">Commercial Campaigns</a>
   <a href="index.html#work" class="nav-pill-btn">Selected Work</a>
@@ -1297,8 +1342,6 @@
        2.39:1 SCOPE
       </span>
       <div class="card-stack-wrap relative inline-flex items-center" data-stack-id="the-binding-seam" title="Click to cycle production package assets">
-       <div class="card-stack-layer-back2"></div>
-       <div class="card-stack-layer-back1"></div>
        <div class="card-stack-front">
         <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse flex-shrink-0"></span>
         <span class="text-amber-400/90 font-bold uppercase tracking-wider text-[8px] flex-shrink-0">PACKAGE:</span>
@@ -1400,8 +1443,6 @@
        2.39:1 SCOPE
       </span>
       <div class="card-stack-wrap relative inline-flex items-center" data-stack-id="crossfire-cousins" title="Click to cycle production package assets">
-       <div class="card-stack-layer-back2"></div>
-       <div class="card-stack-layer-back1"></div>
        <div class="card-stack-front">
         <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse flex-shrink-0"></span>
         <span class="text-amber-400/90 font-bold uppercase tracking-wider text-[8px] flex-shrink-0">LOOKBOOK:</span>
@@ -1499,8 +1540,6 @@
        2.39:1 SCOPE
       </span>
       <div class="card-stack-wrap relative inline-flex items-center" data-stack-id="salt-and-skin" title="Click to cycle production package assets">
-       <div class="card-stack-layer-back2"></div>
-       <div class="card-stack-layer-back1"></div>
        <div class="card-stack-front">
         <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse flex-shrink-0"></span>
         <span class="text-amber-400/90 font-bold uppercase tracking-wider text-[8px] flex-shrink-0">PACKAGE:</span>
@@ -1596,8 +1635,6 @@
        2.39:1 SCOPE
       </span>
       <div class="card-stack-wrap relative inline-flex items-center" data-stack-id="the-weight-of-light" title="Click to cycle production package materials">
-       <div class="card-stack-layer-back2"></div>
-       <div class="card-stack-layer-back1"></div>
        <div class="card-stack-front">
         <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse flex-shrink-0"></span>
         <span class="text-amber-400/90 font-bold uppercase tracking-wider text-[8px] flex-shrink-0">PKG:</span>
@@ -2163,6 +2200,16 @@
  });
  window.addEventListener('resize', () => requestAnimationFrame(() => moveNavPillSlider()));
  requestAnimationFrame(() => moveNavPillSlider());
+
+
+ document.addEventListener('mouseup', (e) => {
+  if (!e.target.closest('input, textarea, [contenteditable="true"]')) {
+   const sel = window.getSelection ? window.getSelection() : null;
+   if (sel && sel.rangeCount > 0 && sel.isCollapsed) {
+    try { sel.removeAllRanges(); } catch (_) {}
+   }
+  }
+ }, { passive: true });
 
 </script>
 </body>
