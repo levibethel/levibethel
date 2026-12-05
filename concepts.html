@@ -1057,6 +1057,76 @@
   box-shadow: none !important;
  }
 
+
+ /* 10. Eliminate Unpleasant Caret / Placement Indicator Lines, Remove Redundant Stacked Layers & Prevent Rotating Text Bleed */
+ *,
+ *::before,
+ *::after {
+  caret-color: transparent !important;
+ }
+ input:not([readonly]),
+ textarea:not([readonly]),
+ [contenteditable="true"] {
+  caret-color: #7DD3FC !important;
+ }
+ body,
+ nav,
+ header,
+ footer,
+ a,
+ button,
+ label,
+ span,
+ .role-nav,
+ .nav-pill-btn,
+ .role-btn,
+ .nav-pill-slider,
+ .offering-card,
+ .option-card,
+ .card-stack-wrap,
+ .card-stack-front,
+ .btn-hire,
+ .btn-gold,
+ .btn-secondary,
+ .btn-deck-request,
+ .concept-filter-btn {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-user-modify: read-only !important;
+  outline: none !important;
+ }
+
+ /* Remove ghost stacked backing layers on package badges so there are zero stray protruding edge lines */
+ .card-stack-layer-back1,
+ .card-stack-layer-back2 {
+  display: none !important;
+  content: none !important;
+ }
+ .card-stack-front {
+  border-radius: 9999px !important;
+  padding: 0.3rem 0.85rem !important;
+ }
+
+ /* Instant clean vertical transition for rotating package items (zero overlapping ghost text) */
+ .rotating-card-item {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transform: translateY(10px) !important;
+  transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.24s !important;
+ }
+ .rotating-card-item.active {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateY(0) !important;
+  transition: opacity 0.28s ease 0.06s, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.06s, visibility 0s linear 0s !important;
+ }
+ .rotating-card-item.exiting {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transform: translateY(-10px) !important;
+  transition: opacity 0.16s ease, transform 0.2s ease, visibility 0s linear 0.16s !important;
+ }
+
 </style>
 </head>
 <body class="antialiased selection:bg-amber-600 selection:text-white">
