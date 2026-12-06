@@ -5282,13 +5282,12 @@
  }
 
  function setActiveNavButton(targetBtn, instant) {
-   if (!targetBtn) return;
-   if (typeof window.glideLiquidNavBubbleTo === 'function') {
-    window.glideLiquidNavBubbleTo(targetBtn, !!instant);
-   }
-   navBtns.forEach(b => b.classList.remove('active'));
-   targetBtn.classList.add('active');
+  if (!targetBtn) return;
+  if (typeof window.glideLiquidNavBubbleTo === 'function') {
+   window.glideLiquidNavBubbleTo(targetBtn, !!instant);
   }
+  document.querySelectorAll('.nav-pill-btn, .role-btn').forEach(b => b.classList.remove('active'));
+  targetBtn.classList.add('active');
   if (typeof updateCarouselEdgeDistortion === 'function') {
    requestAnimationFrame(updateCarouselEdgeDistortion);
   }
@@ -5337,7 +5336,7 @@
    if (visibleSections.includes(secId)) {
     sec.classList.remove('tab-section-hidden', 'tab-tap-animate');
     sec.classList.add('tab-screen-active', 'is-visible');
-    
+    void sec.offsetWidth;
     sec.classList.add('tab-tap-animate');
    } else {
     sec.classList.add('tab-section-hidden');
