@@ -1673,6 +1673,69 @@
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
  }
 
+
+ /* 14. Frame-by-Frame 60fps Physical Spring Liquid-Glass Bubble Engine (Underamped Spring Physics + Velocity Meniscus Stretch) */
+ .nav-pill-btn.active::after,
+ .role-btn.active::after {
+  content: none !important;
+  display: none !important;
+ }
+ .nav-pill-btn.active,
+ .role-btn.active,
+ .has-pill-slider .nav-pill-btn.active,
+ .has-pill-slider .role-btn.active {
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  text-shadow: 0 0 16px rgba(186, 230, 253, 0.55) !important;
+  z-index: 4 !important;
+ }
+ .nav-pill-btn,
+ .role-btn {
+  z-index: 3 !important;
+ }
+ /* When no JS bubble has mounted yet (SSR / print fallback), style the active button directly */
+ .role-nav:not(.bubble-ready) .nav-pill-btn.active,
+ .role-nav:not(.bubble-ready) .role-btn.active {
+  background: radial-gradient(115% 140% at 50% 15%, rgba(255, 255, 255, 0.34) 0%, rgba(125, 211, 252, 0.18) 52%, rgba(14, 165, 233, 0.12) 100%) !important;
+  border: 1px solid rgba(186, 230, 253, 0.48) !important;
+  box-shadow:
+   0 8px 24px -4px rgba(2, 12, 28, 0.75),
+   0 0 22px -2px rgba(56, 189, 248, 0.28),
+   inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.65),
+   inset 0 -2px 4px 0 rgba(56, 189, 248, 0.28) !important;
+ }
+
+ /* Dedicated Physical Liquid-Glass Bubble Element (Never present in static HTML; mounted only after exact geometry is measured) */
+ .liquid-nav-bubble {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+  border-radius: 9999px;
+  --glare-x: 50%;
+  --lead-rim: 0px;
+  background:
+   radial-gradient(125% 155% at var(--glare-x, 50%) 14%, rgba(255, 255, 255, 0.42) 0%, rgba(186, 230, 253, 0.22) 46%, rgba(14, 165, 233, 0.13) 100%) !important;
+  border: 1px solid rgba(186, 230, 253, 0.56) !important;
+  box-shadow:
+   0 8px 24px -4px rgba(2, 12, 28, 0.78),
+   0 0 24px -2px rgba(56, 189, 248, 0.34),
+   inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.78),
+   inset 0 -2px 4px 0 rgba(56, 189, 248, 0.34),
+   inset var(--lead-rim, 0px) 0 14px -2px rgba(255, 255, 255, 0.58),
+   inset 8px 0 12px -4px rgba(255, 255, 255, 0.35),
+   inset -8px 0 12px -4px rgba(255, 255, 255, 0.35) !important;
+  backdrop-filter: blur(18px) saturate(215%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(215%) !important;
+  transform-origin: center center !important;
+  will-change: transform, width, height, border-radius !important;
+  transition: none !important;
+ }
+
 </style>
 </head>
 <body class="antialiased selection:bg-amber-600 selection:text-white">
@@ -5192,13 +5255,12 @@
   }, 260);
  }
 
- function setActiveNavButton(targetBtn) {
+ function setActiveNavButton(targetBtn, instant) {
   if (!targetBtn) return;
-  const prevBtn = document.querySelector('#main-role-nav .nav-pill-btn.active');
   document.querySelectorAll('.nav-pill-btn').forEach(btn => btn.classList.remove('active'));
   targetBtn.classList.add('active');
-  if (typeof animateLiquidGlassTabBubble === 'function') {
-   animateLiquidGlassTabBubble(prevBtn, targetBtn);
+  if (typeof window.glideLiquidNavBubbleTo === 'function') {
+   window.glideLiquidNavBubbleTo(targetBtn, Boolean(instant));
   }
   if (typeof updateCarouselEdgeDistortion === 'function') {
    requestAnimationFrame(updateCarouselEdgeDistortion);
@@ -5248,7 +5310,7 @@
    if (visibleSections.includes(secId)) {
     sec.classList.remove('tab-section-hidden', 'tab-tap-animate');
     sec.classList.add('tab-screen-active', 'is-visible');
-    void sec.offsetWidth; // Force reflow for seamless tap-in animation
+    
     sec.classList.add('tab-tap-animate');
    } else {
     sec.classList.add('tab-section-hidden');
@@ -5371,13 +5433,7 @@
  requestAnimationFrame(updateCarouselEdgeDistortion);
 
 
- document.querySelectorAll('#main-role-nav .nav-pill-btn').forEach(btn => {
-  btn.addEventListener('mouseenter', () => moveNavPillSlider(btn));
- });
- document.getElementById('main-role-nav')?.addEventListener('mouseleave', () => {
-  const activeBtn = document.querySelector('#main-role-nav .nav-pill-btn.active');
-  if (activeBtn) moveNavPillSlider(activeBtn);
- });
+ 
 
 
  document.addEventListener('mouseup', (e) => {
@@ -5526,6 +5582,186 @@
    );
   } catch (_) {}
  }
+
+
+ // Frame-by-Frame 60fps Physical Spring Liquid-Glass Bubble Engine
+ (function initPhysicalLiquidBubbleEngine() {
+  const stateMap = new WeakMap();
+
+  function getOrInitNavBubble(nav) {
+   if (!nav) return null;
+   let st = stateMap.get(nav);
+   if (st) return st;
+
+   const activeBtn = nav.querySelector('.nav-pill-btn.active, .role-btn.active');
+   if (!activeBtn) return null;
+   const navRect = nav.getBoundingClientRect();
+   const btnRect = activeBtn.getBoundingClientRect();
+   if (!navRect.width || !btnRect.width) return null;
+
+   const x = (btnRect.left - navRect.left) + nav.scrollLeft;
+   const y = (btnRect.top - navRect.top) + nav.scrollTop;
+   const w = btnRect.width;
+   const h = btnRect.height;
+
+   let bubble = nav.querySelector('.liquid-nav-bubble');
+   if (!bubble) {
+    bubble = document.createElement('div');
+    bubble.className = 'liquid-nav-bubble';
+    bubble.setAttribute('aria-hidden', 'true');
+    nav.insertBefore(bubble, nav.firstChild);
+   }
+
+   st = {
+    nav,
+    bubble,
+    x, y, w, h,
+    tx: x, ty: y, tw: w, th: h,
+    vx: 0, vy: 0, vw: 0, vh: 0,
+    pressBoost: 0,
+    rafId: null,
+    lastTime: 0
+   };
+   stateMap.set(nav, st);
+   nav.classList.add('bubble-ready');
+   renderBubbleFrame(st);
+   return st;
+  }
+
+  function renderBubbleFrame(st) {
+   const { bubble, x, y, w, h, vx } = st;
+   // Normalized directional velocity (-1 to +1)
+   const speed = Math.abs(vx);
+   const dir = vx >= 0 ? 1 : -1;
+   const normV = Math.min(1, speed / 2200);
+
+   // Viscous liquid stretch along X and surface-tension compression along Y, plus click-press droplet pulse
+   const stretchX = 1 + (normV * 0.22) + (st.pressBoost * 0.06);
+   const squashY  = 1 - (normV * 0.12) - (st.pressBoost * 0.04);
+   const skewDeg  = (-dir * normV * 6.5).toFixed(2);
+
+   // Leading-edge specular light reflection & meniscus rim glow in direction of travel
+   const glareX = (50 + dir * normV * 28).toFixed(1) + '%';
+   const leadRim = (-dir * normV * 14).toFixed(1) + 'px';
+
+   // Asymmetric liquid droplet curvature while moving
+   if (normV > 0.06) {
+    const leadR = Math.round(50 + normV * 16);
+    const trailR = Math.round(50 - normV * 14);
+    bubble.style.borderRadius = dir > 0
+     ? `${trailR}% ${leadR}% ${leadR}% ${trailR}% / 50% 50% 50% 50%`
+     : `${leadR}% ${trailR}% ${trailR}% ${leadR}% / 50% 50% 50% 50%`;
+   } else {
+    bubble.style.borderRadius = '9999px';
+   }
+
+   bubble.style.width = `${w.toFixed(2)}px`;
+   bubble.style.height = `${h.toFixed(2)}px`;
+   bubble.style.setProperty('--glare-x', glareX);
+   bubble.style.setProperty('--lead-rim', leadRim);
+   bubble.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${stretchX.toFixed(4)}, ${squashY.toFixed(4)}) skewX(${skewDeg}deg)`;
+  }
+
+  function stepSpring(st, now) {
+   const dt = Math.min(0.032, Math.max(0.004, (now - st.lastTime) / 1000));
+   st.lastTime = now;
+
+   // Underdamped liquid-glass spring parameters (natural frequency + smooth viscous damping)
+   const stiffness = 210;
+   const damping = 22;
+
+   const ax = (st.tx - st.x) * stiffness - st.vx * damping;
+   const ay = (st.ty - st.y) * stiffness - st.vy * damping;
+   const aw = (st.tw - st.w) * (stiffness * 1.15) - st.vw * (damping * 1.08);
+   const ah = (st.th - st.h) * (stiffness * 1.15) - st.vh * (damping * 1.08);
+
+   st.vx += ax * dt;
+   st.vy += ay * dt;
+   st.vw += aw * dt;
+   st.vh += ah * dt;
+
+   st.x += st.vx * dt;
+   st.y += st.vy * dt;
+   st.w = Math.max(24, st.w + st.vw * dt);
+   st.h = Math.max(20, st.h + st.vh * dt);
+   st.pressBoost *= Math.pow(0.04, dt);
+
+   renderBubbleFrame(st);
+
+   const stillMoving =
+    Math.abs(st.tx - st.x) > 0.15 ||
+    Math.abs(st.ty - st.y) > 0.15 ||
+    Math.abs(st.tw - st.w) > 0.15 ||
+    Math.abs(st.vx) > 2 ||
+    Math.abs(st.vw) > 2 ||
+    st.pressBoost > 0.01;
+
+   if (stillMoving) {
+    st.rafId = requestAnimationFrame((t) => stepSpring(st, t));
+   } else {
+    st.x = st.tx;
+    st.y = st.ty;
+    st.w = st.tw;
+    st.h = st.th;
+    st.vx = 0;
+    st.vy = 0;
+    st.vw = 0;
+    st.vh = 0;
+    st.pressBoost = 0;
+    st.rafId = null;
+    renderBubbleFrame(st);
+   }
+  }
+
+  window.glideLiquidNavBubbleTo = function(targetBtn, instant) {
+   if (!targetBtn) return;
+   const nav = targetBtn.closest('.role-nav') || document.getElementById('main-role-nav');
+   if (!nav) return;
+   const st = getOrInitNavBubble(nav);
+   if (!st) return;
+
+   const navRect = nav.getBoundingClientRect();
+   const btnRect = targetBtn.getBoundingClientRect();
+   if (!navRect.width || !btnRect.width) return;
+
+   st.tx = (btnRect.left - navRect.left) + nav.scrollLeft;
+   st.ty = (btnRect.top - navRect.top) + nav.scrollTop;
+   st.tw = btnRect.width;
+   st.th = btnRect.height;
+
+   if (instant) {
+    st.x = st.tx;
+    st.y = st.ty;
+    st.w = st.tw;
+    st.h = st.th;
+    st.vx = 0;
+    st.vy = 0;
+    st.vw = 0;
+    st.vh = 0;
+    st.pressBoost = 0;
+    renderBubbleFrame(st);
+    return;
+   }
+
+   st.pressBoost = 1;
+   if (!st.rafId) {
+    st.lastTime = performance.now();
+    st.rafId = requestAnimationFrame((t) => stepSpring(st, t));
+   }
+  };
+
+  function syncAllNavBubbles(instant) {
+   document.querySelectorAll('.role-nav').forEach(nav => {
+    const activeBtn = nav.querySelector('.nav-pill-btn.active, .role-btn.active');
+    if (activeBtn) window.glideLiquidNavBubbleTo(activeBtn, instant);
+   });
+  }
+
+  window.addEventListener('DOMContentLoaded', () => requestAnimationFrame(() => syncAllNavBubbles(true)));
+  window.addEventListener('load', () => requestAnimationFrame(() => syncAllNavBubbles(true)));
+  window.addEventListener('resize', () => requestAnimationFrame(() => syncAllNavBubbles(true)));
+  requestAnimationFrame(() => syncAllNavBubbles(true));
+ })();
 
 </script>
 </body>
