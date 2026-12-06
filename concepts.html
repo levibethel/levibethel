@@ -1520,10 +1520,19 @@
  }
 
 
- /* 14. Frame-by-Frame 60fps Physical Spring Liquid-Glass Bubble Engine (Underamped Spring Physics + Velocity Meniscus Stretch) */
+ /* 14. Frame-by-Frame 60fps Physical Spring Liquid-Glass Bubble Engine + Persistent Sticky Top Carousel & Zero-Bounce Viewport */
+ html, body {
+  overflow-x: clip !important;
+  overscroll-behavior-y: none !important;
+  scroll-behavior: auto !important;
+ }
  .role-nav {
-  position: relative !important;
+  position: -webkit-sticky !important;
+  position: sticky !important;
+  top: 0.75rem !important;
+  z-index: 60 !important;
   isolation: isolate !important;
+  overscroll-behavior-x: contain !important;
  }
  /* Strip ALL self-drawn pill backgrounds/borders/shadows from EVERY tab button at all times (normal, hover, active, focus) when bubble-ready */
  .role-nav .nav-pill-btn,

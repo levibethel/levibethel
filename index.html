@@ -1674,10 +1674,19 @@
  }
 
 
- /* 14. Frame-by-Frame 60fps Physical Spring Liquid-Glass Bubble Engine (Underamped Spring Physics + Velocity Meniscus Stretch) */
+ /* 14. Frame-by-Frame 60fps Physical Spring Liquid-Glass Bubble Engine + Persistent Sticky Top Carousel & Zero-Bounce Viewport */
+ html, body {
+  overflow-x: clip !important;
+  overscroll-behavior-y: none !important;
+  scroll-behavior: auto !important;
+ }
  .role-nav {
-  position: relative !important;
+  position: -webkit-sticky !important;
+  position: sticky !important;
+  top: 0.75rem !important;
+  z-index: 60 !important;
   isolation: isolate !important;
+  overscroll-behavior-x: contain !important;
  }
  /* Strip ALL self-drawn pill backgrounds/borders/shadows from EVERY tab button at all times (normal, hover, active, focus) when bubble-ready */
  .role-nav .nav-pill-btn,
@@ -5288,6 +5297,11 @@
   }
   document.querySelectorAll('.nav-pill-btn, .role-btn').forEach(b => b.classList.remove('active'));
   targetBtn.classList.add('active');
+  const nav = targetBtn.closest('.role-nav');
+  if (nav && nav.scrollWidth > nav.clientWidth) {
+   const desiredLeft = Math.max(0, targetBtn.offsetLeft - (nav.clientWidth - targetBtn.offsetWidth) / 2);
+   nav.scrollTo({ left: desiredLeft, behavior: instant ? 'auto' : 'smooth' });
+  }
   if (typeof updateCarouselEdgeDistortion === 'function') {
    requestAnimationFrame(updateCarouselEdgeDistortion);
   }
@@ -5313,7 +5327,7 @@
   });
  }
 
- function switchTabView(mode, targetSectionId, event) {
+ function switchTabView(mode, targetSectionId, event, isInitialLoad) {
   if (event) event.preventDefault();
   if (!TAB_SECTION_MAP[mode]) mode = 'overview';
 
@@ -5363,10 +5377,23 @@
   if (!activeNavBtn) {
    activeNavBtn = document.querySelector('.nav-pill-btn[data-tab-key="overview"]');
   }
-  setActiveNavButton(activeNavBtn);
+  setActiveNavButton(activeNavBtn, !!isInitialLoad);
 
-  // Smoothly position viewport at the top of the full-screen tab workspace
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Keep viewport steady at the sticky tab carousel without bouncing/resetting to the page top
+  const navDock = document.getElementById('main-role-nav');
+  if (navDock) {
+   const navRect = navDock.getBoundingClientRect();
+   // Only adjust scroll if the user scrolled deep into a long tab and the content top is above the sticky dock
+   if (!isInitialLoad && navRect.top <= 16 && window.scrollY > navDock.offsetTop) {
+    window.scrollTo({ top: Math.max(0, navDock.offsetTop - 12), behavior: 'auto' });
+   }
+  }
+  if (history.replaceState) {
+   const targetHash = targetSectionId ? '#' + targetSectionId : '#hero';
+   if (window.location.hash !== targetHash) {
+    history.replaceState(null, '', targetHash);
+   }
+  }
  }
 
  function updateScrollDepth() {
@@ -5404,7 +5431,7 @@
  window.addEventListener('DOMContentLoaded', () => {
   const initialHash = window.location.hash;
   const initialTab = HASH_TO_TAB_MAP[initialHash] || 'overview';
-  switchTabView(initialTab, initialHash ? initialHash.replace('#', '') : 'hero');
+  switchTabView(initialTab, initialHash ? initialHash.replace('#', '') : 'hero', null, true);
   setTimeout(() => {
    const activeBtn = document.querySelector('.nav-pill-btn.active');
    if (activeBtn) moveNavPillSlider(activeBtn);
