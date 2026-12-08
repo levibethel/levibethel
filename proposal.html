@@ -1636,6 +1636,27 @@
    inset 0 2px 3px rgba(255, 255, 255, 0.92),
    inset 0 -3px 10px rgba(56, 189, 248, 0.45) !important;
  }
+ /* Featured Card Outer Shell (keeps top-border badge unclipped & aligned with sibling cards while preserving card overflow:hidden specular sweep) */
+ .featured-card-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: visible !important;
+ }
+ .featured-top-badge {
+  position: absolute;
+  top: -0.78rem;
+  right: 1.5rem;
+  z-index: 20;
+  pointer-events: none;
+  border-radius: 9999px !important;
+  box-shadow: 0 6px 18px -4px rgba(0, 0, 0, 0.78), 0 0 14px -2px rgba(125, 211, 252, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+ }
+ .featured-card-shell:hover .featured-top-badge {
+  transform: translateY(-4px);
+ }
 </style>
 </head>
 <body class="antialiased selection:bg-amber-600 selection:text-white" oncontextmenu="handleRightClick(event)">
@@ -1978,14 +1999,13 @@
      </label>
 
      <!-- Card 2 — TIER 02 • GROWTH MEDIA PARTNER ($7,000 / mo) -->
-     <label id="retainerCardTier2" class="option-card depth-card border-amber-500 flex flex-col justify-between h-full relative cursor-pointer shadow-[0_0_25px_rgba(217,119,6,0.15)]" onclick="selectRetainerTier('Tier 02 • Growth Media Partner ($7,000/mo)', 7000, this)">
+     <div class="featured-card-shell">
+      <span class="featured-top-badge bg-amber-500 text-black text-[9px] font-mono-hud font-bold px-3 py-0.5 uppercase tracking-wider">
+       MOST POPULAR • GROWTH
+      </span>
+      <label id="retainerCardTier2" class="option-card depth-card border-amber-500 flex flex-col justify-between h-full relative cursor-pointer shadow-[0_0_25px_rgba(217,119,6,0.15)]" onclick="selectRetainerTier('Tier 02 • Growth Media Partner ($7,000/mo)', 7000, this)">
       <input type="radio" name="retainerChoice" value="Tier 02 • Growth Media Partner ($7,000/mo)" class="hidden">
       <div>
-       <div class="flex justify-end mb-2.5">
-        <span class="inline-flex items-center bg-amber-500 text-black text-[9px] font-mono-hud font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
-         MOST POPULAR • GROWTH
-        </span>
-       </div>
        <div class="flex items-center justify-between gap-2 mb-2">
         <span class="text-xs font-mono-hud text-amber-400 font-bold">TIER 02 • GROWTH MEDIA PARTNER</span>
        </div>
@@ -2001,7 +2021,8 @@
       <span class="block w-full text-center text-xs font-mono-hud py-2.5 bg-amber-500 text-black font-bold rounded hover:bg-white transition mt-auto">
        Select Tier 02 Partner
       </span>
-     </label>
+      </label>
+     </div>
 
      <!-- Card 3 — TIER 03 • STUDIO INFRASTRUCTURE ($12,000 / mo) -->
      <label id="retainerCardTier3" class="option-card depth-card flex flex-col justify-between h-full cursor-pointer" onclick="selectRetainerTier('Tier 03 • Studio Infrastructure ($12,000/mo)', 12000, this)">
