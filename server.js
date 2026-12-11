@@ -200,9 +200,17 @@ app.post('/api/create-checkout-session', async (req, res) => {
       }
     }
 
+    const baseDomain = (
+      process.env.DOMAIN || `${req.protocol}://${req.get('host')}`
+    ).replace(/\/+$/, '');
+
+    // payment_method_types is intentionally omitted so Stripe Dynamic Payment Methods
+    // automatically shows eligible BNPL providers (Klarna, Afterpay/Clearpay),
+    // US Bank ACH Direct Debit, Cards, Apple Pay, and Link based on Dashboard settings.
     const sessionParams = {
       ui_mode: 'form',
       mode,
+      return_url: `${baseDomain}/proposal.html?session_id={CHECKOUT_SESSION_ID}`,
       billing_address_collection: 'required',
       phone_number_collection: {
         enabled: false,
@@ -260,6 +268,32 @@ app.post('/api/create-checkout-session', async (req, res) => {
     });
   } catch (error) {
     console.error('Error creating Checkout Session:', error.message);
+    return res.status(500).json({ error: error.message });
+  }
+});
+
+// Return-URL session verification endpoint for redirect-based BNPL methods (Klarna, Afterpay)
+app.get('/api/checkout-session-status', async (req, res) => {
+  try {
+    const sessionId = String(req.query.session_id || '').trim();
+    if (!sessionId || !sessionId.startsWith('cs_')) {
+      return res.status(400).json({ error: 'Valid Checkout Session ID required.' });
+    }
+    const session = await stripe.checkout.sessions.retrieve(sessionId);
+    return res.json({
+      id: session.id,
+      status: session.status,
+      payment_status: session.payment_status,
+      amount_total: session.amount_total,
+      currency: session.currency,
+      customer_email: session.customer_details?.email || session.customer_email || null,
+      contract_seal_ref: session.client_reference_id || session.metadata?.contract_seal_ref || null,
+      client_company: session.metadata?.client_company || null,
+      milestone_label: session.metadata?.milestone_label || null,
+      dooh_addon: session.metadata?.dooh_addon || 'None',
+    });
+  } catch (error) {
+    console.error('Error retrieving Checkout Session status:', error.message);
     return res.status(500).json({ error: error.message });
   }
 });

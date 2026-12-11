@@ -59,14 +59,18 @@ async function initializeStripeEmbeddedCheckoutForm(contractContext = {}) {
     const clientSecret = await fetchClientSecret();
     if (!clientSecret) return;
 
-    container.innerHTML = '';
-    const appearance = STRIPE_EMBEDDED_FORM_APPEARANCE;
+    const sdkMount = document.querySelector('#stripe-sdk-mount') || container;
+    sdkMount.innerHTML = '';
+    sdkMount.classList.remove('hidden');
+    document.getElementById('inPagePaymentForm')?.classList.add('hidden');
+    document.getElementById('stripeRailSelectorBlock')?.classList.add('hidden');
 
+    const appearance = STRIPE_EMBEDDED_FORM_APPEARANCE;
     const checkout = stripe.initCheckoutFormSdk({ clientSecret, appearance });
     const form = checkout.createForm({
       layout: 'expanded',
     });
-    form.mount('#checkout-form');
+    form.mount(sdkMount === container ? '#checkout-form' : '#stripe-sdk-mount');
     activeMountedSignature = contextSignature;
 
     const loadActionsResult = await checkout.loadActions();

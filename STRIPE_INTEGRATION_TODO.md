@@ -56,7 +56,13 @@ The following `fixed_by_ui` parameters and client-side appearance settings were 
 
 ### 2. Stripe Tax & Dynamic Payment Method Verification
 - **Stripe Tax (`automatic_tax: { enabled: true }`)**: In [Stripe Dashboard → Settings → Tax](https://dashboard.stripe.com/settings/tax), verify your head office origin address (`1206 Green View Way, Toms River, NJ 08753`) and active tax registrations in New Jersey and any other states where you have nexus.
-- **Dynamic Payment Methods (ACH Direct Debit & Cards)**: `payment_method_types` is intentionally omitted from `stripe.checkout.sessions.create(...)` so Stripe dynamically renders eligible payment methods configured in [Stripe Dashboard → Settings → Payment methods](https://dashboard.stripe.com/settings/payment_methods). Enable **US bank account (ACH Direct Debit)** (0.8% fee capped at $5.00), **Cards**, and **Apple Pay** there.
+- **Dynamic Payment Methods (BNPL, ACH Direct Debit & Cards)**: `payment_method_types` is intentionally omitted from `stripe.checkout.sessions.create(...)` and `return_url` (`${DOMAIN}/proposal.html?session_id={CHECKOUT_SESSION_ID}`) plus `GET /api/checkout-session-status` are configured so Stripe dynamically renders eligible payment methods configured in [Stripe Dashboard → Settings → Payment methods](https://dashboard.stripe.com/settings/payment_methods).
+  - Enabled & recommended payment methods in Stripe Dashboard:
+    - **Klarna (Enabled)** — US Pay-in-4 and monthly installment financing (**$5,000+** where buyer-eligible; recurring billing supported only for approved accounts).
+    - **US bank account (ACH Direct Debit)** — 0.8% fee capped at **$5.00** (ideal for $8,500–$50,000 enterprise milestones and 3-part installment schedules).
+    - **Cards & Apple Pay** — instant settlement for corporate cards and monthly retainers.
+    - **Afterpay / Clearpay** (optional) — US one-time packages **$1 – $4,000** (covers smaller add-ons such as the $2,500 Local Spotlight DOOH flight).
+    - *Note:* **Affirm** prohibits B2B and professional services under its merchant category policy and is intentionally excluded from `proposal.html`.
 
 ### 3. Testing Locally with Stripe Test Cards
 - Start the server with `npm start` (`node server.js` on `http://localhost:4242`).

@@ -2665,25 +2665,32 @@
     </div>
    </div>
 
-   <!-- Payment Method Preference Selector (ACH vs Corporate Card) -->
+   <!-- Payment Method Preference Selector (ACH, Corporate Card, or BNPL Installments) -->
    <div id="stripeRailSelectorBlock" class="mb-5">
     <label class="block text-[10px] font-mono-hud text-amber-400 uppercase tracking-widest mb-2">
      SELECT SETTLEMENT RAIL:
     </label>
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono-hud">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono-hud">
      <div id="railCardAch" onclick="selectStripeRail('ACH Direct Debit (US Bank Account)')" class="option-card selected p-3.5">
       <div class="flex items-center justify-between mb-1">
-       <span class="text-white font-bold">US BANK / ACH DEBIT</span>
-       <span class="text-[9px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-1.5 py-0.5 rounded">$5 FEE CAP</span>
+       <span class="text-white font-bold">US BANK / ACH</span>
+       <span class="text-[9px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-1.5 py-0.5 rounded">$5 CAP</span>
       </div>
-      <p class="text-[10px] text-[#888]">Direct US bank account settlement (0.8% fee capped at $5.00).</p>
+      <p class="text-[10px] text-[#888]">Direct US bank debit (0.8% fee capped at $5.00).</p>
      </div>
      <div id="railCardCredit" onclick="selectStripeRail('Corporate Credit Card / Apple Pay')" class="option-card p-3.5">
       <div class="flex items-center justify-between mb-1">
        <span class="text-white font-bold">CORPORATE CARD</span>
        <span class="text-[9px] text-amber-400 bg-amber-500/10 border border-amber-500/30 px-1.5 py-0.5 rounded">INSTANT</span>
       </div>
-      <p class="text-[10px] text-[#888]">Visa, Mastercard, Amex, or Discover instant settlement (2.9% + $0.30).</p>
+      <p class="text-[10px] text-[#888]">Visa, Mastercard, Amex, Discover, or Apple Pay.</p>
+     </div>
+     <div id="railCardBnpl" onclick="selectStripeRail('Buy Now, Pay Later (Klarna / Milestone Installments)')" class="option-card p-3.5">
+      <div class="flex items-center justify-between mb-1">
+       <span class="text-white font-bold">PAY OVER TIME</span>
+       <span class="text-[9px] text-sky-300 bg-sky-500/10 border border-sky-400/30 px-1.5 py-0.5 rounded">KLARNA</span>
+      </div>
+      <p class="text-[10px] text-[#888]">Klarna flexible financing via Stripe or 3-part milestone installments.</p>
      </div>
     </div>
    </div>
@@ -2767,6 +2774,31 @@
         <label class="block text-[10px] font-mono-hud text-[#AAA] uppercase mb-1">Security Code (CVC) *</label>
         <input type="password" id="cardCvcInput" maxlength="4" inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)" class="cinema-input text-xs py-2 tracking-widest" placeholder="CVC" autocomplete="cc-csc">
        </div>
+      </div>
+     </div>
+
+     <!-- PANEL C: BUY NOW, PAY LATER (KLARNA) & MILESTONE INSTALLMENTS -->
+     <div id="bnplFieldsPanel" class="p-4 rounded-xl bg-[#070709] border border-[#222228] space-y-3.5 hidden">
+      <div class="flex items-center justify-between border-b border-[#1A1A20] pb-2">
+       <span class="text-[10px] font-mono-hud text-sky-300 uppercase tracking-widest font-bold">PAY OVER TIME • KLARNA &amp; MILESTONE INSTALLMENTS</span>
+       <span class="text-[10px] font-mono-hud text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded">KLARNA ENABLED</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+       <div>
+        <label class="block text-[10px] font-mono-hud text-[#AAA] uppercase mb-1">Preferred Installment Option *</label>
+        <select id="bnplProviderSelect" onchange="updateBnplEligibilityNote()" class="cinema-input text-xs py-2">
+         <option value="Klarna (Monthly Financing / Pay in 4 via Stripe)">Klarna — Pay in 4 or Monthly Financing (Up to 36 Months)</option>
+         <option value="3-Part Milestone Installment Schedule (ACH / Card on File)">3-Part Milestone Schedule — Direct ACH ($5 Cap) or Card</option>
+         <option value="Afterpay (4 Interest-Free Installments — Up to $4,000)">Afterpay — Pay in 4 (Eligible One-Time Add-Ons up to $4,000)</option>
+        </select>
+       </div>
+       <div>
+        <label class="block text-[10px] font-mono-hud text-[#AAA] uppercase mb-1">Authorized Signatory / Applicant *</label>
+        <input type="text" id="bnplApplicantName" class="cinema-input text-xs py-2" placeholder="Signatory or Principal Name" autocomplete="name">
+       </div>
+      </div>
+      <div id="bnplEligibilityNote" class="p-3 rounded-lg bg-sky-500/10 border border-sky-400/30 text-[10px] font-mono-hud text-sky-200 leading-relaxed">
+       Klarna is enabled on our Stripe Checkout terminal, offering Pay in 4 and monthly installment financing (including $5,000+ plans subject to buyer eligibility). Approval completes via secure Stripe redirect and returns directly to this contract.
       </div>
      </div>
 
@@ -3716,6 +3748,8 @@
    sdkMount.classList.remove('hidden');
    const inPageForm = document.getElementById('inPagePaymentForm');
    if (inPageForm) inPageForm.classList.add('hidden');
+   const railBlock = document.getElementById('stripeRailSelectorBlock');
+   if (railBlock) railBlock.classList.add('hidden');
    const appearance = FBP_STRIPE_APPEARANCE;
    const checkout = stripe.initCheckoutFormSdk({ clientSecret, appearance });
    const form = checkout.createForm({
@@ -3861,33 +3895,52 @@
   }
  }
 
+ function updateBnplEligibilityNote() {
+  const noteEl = document.getElementById('bnplEligibilityNote');
+  const providerEl = document.getElementById('bnplProviderSelect');
+  if (!noteEl || !providerEl) return;
+  const data = window.__lastSealedStripeData || getStripeCheckoutData('FBP-CSA-SEALED', 'On File', 'Client Organization');
+  const isRecurring = String(data.milestoneKey || '').startsWith('retainer_');
+  const rawAmt = Number(String(data.amountFormatted || '0').replace(/[^0-9.]/g, '')) || 0;
+  const provider = providerEl.value || '';
+
+  if (provider.startsWith('3-Part Milestone')) {
+   noteEl.innerText = `Split your ${data.amountFormatted} engagement into 3 structured milestones billed directly via Stripe US Bank ACH ($5 fee cap) or Corporate Card—no consumer BNPL credit check or transaction ceiling.`;
+  } else if (isRecurring) {
+   noteEl.innerText = 'Monthly Partnership Ladder retainers are recurring subscriptions. Klarna supports recurring billing only for approved accounts; for seamless monthly settlement, US Bank ACH ($5 fee cap) or Corporate Card is recommended.';
+  } else if (provider.startsWith('Afterpay') && rawAmt > 4000) {
+   noteEl.innerText = `Afterpay supports US one-time transactions up to $4,000 USD (current selection: ${data.amountFormatted}). Select Klarna or our 3-Part Milestone Schedule for this tier, or use Afterpay on eligible add-ons such as the $2,500 Local Spotlight DOOH flight.`;
+  } else {
+   noteEl.innerText = `Klarna is enabled on our Stripe Checkout terminal, offering Pay in 4 and monthly installment financing (including $5,000+ plans subject to buyer eligibility). Approval completes via secure Stripe redirect and returns directly to this contract.`;
+  }
+ }
+
  function selectStripeRail(railLabel) {
   selectedStripeRail = railLabel;
   const achCard = document.getElementById('railCardAch');
   const creditCard = document.getElementById('railCardCredit');
+  const bnplCard = document.getElementById('railCardBnpl');
   const achPanel = document.getElementById('achFieldsPanel');
   const cardPanel = document.getElementById('cardFieldsPanel');
+  const bnplPanel = document.getElementById('bnplFieldsPanel');
   const errBox = document.getElementById('inPagePaymentError');
   if (errBox) errBox.classList.add('hidden');
 
   const isAch = railLabel.includes('ACH');
-  if (achCard && creditCard) {
-   if (isAch) {
-    achCard.classList.add('selected');
-    creditCard.classList.remove('selected');
-   } else {
-    creditCard.classList.add('selected');
-    achCard.classList.remove('selected');
-   }
-  }
-  if (achPanel && cardPanel) {
-   if (isAch) {
-    achPanel.classList.remove('hidden');
-    cardPanel.classList.add('hidden');
-   } else {
-    cardPanel.classList.remove('hidden');
-    achPanel.classList.add('hidden');
-   }
+  const isBnpl = railLabel.includes('Buy Now, Pay Later');
+  [achCard, creditCard, bnplCard].forEach((el) => el && el.classList.remove('selected'));
+  [achPanel, cardPanel, bnplPanel].forEach((el) => el && el.classList.add('hidden'));
+
+  if (isAch) {
+   if (achCard) achCard.classList.add('selected');
+   if (achPanel) achPanel.classList.remove('hidden');
+  } else if (isBnpl) {
+   if (bnplCard) bnplCard.classList.add('selected');
+   if (bnplPanel) bnplPanel.classList.remove('hidden');
+   updateBnplEligibilityNote();
+  } else {
+   if (creditCard) creditCard.classList.add('selected');
+   if (cardPanel) cardPanel.classList.remove('hidden');
   }
   syncStripeModalCta();
  }
@@ -3897,10 +3950,15 @@
   const directBtnText = document.getElementById('stripeModalDirectBtnText');
   if (!directBtnText) return;
   const isAch = selectedStripeRail.includes('ACH');
+  const isBnpl = selectedStripeRail.includes('Buy Now, Pay Later');
   const doohSuffix = (selectedDooh && selectedDooh !== 'None') ? ' + DOOH Flight' : '';
-  directBtnText.innerText = isAch
-   ? `Authorize US Bank ACH Debit (${data.amountFormatted}${doohSuffix})`
-   : `Pay ${data.amountFormatted}${doohSuffix} Now via Corporate Card`;
+  if (isAch) {
+   directBtnText.innerText = `Authorize US Bank ACH Debit (${data.amountFormatted}${doohSuffix})`;
+  } else if (isBnpl) {
+   directBtnText.innerText = `Continue to BNPL Installment Checkout (${data.amountFormatted}${doohSuffix})`;
+  } else {
+   directBtnText.innerText = `Pay ${data.amountFormatted}${doohSuffix} Now via Corporate Card`;
+  }
  }
 
  async function handleInPagePaymentSubmit(e) {
@@ -3915,13 +3973,19 @@
 
   const data = window.__lastSealedStripeData || getStripeCheckoutData('FBP-CSA-SEALED', 'On File', 'Client Organization');
   const isAch = selectedStripeRail.includes('ACH');
+  const isBnpl = selectedStripeRail.includes('Buy Now, Pay Later');
   const street = (document.getElementById('billingAddressStreet')?.value || '').trim();
   const zip = (document.getElementById('billingAddressZip')?.value || '').trim();
 
   let maskedInstrument = '';
   let holderName = '';
 
-  if (isAch) {
+  if (isBnpl) {
+   holderName = (document.getElementById('bnplApplicantName')?.value || '').trim();
+   const bnplProvider = document.getElementById('bnplProviderSelect')?.value || 'Klarna';
+   if (!holderName) return showErr('Please enter the Authorized Applicant Name for BNPL installment checkout.');
+   maskedInstrument = `Stripe BNPL • ${bnplProvider}`;
+  } else if (isAch) {
    holderName = (document.getElementById('achAccountHolder')?.value || '').trim();
    const bankName = (document.getElementById('achBankName')?.value || '').trim();
    const routing = (document.getElementById('achRoutingNumber')?.value || '').replace(/\D/g, '');
@@ -4040,6 +4104,8 @@
   if (achHolder && !achHolder.value) achHolder.value = companyVal !== 'Client Organization' ? companyVal : nameVal;
   const cardHolder = document.getElementById('cardholderName');
   if (cardHolder && !cardHolder.value) cardHolder.value = nameVal || companyVal;
+  const bnplHolder = document.getElementById('bnplApplicantName');
+  if (bnplHolder && !bnplHolder.value) bnplHolder.value = nameVal || companyVal;
   const streetInput = document.getElementById('billingAddressStreet');
   if (streetInput && !streetInput.value && locVal) streetInput.value = locVal;
 
@@ -4059,6 +4125,44 @@
   const modal = document.getElementById('stripeCheckoutModal');
   if (modal) modal.classList.add('hidden');
  }
+
+ // Verify redirect-based BNPL (Klarna / Afterpay) return from Stripe Checkout
+ async function checkStripeReturnStatus() {
+  const params = new URLSearchParams(window.location.search);
+  const sessionId = params.get('session_id');
+  if (!sessionId || !sessionId.startsWith('cs_')) return;
+  try {
+   const res = await fetch(`/api/checkout-session-status?session_id=${encodeURIComponent(sessionId)}`);
+   if (!res.ok) return;
+   const session = await res.json();
+   const modal = document.getElementById('stripeCheckoutModal');
+   if (!modal) return;
+   const amt = typeof session.amount_total === 'number'
+    ? `$${(session.amount_total / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${(session.currency || 'usd').toUpperCase()}`
+    : 'Verified via Stripe';
+   document.getElementById('stripeModalAuditRef').innerText = session.contract_seal_ref || 'FBP-CSA-SEALED';
+   document.getElementById('stripeModalCompany').innerText = session.client_company || 'Client Organization';
+   document.getElementById('stripeModalEmail').innerText = session.customer_email || 'On File';
+   document.getElementById('stripeModalAmount').innerText = amt;
+   document.getElementById('inPagePaymentForm')?.classList.add('hidden');
+   document.getElementById('stripeRailSelectorBlock')?.classList.add('hidden');
+   const successView = document.getElementById('inPagePaymentSuccessView');
+   if (successView) {
+    document.getElementById('receiptPaymentRef').innerText = session.payment_status === 'paid' ? 'STRIPE-PAID-VERIFIED' : 'STRIPE-PENDING-SETTLEMENT';
+    document.getElementById('receiptRailUsed').innerText = 'Stripe Checkout (Klarna / Dynamic Payment Methods)';
+    document.getElementById('receiptMaskedInstrument').innerText = `Session ${session.id.slice(0, 18)}… (${session.payment_status || session.status})`;
+    document.getElementById('receiptAmountPaid').innerText = `${amt}${session.milestone_label ? ' (' + session.milestone_label + ')' : ''}`;
+    document.getElementById('receiptContractRef').innerText = session.contract_seal_ref || 'FBP-CSA-SEALED';
+    document.getElementById('receiptTimestamp').innerText = new Date().toLocaleString();
+    successView.classList.remove('hidden');
+   }
+   modal.classList.remove('hidden');
+   showToast('Stripe Checkout Session verified for ' + (session.contract_seal_ref || 'your contract'));
+  } catch (err) {
+   console.warn('Unable to verify Stripe return session:', err);
+  }
+ }
+ window.addEventListener('DOMContentLoaded', checkStripeReturnStatus);
 
  // Scrollable Depth Parallax & Reveal Logic
  let scrollTicking = false;
